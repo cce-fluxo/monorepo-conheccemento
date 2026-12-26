@@ -17,3 +17,8 @@ apps/api/prisma/migrations
 **/next-env.d.ts
 **/expo-env.d.ts
 **/.expo
+
+# Skills do Prisma instaladas por ferramenta externa (apps/api/skills-lock.json), sem a formatação do projeto
+apps/api/.agents/
+apps/api/.claude/
+apps/api/.windsurf/
