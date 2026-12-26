@@ -33,6 +33,9 @@ onlyBuiltDependencies:
 # Remova quando o Prisma trouxer o effect >= 3.22.1.
 overrides:
   '@prisma/config>effect': ^3.22.1
+  # mysql2 <= 3.24.6 tem SQL injection (GHSA-f763-mv98-9rv9). Vem como dependência opcional de
+  # prisma e better-auth; o projeto usa Postgres. Remova quando eles trouxerem mysql2 >= 3.25.0.
+  mysql2: ^3.25.0
 
 packageExtensions:
   '@nestjs/platform-express':
