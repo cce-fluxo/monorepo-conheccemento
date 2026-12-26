@@ -1,0 +1,32 @@
+{
+  "name": "@repo/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Configuração compartilhada: TypeScript, ESLint, Prettier e tokens de design.",
+  "exports": {
+    "./tsconfig/*": "./tsconfig/*",
+    "./eslint/base": "./eslint/base.js",
+    "./eslint/nest": "./eslint/nest.js",
+    "./eslint/next": "./eslint/next.js",
+    "./eslint/react-native": "./eslint/react-native.js",
+    "./tokens": "./tailwind/tokens.js",
+    "./theme.css": "./tailwind/theme.css"
+  },
+  "scripts": {
+    "gen:theme": "node tailwind/build-theme.js",
+    "test": "node --test tailwind/tokens.test.js",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@eslint/js": "catalog:",
+    "globals": "catalog:",
+    "typescript-eslint": "catalog:"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0"
+  },
+  "devDependencies": {
+    "eslint": "catalog:"
+  }
+}

@@ -1,0 +1,52 @@
+# Serviços só para desenvolvimento local: Postgres, Mailpit (e-mail) e RustFS (arquivos, S3).
+# Nada aqui vai para homologação ou produção.
+name: cce-base
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U app -d app']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.34
+    ports:
+      - '1025:1025' # SMTP
+      - '8025:8025' # caixa de entrada: http://localhost:8025
+    healthcheck:
+      test: ['CMD', '/mailpit', 'readyz']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Armazenamento compatível com S3 (a MinIO não publica mais imagens gratuitas).
+  # O bucket da aplicação é criado pela API ao subir em APP_ENV=local.
+  storage:
+    image: rustfs/rustfs:1.0.7
+    environment:
+      RUSTFS_ACCESS_KEY: rustfs-dev
+      RUSTFS_SECRET_KEY: rustfs-dev-secret
+      RUSTFS_ADDRESS: ':9000'
+      RUSTFS_CONSOLE_ENABLE: 'true'
+      RUSTFS_CONSOLE_ADDRESS: ':9001'
+    ports:
+      - '9000:9000' # API S3
+      - '9001:9001' # console: http://localhost:9001
+    volumes:
+      - storage:/data
+
+volumes:
+  postgres:
+  storage:

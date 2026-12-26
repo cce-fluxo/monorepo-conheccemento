@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // next build e next typegen escrevem em .next; em paralelo, um apaga o outro.
+    "typecheck": {
+      "dependsOn": ["^build", "build"]
+    }
+  }
+}

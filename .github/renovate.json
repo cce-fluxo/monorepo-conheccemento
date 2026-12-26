@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits", "helpers:pinGitHubActionDigests"],
+  "timezone": "America/Sao_Paulo",
+  "schedule": ["before 6am on monday"],
+  "labels": ["dependencias"],
+  "prConcurrentLimit": 5,
+  "minimumReleaseAge": "3 days",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "packageRules": [
+    {
+      "description": "Minor e patch juntos num PR por semana",
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dependências (minor e patch)",
+      "groupSlug": "minor-patch"
+    },
+    {
+      "description": "Major sempre em PR separado, um por pacote, para revisar o changelog",
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["major"]
+    },
+    {
+      "description": "Actions do GitHub num PR próprio",
+      "matchManagers": ["github-actions"],
+      "groupName": "github actions"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Versão fixa do servidor MCP do Playwright em .mcp.json",
+      "managerFilePatterns": ["/^\\.mcp\\.json$/"],
+      "matchStrings": ["\"(?<depName>@playwright/mcp)@(?<currentValue>[0-9][^\"]*)\""],
+      "datasourceTemplate": "npm"
+    }
+  ]
+}

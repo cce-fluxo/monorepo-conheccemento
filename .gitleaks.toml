@@ -1,0 +1,28 @@
+# Config do gitleaks (CI e hook de pre-commit). Usa todas as regras padrão do gitleaks.
+#
+# Única exceção: valores de desenvolvimento nos arquivos .env.example, desde que o valor deixe
+# claro que é falso (contém "troque", "change-me", "example" etc.). Um segredo de verdade colado
+# num .env.example continua sendo detectado.
+#
+# Falso positivo pontual: adicione o "Fingerprint" do achado em .gitleaksignore, no mesmo PR,
+# com aprovação do líder técnico. Segredo real encontrado: troque o segredo, não só o arquivo.
+
+title = "cce-base"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Valores de exemplo em .env.example"
+condition = "AND"
+paths = ['''(?:^|/)\.env\.example$''']
+stopwords = [
+  "troque",
+  "trocar",
+  "change-me",
+  "changeme",
+  "example",
+  "exemplo",
+  "placeholder",
+  "rustfs-dev",
+]

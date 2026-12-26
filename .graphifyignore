@@ -1,0 +1,36 @@
+# O que fica fora do mapa do código (graphify, ADR 0009). Mesma sintaxe do .gitignore, que o
+# graphify também respeita.
+
+# Spec Kit: scripts e templates de terceiros
+.specify/
+
+# turbo.json dos apps: o "extends": ["//"] do Turborepo dá erro no graphify 0.9.130
+apps/*/turbo.json
+
+# Proteção extra, que vale mesmo com --no-gitignore: segredo e dump nunca entram no grafo
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.p8
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+id_rsa*
+id_ed25519*
+*credentials*.json
+service-account*.json
+secrets/
+*.dump
+*.sql.gz
+*.sql.zip
+*.bak
+*.backup
+dumps/
+backups/
+*.log
+logs/

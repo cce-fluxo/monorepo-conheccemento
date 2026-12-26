@@ -1,0 +1,42 @@
+{
+  "name": "admin",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Painel administrativo (Next.js). Só para papel admin com 2FA ativo.",
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.10",
+    "@repo/api-client": "workspace:*",
+    "@repo/auth": "workspace:*",
+    "@repo/contracts": "workspace:*",
+    "@repo/ui": "workspace:*",
+    "@repo/utils-br": "workspace:*",
+    "@t3-oss/env-nextjs": "^0.13.11",
+    "@tanstack/react-query": "catalog:",
+    "lucide-react": "^1.85.0",
+    "next": "^16.4.6",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
+    "server-only": "^0.0.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@repo/config": "workspace:*",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "catalog:",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "catalog:",
+    "eslint-config-next": "^16.4.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "catalog:"
+  }
+}

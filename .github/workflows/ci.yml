@@ -1,0 +1,179 @@
+# CI do cce-base. Nada entra na main sem este workflow verde e sem revisão humana.
+# Na máquina, `pnpm check` roda a mesma verificação.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Menor permissão possível: só ler o código.
+permissions:
+  contents: read
+
+# Um push novo no mesmo PR cancela a execução anterior. Na main, cada push roda até o fim.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+
+jobs:
+  qualidade:
+    name: Formatação, lint, tipos, testes e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Histórico completo: o turbo --affected compara o PR com a base.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - uses: pnpm/action-setup@v6 # versão do pnpm vem do "packageManager" do package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependências
+        run: pnpm install --frozen-lockfile
+
+      - name: Formatação (Prettier)
+        run: pnpm format:check
+
+      # No PR, só o que o PR afeta. Na main, tudo.
+      - name: Lint, tipos, testes e build
+        run: pnpm turbo run lint typecheck test build ${{ github.event_name == 'pull_request' && '--affected' || '' }}
+        env:
+          TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
+          # Só para o build e o typecheck (next typegen) do web e do admin; nenhuma chamada é feita.
+          API_URL: http://localhost:3333
+
+  api-banco:
+    name: Banco, testes e2e da API e cliente gerado
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app -d app"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Banco só do CI, descartado no fim do job. Não é segredo.
+      DATABASE_URL: postgresql://app:app@localhost:5432/app_test
+      SHADOW_DATABASE_URL: postgresql://app:app@localhost:5432/app_shadow
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependências
+        run: pnpm install --frozen-lockfile
+
+      # Os pacotes do workspace exportam dist/; a API precisa deles construídos.
+      - name: Build das dependências da API
+        run: pnpm turbo run build --filter=api^...
+
+      - name: Criar banco shadow
+        run: psql "postgresql://app:app@localhost:5432/app" -c 'CREATE DATABASE app_shadow'
+
+      - name: Schema e migrações batem (pnpm db:check)
+        run: pnpm db:check
+
+      - name: Testes e2e da API (autorização, posse, inventário de rotas)
+        run: pnpm --filter api test:e2e
+
+      - name: Cliente da API atualizado (pnpm gen:client:check)
+        run: pnpm gen:client:check
+
+  # Na máquina, o hook commit-msg do lefthook faz a mesma conferência. Aqui ela vale para todo
+  # mundo, inclusive para quem está sem os hooks instalados.
+  commits:
+    name: Commits (mensagem e tamanho)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Histórico completo: o commitlint lê os commits entre a base e o topo do PR.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependências
+        run: pnpm install --frozen-lockfile
+
+      # Commit fora do padrão: reescreva a mensagem (git commit --amend ou git rebase) na sua
+      # branch e envie de novo. Commits de merge ("Merge branch ...") são ignorados.
+      - name: Conventional Commits em todos os commits do PR
+        run: pnpm exec commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
+      # No máximo 2 arquivos por commit, fora os gerados (CLAUDE.md). Exceção só com a linha
+      # "Commit-Grande: <motivo>" na mensagem. Commits de bots (Renovate) ficam de fora.
+      - name: Até 2 arquivos por commit
+        run: node scripts/commit-size.mjs --range "$BASE_SHA" "$HEAD_SHA"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
+  segredos:
+    name: Segredos (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # CLI do gitleaks pela imagem oficial (licença MIT; a gitleaks-action exige licença para
+      # organizações). Varre todo o histórico com a config .gitleaks.toml da raiz.
+      - name: Procurar segredos no histórico
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD:/repo" -w /repo \
+            ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            git /repo --redact --verbose --no-banner
+
+  dependencias:
+    name: Vulnerabilidades (pnpm audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # Bloqueia com vulnerabilidade alta ou crítica. O Renovate abre os PRs de atualização.
+      - name: pnpm audit
+        run: pnpm audit --audit-level high

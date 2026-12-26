@@ -1,0 +1,46 @@
+# dependências e builds
+node_modules/
+dist/
+build/
+.next/
+out/
+.turbo/
+coverage/
+*.tsbuildinfo
+.expo/
+web-build/
+ios/
+android/
+
+# ambiente: só o .env.example entra no git
+.env
+.env.*
+!.env.example
+
+# chaves, certificados e dumps
+*.pem
+*.key
+*.p12
+*.p8
+*.jks
+*.keystore
+*.mobileprovision
+*.sql.gz
+*.dump
+
+# gerado pelo Prisma
+apps/api/src/generated/
+
+# sistema e editores
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Configuração pessoal do Claude Code (a do projeto, .claude/ e .mcp.json, entra no git)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Mapa do código do graphify: cada dev gera o seu (ADR 0009)
+graphify-out/

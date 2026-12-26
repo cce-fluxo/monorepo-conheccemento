@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "GRAPHIFY_BACKEND": "none",
+    "GEMINI_API_KEY": "",
+    "GOOGLE_API_KEY": ""
+  },
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Read(**/.env.development)",
+      "Read(**/.env.dev)",
+      "Read(**/.env.test)",
+      "Read(**/.env.homolog)",
+      "Read(**/.env.homologacao)",
+      "Read(**/.env.staging)",
+      "Read(**/.env.production)",
+      "Read(**/.env.prod)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.crt)",
+      "Read(**/*.cer)",
+      "Read(**/*.p12)",
+      "Read(**/*.pfx)",
+      "Read(**/*.p8)",
+      "Read(**/*.jks)",
+      "Read(**/*.keystore)",
+      "Read(**/*.mobileprovision)",
+      "Read(**/id_rsa*)",
+      "Read(**/id_ed25519*)",
+      "Read(**/*credentials*.json)",
+      "Read(**/service-account*.json)",
+      "Read(**/secrets/**)",
+      "Read(**/*.dump)",
+      "Read(**/*.sql.gz)",
+      "Read(**/*.sql.zip)",
+      "Read(**/*.bak)",
+      "Read(**/*.backup)",
+      "Read(**/dumps/**)",
+      "Read(**/backups/**)",
+      "Read(**/*.log)",
+      "Read(**/logs/**)"
+    ]
+  }
+}

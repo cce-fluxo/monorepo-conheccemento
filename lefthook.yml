@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://lefthook.dev/schema.json
+#
+# Hooks do git, instalados pelo `pnpm install`. Docs: https://lefthook.dev/
+# Eles adiantam o que o CI confere; o CI continua sendo a barreira final.
+# Para pular um job numa emergência: LEFTHOOK_EXCLUDE=gitleaks git commit ...
+# (nunca use `git commit --no-verify` para esconder problema).
+
+pre-commit:
+  jobs:
+    - name: prettier
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+
+    - name: gitleaks
+      run: node scripts/gitleaks-staged.mjs
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+    # No máximo 2 arquivos por commit, fora os gerados (CLAUDE.md). Roda no commit-msg porque a
+    # exceção ("Commit-Grande: <motivo>") fica na mensagem.
+    - name: tamanho do commit
+      run: node scripts/commit-size.mjs --staged {1}
+
+# Mapa do código (graphify, ADR 0009): atualiza o grafo depois que o git muda o código. Só age
+# para quem instalou o graphify e gerou o grafo; para os outros, o script sai sem fazer nada.
+post-commit:
+  jobs:
+    - name: graphify
+      run: node scripts/graphify-update.mjs post-commit
+
+post-checkout:
+  jobs:
+    - name: graphify
+      run: node scripts/graphify-update.mjs post-checkout {1} {2} {3}
+
+post-merge:
+  jobs:
+    - name: graphify
+      run: node scripts/graphify-update.mjs post-merge
+
+post-rewrite:
+  jobs:
+    - name: graphify
+      run: node scripts/graphify-update.mjs post-rewrite {1}

@@ -1,0 +1,172 @@
+// Esquema do banco. Toda mudança passa por `pnpm db:migrate` e vai no PR junto com a migração.
+// Convenções: IDs UUID v7, createdAt/updatedAt em todo modelo, tabelas em snake_case no plural.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Better Auth: usuários, sessões, contas, verificações, 2FA e rate limit.
+// Não renomeie campos destes modelos: o Better Auth depende dos nomes.
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // plugin admin: o papel é sempre decidido no servidor
+  role       String    @default("user")
+  banned     Boolean?  @default(false)
+  banReason  String?
+  banExpires DateTime?
+
+  // plugin twoFactor
+  twoFactorEnabled Boolean? @default(false)
+
+  // LGPD: pedido de exclusão (conta bloqueada) e data em que os dados foram anonimizados
+  deletionRequestedAt DateTime?
+  anonymizedAt        DateTime?
+
+  sessions   Session[]
+  accounts   Account[]
+  twoFactors TwoFactor[]
+  consents   Consent[]
+  notes      Note[]
+
+  @@map("users")
+}
+
+model Session {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  expiresAt      DateTime
+  token          String   @unique
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  ipAddress      String?
+  userAgent      String?
+  impersonatedBy String?
+  userId         String   @db.Uuid
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Account {
+  id                    String    @id @default(uuid(7)) @db.Uuid
+  accountId             String
+  providerId            String
+  userId                String    @db.Uuid
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verification {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+model TwoFactor {
+  id                      String    @id @default(uuid(7)) @db.Uuid
+  secret                  String
+  backupCodes             String
+  verified                Boolean?  @default(true)
+  failedVerificationCount Int?      @default(0)
+  lockedUntil             DateTime?
+  userId                  String    @db.Uuid
+  user                    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([secret])
+  @@index([userId])
+  @@map("two_factors")
+}
+
+model RateLimit {
+  id          String @id @default(uuid(7)) @db.Uuid
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@map("rate_limits")
+}
+
+// ---------------------------------------------------------------------------
+// Privacidade (LGPD) e auditoria
+// ---------------------------------------------------------------------------
+
+/// Aceite de termos e aviso de privacidade, com versão, data e canal.
+model Consent {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  userId     String   @db.Uuid
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  document   String // "terms" | "privacy"
+  version    String
+  channel    String // "web" | "admin" | "mobile"
+  acceptedAt DateTime @default(now())
+
+  @@index([userId, document])
+  @@map("consents")
+}
+
+/// Quem fez o quê em dado pessoal ou ação de admin. Nunca grave o dado em si aqui.
+model AuditLog {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  actorId    String?  @db.Uuid
+  action     String // ex.: "privacy.export", "admin.user.ban"
+  targetType String?
+  targetId   String?
+  requestId  String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([actorId, createdAt])
+  @@index([targetType, targetId])
+  @@map("audit_logs")
+}
+
+// ---------------------------------------------------------------------------
+// Exemplo: anotações do usuário. Mostra o padrão de posse. Apague quando não precisar.
+// ---------------------------------------------------------------------------
+
+model Note {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  ownerId   String   @db.Uuid
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title     String
+  content   String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId, createdAt])
+  @@map("notes")
+}

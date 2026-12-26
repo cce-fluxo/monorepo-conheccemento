@@ -1,0 +1,31 @@
+{
+  "name": "@repo/ui-native",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Componentes do app mobile (React Native + NativeWind), com os mesmos tokens do web. Consumido como código-fonte.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@repo/config": "workspace:*",
+    "@types/react": "^19.3.3",
+    "eslint": "catalog:",
+    "nativewind": "^4.2.7",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "nativewind": "^4.2.0",
+    "react": ">=19.0.0",
+    "react-native": "*"
+  },
+  "dependencies": {
+    "react-native-css-interop": "0.2.7"
+  }
+}

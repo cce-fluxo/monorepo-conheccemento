@@ -1,0 +1,18 @@
+# Quem precisa aprovar mudanças em áreas sensíveis.
+# SUBSTITUA @cce-fluxo/lideres-tecnicos pelo time (ou usuário) real do projeto ao criar o
+# repositório a partir do template. Ative "Require review from Code Owners" na proteção da main.
+# A última regra que casa com o arquivo vence.
+
+# Autenticação, privacidade (LGPD) e banco
+/apps/api/src/auth/       @cce-fluxo/lideres-tecnicos
+/apps/api/src/privacy/    @cce-fluxo/lideres-tecnicos
+/apps/api/prisma/         @cce-fluxo/lideres-tecnicos
+
+# CI, regras do repositório e constituição do Spec Kit
+/.github/                 @cce-fluxo/lideres-tecnicos
+/.specify/memory/         @cce-fluxo/lideres-tecnicos
+
+# Configuração de IA (skills, MCP, bloqueios, roteiro de revisão) e regras para IA
+/.claude/                 @cce-fluxo/lideres-tecnicos
+/.mcp.json                @cce-fluxo/lideres-tecnicos
+/CLAUDE.md                @cce-fluxo/lideres-tecnicos

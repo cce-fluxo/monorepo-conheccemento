@@ -1,0 +1,7 @@
+{
+  "extends": "@repo/config/tsconfig/nest.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["src", "test", "prisma", "prisma.config.ts", "vitest.config.mts"]
+}

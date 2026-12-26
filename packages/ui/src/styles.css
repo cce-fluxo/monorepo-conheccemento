@@ -1,0 +1,16 @@
+/* Estilos base de web e admin. Cada app importa este arquivo no seu globals.css. */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@repo/config/theme.css';
+
+/* Classes usadas pelos componentes deste pacote. */
+@source './';
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}

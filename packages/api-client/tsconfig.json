@@ -1,0 +1,10 @@
+{
+  "extends": "@repo/config/tsconfig/library.json",
+  "compilerOptions": {
+    // Consumido só por bundlers (Next e Metro); o código gerado importa pastas sem extensão.
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noUncheckedIndexedAccess": false
+  },
+  "include": ["src", "orval.config.ts"]
+}

@@ -1,0 +1,19 @@
+# Quebra de linha LF em todo texto, também no Windows. Sem isso o Git converte para CRLF ao
+# baixar, o Prettier acusa todos os arquivos e os scripts bash do Spec Kit deixam de rodar.
+* text=auto eol=lf
+
+# Arquivos que o Windows abre melhor com CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binários: nunca converter.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

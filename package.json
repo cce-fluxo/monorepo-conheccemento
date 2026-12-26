@@ -1,0 +1,38 @@
+{
+  "name": "cce-base",
+  "private": true,
+  "description": "Monorepo-modelo dos projetos CCE: API (NestJS), web e admin (Next.js) e mobile (Expo).",
+  "packageManager": "pnpm@10.26.2",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && turbo run lint typecheck test build && pnpm db:check && pnpm gen:client:check",
+    "env:init": "node scripts/env-init.mjs",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter api db:migrate",
+    "db:seed": "pnpm --filter api db:seed",
+    "db:check": "pnpm --filter api db:check",
+    "db:studio": "pnpm --filter api db:studio",
+    "gen:client": "pnpm --filter api openapi:export && pnpm --filter @repo/api-client generate",
+    "gen:client:check": "pnpm gen:client && git diff --exit-code -- packages/api-client/src apps/api/openapi.json",
+    "gen:module": "node scripts/gen-module.mjs"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "lefthook": "catalog:",
+    "prettier": "catalog:",
+    "prettier-plugin-tailwindcss": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  }
+}
