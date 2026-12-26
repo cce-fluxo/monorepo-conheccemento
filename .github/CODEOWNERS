@@ -4,15 +4,15 @@
 # A última regra que casa com o arquivo vence.
 
 # Autenticação, privacidade (LGPD) e banco
-/apps/api/src/auth/       @cce-fluxo/lideres-tecnicos
-/apps/api/src/privacy/    @cce-fluxo/lideres-tecnicos
-/apps/api/prisma/         @cce-fluxo/lideres-tecnicos
+/apps/api/src/auth/       @GabrielGasparAgostinho
+/apps/api/src/privacy/    @GabrielGasparAgostinho
+/apps/api/prisma/         @GabrielGasparAgostinho
 
 # CI, regras do repositório e constituição do Spec Kit
-/.github/                 @cce-fluxo/lideres-tecnicos
-/.specify/memory/         @cce-fluxo/lideres-tecnicos
+/.github/                 @GabrielGasparAgostinho
+/.specify/memory/         @GabrielGasparAgostinho
 
 # Configuração de IA (skills, MCP, bloqueios, roteiro de revisão) e regras para IA
-/.claude/                 @cce-fluxo/lideres-tecnicos
-/.mcp.json                @cce-fluxo/lideres-tecnicos
-/CLAUDE.md                @cce-fluxo/lideres-tecnicos
+/.claude/                 @GabrielGasparAgostinho
+/.mcp.json                @GabrielGasparAgostinho
+/CLAUDE.md                @GabrielGasparAgostinho
