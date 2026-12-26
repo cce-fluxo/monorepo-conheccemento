@@ -44,3 +44,9 @@ CLAUDE.local.md
 
 # Mapa do código do graphify: cada dev gera o seu (ADR 0009)
 graphify-out/
+
+# Skills do Prisma instaladas por ferramenta externa (apps/api/skills-lock.json)
+apps/api/.agents/
+apps/api/.claude/
+apps/api/.windsurf/
+apps/api/skills-lock.json
