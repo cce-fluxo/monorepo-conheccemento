@@ -36,6 +36,10 @@ overrides:
   # mysql2 <= 3.24.6 tem SQL injection (GHSA-f763-mv98-9rv9). Vem como dependência opcional de
   # prisma e better-auth; o projeto usa Postgres. Remova quando eles trouxerem mysql2 >= 3.25.0.
   mysql2: ^3.25.0
+  # O domutils <= 4.0.2 tem DoS por HTML muito aninhado (GHSA-42h4-gpjh-8xhf e GHSA-67qx-9g9r-35qr).
+  # Vem de @react-email/render > html-to-text > htmlparser2. Remova quando o htmlparser2 usado pelo
+  # html-to-text aceitar domutils >= 4.1.0.
+  domutils: ^4.1.0
 
 packageExtensions:
   '@nestjs/platform-express':
