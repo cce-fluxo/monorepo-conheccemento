@@ -15,14 +15,14 @@ Cada Coordenação precisa encontrar, manter e ensinar o seu conhecimento sem de
 pessoa certa (hipótese a confirmar com membros e líderes). As metas são propostas, sem medição de
 partida, e devem ser revistas após o primeiro mês.
 
-| Objetivo                            | Meta proposta                          |
-| ----------------------------------- | -------------------------------------- |
-| Encontrar respostas sozinho         | 70% das buscas terminam em conteúdo aberto (3 meses) |
-| Registrar o conhecimento            | 15 docs publicadas por Coordenação (3 meses) |
-| Criar hábito de uso                 | 60% dos membros ativos por mês (3 meses) |
-| Capacitar os membros                | 50% das matrículas concluídas          |
-| Fortalecer a marca                  | 25% dos externos concluem o curso      |
-| Manter o conteúdo confiável (Fase 2) | 85% das docs dentro da validade       |
+| Objetivo                             | Meta proposta                                        |
+| ------------------------------------ | ---------------------------------------------------- |
+| Encontrar respostas sozinho          | 70% das buscas terminam em conteúdo aberto (3 meses) |
+| Registrar o conhecimento             | 15 docs publicadas por Coordenação (3 meses)         |
+| Criar hábito de uso                  | 60% dos membros ativos por mês (3 meses)             |
+| Capacitar os membros                 | 50% das matrículas concluídas                        |
+| Fortalecer a marca                   | 25% dos externos concluem o curso                    |
+| Manter o conteúdo confiável (Fase 2) | 85% das docs dentro da validade                      |
 
 ## Papéis
 
@@ -35,11 +35,11 @@ do outro sistema da empresa, junto com o login; o membro não o altera.
 
 ## Escopo por fase
 
-| Fase                          | Entrega                                                                                                  |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
-| **1 (MVP)**                   | Login interno e externo, papéis, documentações (editor, versões, aprovação de toda doc nova), cursos (player, quiz, certificado simples), Home e busca, campanhas externas, fila de aprovação e indicadores básicos |
-| **2: conhecimento vivo**      | Sugestão de edição, validade e curadoria, mural de pedidos, desafios práticos, trilha de onboarding, pílulas, glossário, especialistas e gamificação, túnel para a IA interna (busca vetorial + palavra-chave) |
-| **3: IA e avançados**         | Chat com a base, servidor MCP, vídeo/áudio para doc, duplicidade/resumo/quiz, grafo, digest, PDF e apresentação |
+| Fase                     | Entrega                                                                                                                                                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1 (MVP)**              | Login interno e externo, papéis, documentações (editor, versões, aprovação de toda doc nova), cursos (player, quiz, certificado simples), Home e busca, campanhas externas, fila de aprovação e indicadores básicos |
+| **2: conhecimento vivo** | Sugestão de edição, validade e curadoria, mural de pedidos, desafios práticos, trilha de onboarding, pílulas, glossário, especialistas e gamificação, túnel para a IA interna (busca vetorial + palavra-chave)      |
+| **3: IA e avançados**    | Chat com a base, servidor MCP, vídeo/áudio para doc, duplicidade/resumo/quiz, grafo, digest, PDF e apresentação                                                                                                     |
 
 Fora de escopo: bots para Slack, Discord e Microsoft Teams.
 
