@@ -18,24 +18,24 @@ V.painel = () => {
       seed: 7,
     }) +
     `<div class="wrap">${S.kill ? alertBox('<b>Acesso de IA desligado.</b> O túnel e o servidor MCP não respondem consultas.', 'er', 'power', `<span class="end">${bt('Abrir integrações', '#integracoes', 'o p')}</span>`) : ''}
-  <div class="g4 k2">${kpi('Esperando aprovação', pend(), `${S.appr.filter((a) => a.d >= 3).length} há 3 dias ou mais`, { c: 'hot', h: '#aprovacoes' })}${kpi('Docs dentro da validade', Math.round(((DOCS.length - vencidas().length) / DOCS.length) * 100) + '%', `${vencidas().length} para revisar · meta 85%`, { h: '#curadoria' })}${kpi('Pessoas ativas no mês', '31', 'de 48 pessoas · 65%', { h: '#analytics' })}${kpi(
+  <div class="g4 k2">${kpi('Esperando aprovação', pend(), `${S.appr.filter((a) => a.d >= 3).length} há 3 dias ou mais`, { c: 'hot', h: '#aprovacoes' })}${kpi('Docs dentro da validade', Math.round(((DOCS.length - vencidas().length) / DOCS.length) * 100) + '%', `${vencidas().length} para revisar, meta 85%`, { h: '#curadoria' })}${kpi('Pessoas ativas no mês', '31', 'de 48 pessoas, 65%', { h: '#analytics' })}${kpi(
     'Externos matriculados',
     S.camp.filter((c) => c.st === 'Ativa').reduce((a, c) => a + c.f[0], 0),
     `em ${pl(S.camp.filter((c) => c.st === 'Ativa').length, 'campanha ativa', 'campanhas ativas')}`,
     { c: 'pk', h: '#campanhas' },
   )}</div>
-  <div class="side"><div class="stack"><section class="card"><header>${ic('circle-check-big')}<h2>Há mais tempo na fila</h2><a class="lk end" href="#aprovacoes">Ver todas</a></header>${
+  <div class="side"><div class="stack"><section class="card"><header><h2>Há mais tempo na fila</h2><a class="lk end" href="#aprovacoes">Ver todas</a></header>${
     [...S.appr]
       .sort((a, b) => b.d - a.d)
       .slice(0, 4)
       .map(
         (a) =>
-          `<a class="li" href="#aprovacoes" data-a="appr-go:${a.id}">${tile(a.c)}<span class="gr"><span class="tt">${esc(a.t)}</span><span class="sm t2" style="display:block">${a.k} · ${per(a.by).n}</span></span><span class="sm nw ${a.d >= 3 ? 'er b' : ''}">${wait(a.d)}</span></a>`,
+          `<a class="li" href="#aprovacoes" data-a="appr-go:${a.id}">${tile(a.c)}<span class="gr"><span class="tt">${esc(a.t)}</span><span class="sm t2" style="display:block">${a.k}, ${per(a.by).n}</span></span><span class="sm nw ${a.d >= 3 ? 'er b' : ''}">${wait(a.d)}</span></a>`,
       )
       .join('') || empty('Fila em dia', 'Nenhum conteúdo espera aprovação.')
   }</section>
-  <section class="card"><header>${ic('chart-column')}<h2>Conteúdos abertos por semana</h2></header>${cols(sem, ['3/11', '10/11', '17/11', '24/11', '1/12', '8/12', '15/12', '22/12'], mx, 1)}<p class="sm t2" style="margin-top:12px">A semana de 22/12 está em andamento.</p></section></div>
-  <div class="stack"><section class="card"><header>${ic('network')}<h2>Conteúdos por coordenação</h2></header><div style="--lw:48px">${CK.map(
+  <section class="card"><header><h2>Conteúdos abertos por semana</h2></header>${cols(sem, ['3/11', '10/11', '17/11', '24/11', '1/12', '8/12', '15/12', '22/12'], mx, 1)}<p class="sm t2" style="margin-top:12px">A semana de 22/12 está em andamento.</p></section></div>
+  <div class="stack"><section class="card"><header><h2>Conteúdos por coordenação</h2></header><div style="--lw:48px">${CK.map(
     (k) => [
       k,
       DOCS.filter((d) => d.c === k).length +
@@ -47,7 +47,7 @@ V.painel = () => {
     .map(([k, n]) => hbar(k, n, 12, n, HUE[k], `${COORDS[k].n}: ${n} conteúdos`))
     .join(
       '',
-    )}</div></section><section class="card"><header>${ic('scroll-text')}<h2>Últimas ações</h2><a class="lk end" href="#auditoria">Ver auditoria</a></header>${done.map((l) => `<div class="li"><span class="gr"><span class="tt">${esc(l[2])}</span><span class="sm t2" style="display:block">${esc(l[3])}</span><span class="sm t2">${per(l[1]).n} · ${l[0]}</span></span></div>`).join('')}</section></div></div></div>`
+    )}</div></section><section class="card"><header><h2>Últimas ações</h2><a class="lk end" href="#auditoria">Ver auditoria</a></header>${done.map((l) => `<div class="li"><span class="gr"><span class="tt">${esc(l[2])}</span><span class="sm t2" style="display:block">${esc(l[3])}</span><span class="sm t2">${per(l[1]).n}, ${l[0]}</span></span></div>`).join('')}</section></div></div></div>`
   );
 };
 const cols = (v, l, mx, last) =>
@@ -75,7 +75,7 @@ V.aprovacoes = () => {
       ics: ['circle-check-big', 'file-check', 'git-pull-request', 'target'],
       seed: 17,
     }) +
-    `<div class="wrap"><div class="flt">${chips('ak', kinds, k)}<span class="end">${sel('f-ac', 'Coordenação', [['Todas', 'Todas as coordenações'], ...CK], c, 'data-s="ac"')}</span></div>${!L.length ? `<section class="card">${S.appr.length ? empty('Nada com esses filtros', 'Há itens de outros tipos ou coordenações na fila.', bt('Limpar filtros', 'aclear', 'o')) : empty('Fila em dia', 'Quando alguém enviar um conteúdo, ele aparece aqui.')}</section>` : `<div style="display:grid;gap:24px;align-items:start" class="apg"><section class="card flush" aria-label="Fila">${L.map((a) => `<button type="button" class="les u-${a.c}" style="border-radius:0;padding:14px 16px;border-bottom:1px solid var(--line)" ${a === cur ? 'aria-current="true"' : ''} data-a="appr:${a.id}">${tile(a.c)}<span class="gr"><span class="b" style="display:block">${esc(a.t)}</span><span class="sm t2">${a.k} · ${per(a.by).n} · <span class="${a.d >= 3 ? 'er b' : ''}">${wait(a.d)}</span></span></span></button>`).join('')}</section>${apprDetail(cur)}</div>`}</div>`
+    `<div class="wrap"><div class="flt">${chips('ak', kinds, k)}<span class="end">${sel('f-ac', 'Coordenação', [['Todas', 'Todas as coordenações'], ...CK], c, 'data-s="ac"')}</span></div>${!L.length ? `<section class="card">${S.appr.length ? empty('Nada com esses filtros', 'Há itens de outros tipos ou coordenações na fila.', bt('Limpar filtros', 'aclear', 'o')) : empty('Fila em dia', 'Quando alguém enviar um conteúdo, ele aparece aqui.')}</section>` : `<div style="display:grid;gap:24px;align-items:start" class="apg"><section class="card flush" aria-label="Fila">${L.map((a) => `<button type="button" class="les u-${a.c}" style="border-radius:0;padding:14px 16px;border-bottom:1px solid var(--line)" ${a === cur ? 'aria-current="true"' : ''} data-a="appr:${a.id}">${tile(a.c)}<span class="gr"><span class="b" style="display:block">${esc(a.t)}</span><span class="sm t2">${a.k}, ${per(a.by).n}, <span class="${a.d >= 3 ? 'er b' : ''}">${wait(a.d)}</span></span></span></button>`).join('')}</section>${apprDetail(cur)}</div>`}</div>`
   );
 };
 const apprDetail = (a) => {
@@ -123,7 +123,7 @@ V.curadoria = () => {
             ]),
           )
         : empty('Nada para revisar', 'Todas as docs estão dentro da validade.')
-    }</section>${own.length ? `<section class="card"><header>${ic('user-x')}<h2>Docs de quem saiu</h2></header><p class="t2" style="margin-bottom:12px">Continuam publicadas e precisam de uma nova pessoa responsável.</p>${own.map((d) => `<div class="li">${tile(d.c)}<span class="gr"><a class="tt" href="#doc-${d.id}">${d.t}</a><span class="sm t2" style="display:block">Escrita por ${per(d.by).n}, conta desativada. Provisoriamente com você.</span></span>${bt('Transferir', 'transf:' + d.id, 'o p')}</div>`).join('')}</section>` : ''}</div>`
+    }</section>${own.length ? `<section class="card"><header><h2>Docs de quem saiu</h2></header><p class="t2" style="margin-bottom:12px">Continuam publicadas e precisam de uma nova pessoa responsável.</p>${own.map((d) => `<div class="li">${tile(d.c)}<span class="gr"><a class="tt" href="#doc-${d.id}">${d.t}</a><span class="sm t2" style="display:block">Escrita por ${per(d.by).n}, conta desativada. Provisoriamente com você.</span></span>${bt('Transferir', 'transf:' + d.id, 'o p')}</div>`).join('')}</section>` : ''}</div>`
   );
 };
 
@@ -132,7 +132,7 @@ V.conteudos = () => {
   const tb = st('cm', 'formacoes'),
     T = {
       coord: () =>
-        `<div class="stack">${CK.map((k) => `<section class="card row wr u-${k}">${tile(k, 'style="width:56px;height:56px;border-radius:14px"')}<div class="gr" style="min-width:200px"><h3 style="font-size:20px">${k} · ${COORDS[k].n}</h3><p class="sm t2">Liderança: ${COORDS[k].lid.map((l) => per(l).n).join(', ')}</p></div><span class="sm">${FORMS.filter((f) => f.c === k).length} formação · ${COURSES.filter((f) => f.c === k).length} cursos · ${DOCS.filter((f) => f.c === k).length} docs</span>${bt('Mudar liderança', 'lead:' + k, 'o p')}</section>`).join('')}</div>`,
+        `<div class="stack">${CK.map((k) => `<section class="card row wr u-${k}">${tile(k, 'style="width:56px;height:56px;border-radius:14px"')}<div class="gr" style="min-width:200px"><h3 style="font-size:20px">${k}, ${COORDS[k].n}</h3><p class="sm t2">Liderança: ${COORDS[k].lid.map((l) => per(l).n).join(', ')}</p></div><span class="sm">${FORMS.filter((f) => f.c === k).length} formação, ${COURSES.filter((f) => f.c === k).length} cursos, ${DOCS.filter((f) => f.c === k).length} docs</span>${bt('Mudar liderança', 'lead:' + k, 'o p')}</section>`).join('')}</div>`,
       formacoes: () =>
         `<p class="t2">Arraste ou use as setas para mudar a ordem. O progresso de quem já começou não se perde.</p><div class="g2">${FORMS.map(
           (f) =>
@@ -157,7 +157,7 @@ V.conteudos = () => {
             ['', 'r'],
           ],
           L.map((x) => [
-            `<div class="row"><span style="width:80px;border-radius:8px;overflow:hidden;line-height:0;flex:none">${cArt(x)}</span><div><a class="tt" href="#montar-${x.id}">${x.t}</a><div class="sm t2">${x.c} · ${per(x.ins).n}</div></div></div>`,
+            `<div class="row"><span style="width:80px;border-radius:8px;overflow:hidden;line-height:0;flex:none">${cArt(x)}</span><div><a class="tt" href="#montar-${x.id}">${x.t}</a><div class="sm t2">${x.c}, ${per(x.ins).n}</div></div></div>`,
             stBadge(x.st),
             visB(x.vis),
             `<span class="num">${x.mat}</span>`,
@@ -392,16 +392,16 @@ V.campanhas = () =>
     seed: 58,
     acts:
       bt('Criar campanha', 'camp-new', '', 'plus') +
-      bt('Ver como externo', '#portal-externo', 'g', 'eye'),
+      bt('Ver como visitante', '#ver-visitante', 'g', 'eye'),
   }) +
   `<div class="wrap"><div class="g3">${S.camp
     .map((c) => {
       const k = by(COURSES, c.cur);
-      return `<a class="cv u-${k.c}" href="#campanha-${c.id}"><div class="im">${cArt(k)}<span class="tag">${stBadge(c.st)}</span></div><div class="bd"><h3>${esc(c.t)}</h3><p class="sm t2">${k.t} · ${k.c}</p><div class="st8" style="margin-top:8px;--pc:var(--c)"><div class="row sm"><b class="num">${c.f[0]} de ${c.vag} vagas</b><span class="end t2">até ${c.fim}</span></div>${bar(Math.round((c.f[0] / c.vag) * 100), 'Vagas ocupadas')}</div></div></a>`;
+      return `<a class="cv u-${k.c}" href="#campanha-${c.id}"><div class="im">${cArt(k)}<span class="tag">${stBadge(c.st)}</span></div><div class="bd"><h3>${esc(c.t)}</h3><p class="sm t2">${k.t}, ${k.c}</p><div class="st8" style="margin-top:8px;--pc:var(--c)"><div class="row sm"><b class="num">${c.f[0]} de ${c.vag} vagas</b><span class="end t2">até ${c.fim}</span></div>${bar(Math.round((c.f[0] / c.vag) * 100), 'Vagas ocupadas')}</div></div></a>`;
     })
     .join(
       '',
-    )}</div><section class="card"><header>${ic('chart-column')}<h2>Conclusão por campanha</h2><span class="end sm t2">Concluíram, entre quem começou · meta proposta 25%</span></header><div style="--lw:260px">${S.camp
+    )}</div><section class="card"><header><h2>Conclusão por campanha</h2><span class="end sm t2">Concluíram, entre quem começou, meta proposta 25%</span></header><div style="--lw:260px">${S.camp
     .filter((c) => c.f[1])
     .map((c) => {
       const v = Math.round((c.f[2] / c.f[1]) * 100);
@@ -463,9 +463,38 @@ V.campanha = (id) => {
       )}</dl>${on ? bt('Aumentar vagas', 'camp-vag:' + id, 'o p') : ''}</section>${c.or.length ? `<section class="card"><h2 class="b" style="margin-bottom:12px">De onde vieram</h2><div style="--lw:110px">${c.or.map(([o, n]) => hbar(o, n, c.or[0][1], n, '#5580aa', `${n} cadastros`)).join('')}</div></section>` : ''}</div></div></div>`
   );
 };
-V['portal-externo'] = (arg) => {
-  const c = by(COURSES, arg || 'html-css');
-  return `<div style="background:#101820;color:#f9fbff;padding:10px 20px" class="row wr sm">${ic('eye')}<span class="gr">Você está vendo o que uma pessoa externa vê. Nada interno aparece aqui.</span><a class="b" href="#campanhas">Voltar à gestão</a></div><header style="background:var(--surface);padding:16px 40px;border-bottom:1px solid var(--line)" class="row"><b style="font:900 28px/1 var(--disp);text-transform:uppercase">Fluxo <span style="color:var(--brand-ic)">Cursos</span></b><nav class="end row"><a class="b sm" href="#portal-externo">Meu curso</a><button type="button" class="lk" data-a="extcert">Certificados</button></nav></header>${V.curso(c.id, 1)}`;
+// Visitante: só o curso liberado e os certificados
+const topoV = (on) =>
+  `<header class="vtop"><div class="tn"><a class="lg" href="#portal-externo">${skull()}${NOME}</a><nav aria-label="Principal"><a class="mi" href="#portal-externo" ${on === 0 ? 'aria-current="page"' : ''}>Meu curso</a><a class="mi" href="#certificados" ${on === 1 ? 'aria-current="page"' : ''}>Certificados</a></nav><div class="tr">${av(ME, 'x')}<span class="sm b nw vnm">${esc(ME)}</span><a class="ib" href="#entrar" aria-label="Sair" data-tip="Sair">${ic('log-out')}</a></div></div></header>`;
+V['portal-externo'] = () => {
+  const e = S.ext.find((x) => x.n === ME);
+  return (
+    topoV(0) +
+    (e?.st === 'Revogado'
+      ? negado(
+          'O seu acesso a este curso terminou',
+          'Os certificados que você já recebeu continuam disponíveis.',
+          bt('Ver certificados', '#certificados'),
+        )
+      : V.curso(S.vis.cur, 1))
+  );
+};
+V.certificados = () => {
+  const k = 'x-' + S.vis.cur,
+    c = by(COURSES, S.vis.cur),
+    p = prog(c, k),
+    fim = S.ext.find((x) => x.n === ME)?.st === 'Revogado';
+  return (
+    topoV(1) +
+    band(
+      'Certificados',
+      p === 100
+        ? 'Baixe ou compartilhe quando quiser.'
+        : 'O certificado aparece aqui quando você terminar o curso.',
+      { ics: ['award', 'graduation-cap', 'check'], seed: 27 },
+    ) +
+    `<div class="wrap u-${c.c}" style="--pc:var(--c)"><section class="card flush cgrid"><span class="ctm">${cArt(c)}</span><div class="st12" style="padding:24px"><h2 style="font-size:24px;line-height:30px">${esc(c.t)}</h2>${p === 100 ? `<p>Curso concluído, com ${c.h} horas.</p><div>${bt('Ver certificado', 'cert:' + k, '', 'award')}</div>` : `<div style="max-width:420px" class="st8">${bar(p)}<p>${nFeitas(k)} de ${lessons(c).length} aulas concluídas. ${c.des ? 'Falta também ter o desafio aprovado.' : ''}</p></div>${fim ? '' : `<div>${bt('Continuar curso', aulaH(k), '', 'play')}</div>`}`}</div></section></div>`
+  );
 };
 
 // Analytics
@@ -474,11 +503,11 @@ V.analytics = () => {
     ses = [18, 22, 25, 24, 29, 31];
   const T = {
     uso: () =>
-      `<div class="g4 k2">${kpi('Pessoas ativas em dezembro', '31', '65% de 48 pessoas · mês parcial', { c: 'hot' })}${kpi('Buscas que abriram conteúdo', '68%', '2 pontos abaixo da meta de 70%')}${kpi('Docs publicadas', DOCS.length, 'nas cinco coordenações')}${kpi(
+      `<div class="g4 k2">${kpi('Pessoas ativas em dezembro', '31', '65% de 48 pessoas, mês parcial', { c: 'hot' })}${kpi('Buscas que abriram conteúdo', '68%', '2 pontos abaixo da meta de 70%')}${kpi('Docs publicadas', DOCS.length, 'nas cinco coordenações')}${kpi(
         'Cursos concluídos',
         COURSES.reduce((a, c) => a + c.fim, 0),
         `de ${COURSES.reduce((a, c) => a + c.mat, 0)} matrículas`,
-      )}</div><div class="g2"><section class="card"><header>${ic('users')}<h2>Pessoas ativas por mês</h2></header>${cols(ses, ['jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'], 36, 1).replace(/Semana de/g, 'Mês de')}<p class="sm t2" style="margin-top:12px">Dezembro ainda não terminou.</p></section><section class="card"><header>${ic('network')}<h2>Quem usa, por coordenação</h2></header><div style="--lw:48px">${[
+      )}</div><div class="g2"><section class="card"><header><h2>Pessoas ativas por mês</h2></header>${cols(ses, ['jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'], 36, 1).replace(/Semana de/g, 'Mês de')}<p class="sm t2" style="margin-top:12px">Dezembro ainda não terminou.</p></section><section class="card"><header><h2>Quem usa, por coordenação</h2></header><div style="--lw:48px">${[
         ['CCE', 83],
         ['PRO', 73],
         ['QAB', 57],
@@ -491,13 +520,13 @@ V.analytics = () => {
           '',
         )}</div><p class="sm t2" style="margin-top:12px">Pessoas ativas no mês sobre o total da coordenação.</p></section></div>`,
     form: () =>
-      `<section class="card"><header>${ic('route')}<h2>Progresso por formação</h2></header><div style="--lw:240px">${[
+      `<section class="card"><header><h2>Progresso por formação</h2></header><div style="--lw:240px">${[
         ...FORMS,
       ]
         .sort((a, b) => b.pr - a.pr)
         .map((f) =>
           hbar(
-            `${esc(f.t)} · ${f.c}`,
+            `${esc(f.t)}, ${f.c}`,
             f.pr,
             100,
             f.pr + '%',
@@ -518,9 +547,9 @@ V.analytics = () => {
         ]),
       )}</section>`,
     busca: () =>
-      `<section class="card"><header>${ic('search')}<h2>Buscas sem resultado</h2><span class="end sm t2">Últimos 30 dias</span></header><p class="t2" style="margin-bottom:12px">Cada termo mostra uma doc que falta escrever.</p>${NOBUSCA.map(([t, n], i) => `<div class="row" style="margin-bottom:8px"><div class="rk gr"><i style="width:${(n / 23) * 100}%"></i><b>${i + 1}</b><span>${t}</span><span class="end num">${pl(n, 'busca', 'buscas')}</span></div>${bt('Pedir doc', 'req-new:' + t, 'o p')}</div>`).join('')}</section>`,
+      `<section class="card"><header><h2>Buscas sem resultado</h2><span class="end sm t2">Últimos 30 dias</span></header><p class="t2" style="margin-bottom:12px">Cada termo mostra uma doc que falta escrever.</p>${NOBUSCA.map(([t, n], i) => `<div class="row" style="margin-bottom:8px"><div class="rk gr"><i style="width:${(n / 23) * 100}%"></i><b>${i + 1}</b><span>${t}</span><span class="end num">${pl(n, 'busca', 'buscas')}</span></div>${bt('Pedir doc', 'req-new:' + t, 'o p')}</div>`).join('')}</section>`,
     autoria: () =>
-      `<div class="g2"><section class="card"><header>${ic('trophy')}<h2>Quem mais contribuiu</h2><a class="lk end" href="#ranking">Ver ranking</a></header>${Object.values(
+      `<div class="g2"><section class="card"><header><h2>Quem mais contribuiu</h2><a class="lk end" href="#ranking">Ver ranking</a></header>${Object.values(
         P,
       )
         .filter((p) => p.st === 'Ativo')
@@ -530,9 +559,7 @@ V.analytics = () => {
           (p, i) =>
             `<div class="rk" style="margin-bottom:4px"><i style="width:${(p.pts / 1240) * 100}%"></i><b>${i + 1}</b><span>${p.n}</span><span class="sm t2">${p.c}</span><span class="end num">${p.pts}</span></div>`,
         )
-        .join(
-          '',
-        )}</section><section class="card"><header>${ic('file-text')}<h2>Docs mais lidas</h2></header>${[
+        .join('')}</section><section class="card"><header><h2>Docs mais lidas</h2></header>${[
         ...DOCS,
       ]
         .sort((a, b) => b.v - a.v)
@@ -582,7 +609,7 @@ V.integracoes = () => {
     act = S.tok.filter((t) => t.on);
   const T = {
     geral: () =>
-      `<div class="g2"><section class="card st16" style="border-top:12px solid ${off ? '#767670' : '#fc4e03'}"><div class="row">${ic('cable', 'l')}<h2 style="font-size:24px">Túnel da IA interna</h2><span class="end">${off || !S.tun.on ? bg('Desligado', 'er', 'power') : bg('Funcionando', 'ok', 'check')}</span></div><p class="t2">O agente do sistema interno consulta a base em tempo real. Sem usuário identificado, vê só o que é Interno geral.</p><dl class="g2" style="gap:16px"><div><dt class="sm t2">Consultas hoje</dt><dd style="font:800 40px/1 var(--disp)">${off ? 0 : 184}</dd></div><div><dt class="sm t2">Resposta média</dt><dd style="font:800 40px/1 var(--disp)">${off ? '–' : '0,8 s'}</dd></div></dl><div class="row wr"><span class="sm t2 gr">Credencial trocada em ${S.tun.rot}</span>${bt('Trocar credencial', 'tun-rot', 'o p', 'refresh-cw')}</div></section><section class="card st16" style="border-top:12px solid ${off ? '#767670' : 'var(--inverse)'}"><div class="row">${ic('server', 'l')}<h2 style="font-size:24px">Servidor MCP</h2><span class="end">${off ? bg('Desligado', 'er', 'power') : bg('Funcionando', 'ok', 'check')}</span></div><p class="t2">Assistentes e IDEs entram com a conta da pessoa e herdam as permissões dela. Externos não têm acesso.</p><dl class="g2" style="gap:16px"><div><dt class="sm t2">Tokens ativos</dt><dd style="font:800 40px/1 var(--disp)">${act.length}</dd></div><div><dt class="sm t2">Consultas no mês</dt><dd style="font:800 40px/1 var(--disp)">${S.tok.reduce((a, t) => a + t.q, 0).toLocaleString('pt-BR')}</dd></div></dl><div>${bt('Ver tokens', 'tab:ig:tok', 'o p')}</div></section></div><section class="card row wr" style="background:${off ? 'var(--surface)' : 'var(--er-bg)'}">${ic('power', 'l')}<div class="gr" style="min-width:240px"><h2 style="font-size:20px">${off ? 'Acesso de IA desligado' : 'Desligar todo o acesso de IA'}</h2><p>${off ? 'Nenhuma IA consulta a base até você ligar de novo.' : 'Corta o túnel e o servidor MCP na hora. Use em caso de vazamento ou uso estranho.'}</p></div>${off ? bt('Ligar de novo', 'kill-off') : bt('Desligar acesso', 'kill-on', 'd')}</section>`,
+      `<div class="g2"><section class="card st16"><div class="row">${ic('cable', 'l')}<h2 style="font-size:24px">Túnel da IA interna</h2><span class="end">${off || !S.tun.on ? bg('Desligado', 'er', 'power') : bg('Funcionando', 'ok', 'check')}</span></div><p class="t2">O agente do sistema interno consulta a base em tempo real. Sem usuário identificado, vê só o que é Interno geral.</p><dl class="g2" style="gap:16px"><div><dt class="sm t2">Consultas hoje</dt><dd style="font:800 40px/1 var(--disp)">${off ? 0 : 184}</dd></div><div><dt class="sm t2">Resposta média</dt><dd style="font:800 40px/1 var(--disp)">${off ? '–' : '0,8 s'}</dd></div></dl><div class="row wr"><span class="sm t2 gr">Credencial trocada em ${S.tun.rot}</span>${bt('Trocar credencial', 'tun-rot', 'o p', 'refresh-cw')}</div></section><section class="card st16"><div class="row">${ic('server', 'l')}<h2 style="font-size:24px">Servidor MCP</h2><span class="end">${off ? bg('Desligado', 'er', 'power') : bg('Funcionando', 'ok', 'check')}</span></div><p class="t2">Assistentes e IDEs entram com a conta da pessoa e herdam as permissões dela. Externos não têm acesso.</p><dl class="g2" style="gap:16px"><div><dt class="sm t2">Tokens ativos</dt><dd style="font:800 40px/1 var(--disp)">${act.length}</dd></div><div><dt class="sm t2">Consultas no mês</dt><dd style="font:800 40px/1 var(--disp)">${S.tok.reduce((a, t) => a + t.q, 0).toLocaleString('pt-BR')}</dd></div></dl><div>${bt('Ver tokens', 'tab:ig:tok', 'o p')}</div></section></div><section class="card row wr" style="background:${off ? 'var(--surface)' : 'var(--er-bg)'}">${ic('power', 'l')}<div class="gr" style="min-width:240px"><h2 style="font-size:20px">${off ? 'Acesso de IA desligado' : 'Desligar todo o acesso de IA'}</h2><p>${off ? 'Nenhuma IA consulta a base até você ligar de novo.' : 'Corta o túnel e o servidor MCP na hora. Use em caso de vazamento ou uso estranho.'}</p></div>${off ? bt('Ligar de novo', 'kill-off') : bt('Desligar acesso', 'kill-on', 'd')}</section>`,
     mcp: () =>
       `<section class="card flush">${table(
         'Ferramentas do MCP',
@@ -677,7 +704,6 @@ const MAPA = [
   [
     'Portal interno',
     [
-      ['Entrar', 'entrar', 1],
       ['Home', 'home', 1],
       ['Busca', 'busca', 1],
       ['Catálogo', 'aprender', 1],
@@ -702,6 +728,7 @@ const MAPA = [
       ['Assistente', 'assistente', 3],
       ['Modo apresentação', 'apresentar-escopo-aberto', 3],
       ['Resumo da semana', 'digest', 3],
+      ['Suas contribuições', 'contribuicoes', 1],
       ['Perfil', 'perfil', 1],
     ],
   ],
@@ -722,7 +749,16 @@ const MAPA = [
       ['Integrações de IA', 'integracoes', 2],
     ],
   ],
-  ['Portal externo', [['Curso liberado', 'portal-externo', 1]]],
+  [
+    'Entrada e portal do visitante',
+    [
+      ['Login', 'entrar', 1],
+      ['Convite da campanha', 'convite-web', 1],
+      ['Curso liberado', 'portal-externo', 1],
+      ['Aula do visitante', 'aula-x-html-css-8', 1],
+      ['Certificados', 'certificados', 1],
+    ],
+  ],
 ];
 V.mapa = () =>
   band('Mapa de telas', 'Tudo que este protótipo mostra, com a fase em que cada tela entra.', {
