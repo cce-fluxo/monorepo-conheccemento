@@ -22,7 +22,7 @@ const ini = (n) =>
 const av = (k, c = '') => `<span class="av ${c}" aria-hidden="true">${ini(per(k).n)}</span>`;
 const bg = (t, c = '', i = '') => `<span class="bg ${c}">${i ? ic(i) : ''}${t}</span>`;
 const cc = (c) => `<span class="bg c u-${c}">${c}</span>`;
-const tile = (c, s = '') => `<span class="tile u-${c}" ${s}>${ic(COORDS[c].ic)}</span>`;
+const tile = (c, s = '') => `<span class="tile u-${c}" ${s}><b>${c}</b></span>`;
 const bt = (t, act, c = '', i = '') =>
   act?.startsWith('#')
     ? `<a class="bt ${c}" href="${act}">${i ? ic(i) : ''}${t}</a>`
@@ -34,7 +34,7 @@ const bar = (p, l = 'Progresso') =>
 const hbar = (l, v, max, txt, col, tip) =>
   `<div class="br" ${tip ? `data-tip="${esc(tip)}" tabindex="0"` : ''}><span class="cut">${l}</span><span class="trk"><i style="width:${Math.max(1, (v / max) * 100)}%;${col ? `--pc:${col}` : ''}"></i></span><b>${txt}</b></div>`;
 const kpi = (t, v, s, o = {}) =>
-  `<${o.h ? `a href="${o.h}"` : 'div'} class="kpi ${o.c || ''}"><span class="b sm">${t}</span>${o.h ? `<span class="go">${ic('arrow-up-right')}</span>` : ''}<span class="v">${v}</span><span class="sm t2">${s}</span></${o.h ? 'a' : 'div'}>`;
+  `<${o.h ? `a href="${o.h}"` : 'div'} class="nb ${o.c || ''}"><span class="b sm">${t}</span><span class="v">${v}</span><span class="sm t2">${s}</span></${o.h ? 'a' : 'div'}>`;
 const empty = (t, s, b = '') =>
   `<div class="empty">${gnome()}<h3>${t}</h3><p class="t2">${s}</p>${b}</div>`;
 const alertBox = (t, c = '', i = 'info', b = '') =>
@@ -56,7 +56,7 @@ const more = (label, items) =>
   `<button type="button" class="ib" aria-haspopup="menu" aria-label="${esc(label)}" data-menu="${esc(JSON.stringify(items))}">${ic('ellipsis')}</button>`;
 const stBadge = (s) =>
   ({
-    Verificada: bg('Verificada', 'ok', 'shield-check'),
+    Verificada: bg('Verificada', 'ok lim', 'shield-check'),
     'Revisão pendente': bg('Revisão pendente', 'wa', 'file-clock'),
     Vencida: bg('Validade vencida', 'er', 'clock'),
     Publicado: bg('Publicado', 'ok', 'check'),
@@ -81,6 +81,17 @@ const visB = (v) =>
 // O Gnomo do ImpulCCE, exportado do arquivo do Figma
 const gnome = () =>
   `<svg class="gn" viewBox="4 4 36 36" aria-hidden="true"><path d="M7 23.667c0-2.323 0-3.485.177-4.453a10.67 10.67 0 0 1 8.704-8.703c.968-.178 2.13-.178 4.452-.178s3.485 0 4.453.178a10.67 10.67 0 0 1 8.703 8.703c.178.968.178 2.13.178 4.453s0 3.484-.178 4.452a10.67 10.67 0 0 1-8.703 8.704c-.968.177-2.13.177-4.453.177s-3.484 0-4.452-.177a10.67 10.67 0 0 1-8.704-8.704C7 27.151 7 25.99 7 23.667Z" fill="#FC4E03"/><path d="M7.007 21.72c5.56-3.508 18.806-5.98 26.651-.143.009.578.009 1.26.009 2.09 0 .744-.001 1.369-.007 1.907-1.724.778-4.175.468-4.368-.45-.292 4.334-5.75 4.334-6.042 2.292-.292 3.875-5.542 3.875-5.833 0-.292 2.042-5.75 2.042-6.042-2.292-.193.918-2.645 1.228-4.369.45C7 25.036 7 24.411 7 23.666c0-.763 0-1.4.007-1.947Z" fill="#FCB07B"/><path d="M19.084 7.376c1.459-.25 2.709-.417 3.75-.042 2.696.995 5.392 3.641 7.627 6.14 1.539 1.525 2.62 3.51 3.03 5.74.113.622.154 1.325.168 2.364-7.845-5.838-21.092-3.366-26.651.142.013-1.118.051-1.856.17-2.506.536-2.92 2.225-5.422 4.584-7.02-.874.05-1.852.437-2.636 1.14-.916.833-2.083.166-1.75-1 .833-2.833 6.5-4.083 11.708-4.958Z" fill="#288429"/><rect x="15.75" y="19.5" width="2.5" height="5.833" rx="1.25" fill="#101820"/><rect x="22.418" y="19.5" width="2.5" height="5.833" rx="1.25" fill="#101820"/><path d="m33.665 7 .896 2.438 2.438.895-2.438.896-.896 2.438-.895-2.438-2.438-.896 2.438-.895L33.665 7Z" fill="#FC4E03"/></svg>`;
+
+// Logo da Skullbrain: a caveira da Fluxo com o cérebro à mostra, em cinco partes, uma por coordenação.
+const skull = () =>
+  `<svg class="sk" viewBox="10 3 76 91" aria-hidden="true"><path fill="#fc4e03" d="M12.3 28.0L12.0 32.0L12.0 43.0L26.9 43.0L26.9 34.0L27.0 32.8L27.2 31.6L27.6 30.2L28.2 29.0L28.8 27.9L29.9 26.6L12.6 26.6ZM35.4 6.3L31.0 7.6L27.4 9.0L24.0 10.8L21.0 12.8L18.4 15.2L16.2 17.9L14.4 21.0L13.5 23.4L46.4 23.4L46.4 5.1L43.5 5.2L38.6 5.7L38.6 11.0L38.5 12.0L38.4 12.8L38.1 13.6L37.7 14.4L36.9 15.6L36.1 16.4L35.5 16.9L34.1 17.6L33.1 17.9L31.6 18.1L29.8 18.1L29.1 17.8L28.7 17.4L28.4 16.8L28.4 16.2L28.7 15.6L29.1 15.2L29.8 14.9L32.0 14.9L32.9 14.6L33.7 14.2L34.1 13.9L34.7 13.2L35.0 12.8L35.1 12.4L35.4 11.5ZM83.7 28.0L82.9 24.3L81.6 21.0L79.8 17.9L77.6 15.2L75.0 12.8L72.0 10.8L68.6 9.0L65.0 7.6L61.1 6.4L56.9 5.6L52.5 5.2L49.6 5.1L49.6 17.4L57.0 17.4L58.3 17.5L59.7 17.7L61.0 18.1L62.5 18.8L63.7 19.5L64.8 20.4L65.6 21.2L66.5 22.3L67.3 23.7L67.9 25.0L68.2 26.1L68.5 27.7L68.6 29.0L68.6 43.0L84.0 43.0L84.0 31.6L76.7 31.6L76.2 31.4L75.8 31.0L75.5 30.5L75.4 30.0L75.5 29.5L75.8 29.0L76.2 28.6L76.7 28.4L83.7 28.4ZM65.4 43.0L65.4 29.0L65.3 28.0L65.2 27.0L64.9 26.0L64.4 25.1L63.9 24.2L63.3 23.4L62.6 22.7L61.8 22.1L60.9 21.6L60.0 21.1L59.0 20.8L58.0 20.7L57.0 20.6L49.6 20.6L49.6 43.0ZM46.4 43.0L46.4 26.6L37.5 26.6L36.6 26.7L35.7 26.8L34.9 27.1L34.1 27.5L33.3 27.9L32.6 28.5L32.0 29.1L31.4 29.8L31.0 30.6L30.6 31.4L30.3 32.2L30.2 33.1L30.1 34.0L30.1 43.0Z"/><path fill="currentColor" fill-rule="evenodd" d="M12 46.2H84V67L73 77V92H23V77L12 67ZM21.5 59.5A10 10 0 0 0 41.5 59.5 10 10 0 0 0 21.5 59.5ZM54.5 59.5A10 10 0 0 0 74.5 59.5 10 10 0 0 0 54.5 59.5ZM48 67L42.5 77H53.5ZM35 83V92H38.2V83ZM46.4 83V92H49.6V83ZM57.8 83V92H61V83Z"/></svg>`;
+const NOME = '<b class="nm">Skull<i>brain</i></b>',
+  marca = () => `<div class="mk">${skull()}${NOME}</div>`,
+  daFluxo = () => `<p class="df sm">${logo()}A plataforma de conhecimento da Fluxo</p>`;
+
+// Logo da Fluxo, redesenhada em vetor a partir da imagem oficial. As partes pretas ficam brancas no modo escuro.
+const logo = () =>
+  `<svg class="fx" viewBox="22 32 470 446" aria-hidden="true"><path fill="currentColor" d="M22.700 32.700H384.400V69.200H59.100V406.200H22.700ZM111.600 103.800H272.100V139.600H147.400V210.500H254.100V246.200H147.400V353.100H111.600ZM253 174.700H289.800L336.500 239.400 383.300 174.700H420L354.900 264 419.900 353.100H383.900L336.500 288.300 289.300 353.100H252.600L318 264ZM454.800 174.700H490.600V441.300H288.700V405.500H454.800Z"/><path fill="#f58332" d="M437 32.700H473.200C473 90.500 433 153 430.800 157.400H395.200C433.800 87.300 437 48 437 32.700ZM22.700 440.600C143 440.600 194.600 405.600 236.500 370H276.500C224 427.300 158 477 22.700 477Z"/></svg>`;
 
 // Mosaico das faixas do topo: peças geométricas nas cores das cinco coordenações
 const rng = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -109,7 +120,7 @@ function mosaic(seed, icons, cols = 6, rows = 3, dark = 0, cls = '') {
         rot = Math.floor(r() * 4) * 90,
         lite = ['#fddd0f', '#f9fbff', '#fcb07b', '#fc4e03'].includes(a);
       if (slots.has(i)) {
-        o += `<g transform="translate(${X} ${Y})"><rect width="80.5" height="80.5" fill="${a}"/><g transform="translate(18 18) scale(1.84)" fill="none" stroke="${lite ? '#101820' : '#f9fbff'}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[icons[k++]]}</g></g>`;
+        o += `<g class="mt" transform="translate(${X} ${Y})"><rect width="80.5" height="80.5" fill="${a}"/><g class="mg0" style="--i:${x + y}"><g transform="translate(18 18) scale(1.84)" fill="none" stroke="${lite ? '#101820' : '#f9fbff'}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[icons[k++]]}</g></g></g>`;
         continue;
       }
       if (x < 1 && r() > 0.45) {
@@ -128,9 +139,9 @@ function mosaic(seed, icons, cols = 6, rows = 3, dark = 0, cls = '') {
         `<circle cx="40" cy="40" r="30" fill="none" stroke="${b}" stroke-width="14"/>`,
         `<path d="M0 0a80 80 0 0 0 80 80V0Z" fill="${b}"/>`,
       ][t];
-      o += `<g transform="translate(${X} ${Y})">${base}<g transform="rotate(${rot} 40 40)">${sh}</g></g>`;
+      o += `<g class="mt" transform="translate(${X} ${Y})">${base}<g class="mg0" style="--i:${x + y}"><g transform="rotate(${rot} 40 40)">${sh}</g></g></g>`;
     }
-  return `<svg class="${cls}" viewBox="0 0 ${cols * 80} ${rows * 80}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${o}</svg>`;
+  return `<svg class="msc ${cls}" viewBox="0 0 ${cols * 80} ${rows * 80}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${o}</svg>`;
 }
 
 // Capas dos cursos: cada coordenação tem o próprio tema de desenho
@@ -253,7 +264,11 @@ function art(c, seed = 1, w = 480, h = 270) {
   }
   return `<svg class="a" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${w}" height="${h}" fill="${m}"/>${o}</svg>`;
 }
-const cArt = (c) => art(c.c, COURSES.indexOf(c) + 1);
+// Curso criado no protótipo ainda não tem desenho próprio e usa o tema da coordenação
+const cArt = (c) =>
+  CAPAS[c.id]
+    ? `<svg class="a" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${CAPAS[c.id]()}</svg>`
+    : art(c.c, COURSES.indexOf(c) + 1);
 
 const courseCard = (c) => {
   const p = prog(c);
@@ -264,9 +279,9 @@ const formCard = (f) => {
   return `<a class="cv u-${f.c}" href="#formacao-${f.id}"><div class="im">${art(f.c, FORMS.indexOf(f) + 31)}<span class="tag">${cc(f.c)}</span></div><div class="bd"><span class="sm b" style="color:var(--ct)">Formação</span><h3>${f.t}</h3><p class="sm t2">${f.d}</p><div class="row sm t2 wr"><span>${pl(f.cs.length, 'curso', 'cursos')}</span><span>${tot} h</span><span>${f.lv}</span></div></div></a>`;
 };
 const pillCard = (p) =>
-  `<button type="button" class="pil u-${p.c}" data-a="pill:${p.id}"><span class="row sm b">${p.c}<span class="end">${p.k} · ${p.m}</span></span><h3>${p.t}</h3><span class="ft">${ic(p.k === 'Vídeo' ? 'play' : 'book-open', 's')} ${p.k === 'Vídeo' ? 'Assistir' : 'Ler'}</span><svg class="ic bgi" viewBox="0 0 24 24" aria-hidden="true">${ICONS[p.ic]}</svg></button>`;
+  `<button type="button" class="pil u-${p.c}" data-a="pill:${p.id}"><span class="row sm b">${p.c}<span class="end">${p.k}, ${p.m}</span></span><h3>${p.t}</h3><span class="ft">${ic(p.k === 'Vídeo' ? 'play' : 'book-open', 's')} ${p.k === 'Vídeo' ? 'Assistir' : 'Ler'}</span><svg class="ic bgi" viewBox="0 0 24 24" aria-hidden="true">${ICONS[p.ic]}</svg></button>`;
 const docRow = (d) =>
-  `<a class="li" href="#doc-${d.id}">${tile(d.c)}<span class="gr"><span class="tt">${d.t}</span><span class="sm t2" style="display:block">${d.cat} · ${per(d.own ? ME : d.by).n} · ${d.up}</span></span>${stBadge(d.st)}</a>`;
+  `<a class="li" href="#doc-${d.id}">${tile(d.c)}<span class="gr"><span class="tt">${esc(d.t)}</span><span class="sm t2" style="display:block">${d.cat}, ${per(d.own ? DONO : d.by).n}, ${d.up}</span></span>${d.st === 'Verificada' ? '' : stBadge(d.st)}</a>`;
 const coordTile = (c, big, small) =>
   `<a class="ct u-${c}" href="#coord-${c.toLowerCase()}" aria-label="${c}, ${COORDS[c].n}: ${big} ${small}"><span class="top">${ic(COORDS[c].ic)}${ic('arrow-up-right')}</span><b>${big}</b><small>${small}</small><span class="big" aria-hidden="true">${c}</span></a>`;
 
@@ -372,3 +387,8 @@ const need = (l) => {
   return f < 0;
 };
 const log = (a, d, k) => S.log.unshift(['22/12 agora', ME, a, d, k]);
+// O que cada papel enxerga
+const adm = () => S.role === 'admin',
+  podeVer = (d) => adm() || !d.vis.startsWith('Restrito') || d.c === P[ME]?.c,
+  DV = () => DOCS.filter(podeVer),
+  minha = (d) => (d.own ? DONO : d.by) === ME;

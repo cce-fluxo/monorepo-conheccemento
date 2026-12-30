@@ -160,7 +160,8 @@ const P = {
     t: ['SolidWorks'],
   },
 };
-const ME = 'marina';
+const DONO = 'marina'; // recebe as docs de quem saiu
+let ME = 'marina'; // pessoa que está usando o protótipo
 
 const mk = (id, t, c, lv, h, ins, m, x = {}) => ({
   id,
@@ -933,6 +934,30 @@ const DOCS = [
     ],
   },
 ];
+DOCS.push({
+  id: 'icones-figma',
+  t: 'Como exportar ícones do Figma',
+  c: 'CCE',
+  cat: 'Tutorial de ferramenta',
+  by: 'larissa',
+  up: '04/12/2026',
+  min: 3,
+  v: 64,
+  u: 89,
+  st: 'Verificada',
+  val: '04/06/2027',
+  vis: 'Interno geral',
+  tags: ['figma', 'ícones'],
+  rel: ['figma'],
+  b: [
+    [
+      'Antes de exportar',
+      'Confira se o ícone está em um quadro de 24 por 24 e se o traço virou contorno.',
+    ],
+    ['Formato', 'Exporte em SVG e apague o preenchimento fixo para a cor seguir o texto.'],
+    ['Entrega', 'Coloque os arquivos na pasta de ícones do projeto e avise quem vai codar.'],
+  ],
+});
 const GLOSS = [
   { s: 'AS-IS', d: 'Como o processo funciona hoje, antes de qualquer mudança.', c: 'PRO' },
   { s: 'TO-BE', d: 'Como o processo deve funcionar depois da melhoria.', c: 'PRO' },
@@ -967,14 +992,10 @@ const GLOSS = [
 // Estado que muda durante o uso do protótipo
 const S = {
   done: Object.fromEntries(
-    Object.entries({
-      'html-css': 9,
-      git: 7,
-      javascript: 4,
-      figma: 3,
-      bpmn: 2,
-      'x-html-css': 7,
-    }).map(([k, n]) => [k, new Set(Array(n).keys())]),
+    Object.entries({ 'html-css': 9, git: 7, javascript: 4, figma: 3, bpmn: 2 }).map(([k, n]) => [
+      k,
+      new Set(Array(n).keys()),
+    ]),
   ),
   exd: new Set(),
   op: new Set(),
@@ -1000,7 +1021,7 @@ const S = {
       c: 'CCE',
       by: 'larissa',
       d: 3,
-      n: 'Tutorial de ferramenta · Interno geral',
+      n: 'Tutorial de ferramenta, Interno geral',
       b: [
         [
           'Antes de começar',
@@ -1037,6 +1058,8 @@ const S = {
       by: 'larissa',
       d: 2,
       ref: 'html-css',
+      key: 'html-css',
+      rl: 'membro',
       n: 'Entrega do curso HTML e CSS na prática',
       x: 'Fiz a página de um evento fictício. Funciona em 360, 768 e 1440 px. Tive dificuldade com o menu no celular e resolvi com um botão que abre a lista.',
     },
@@ -1047,7 +1070,7 @@ const S = {
       c: 'QAB',
       by: 'igor',
       d: 1,
-      n: 'Tutorial de ferramenta · Interno geral',
+      n: 'Tutorial de ferramenta, Interno geral',
       b: [
         [
           'Onde olhar primeiro',
@@ -1070,6 +1093,18 @@ const S = {
       ref: 'lean',
       n: 'Entrega do curso Lean no chão de fábrica',
       x: 'Mapeei a produção de pão francês, da farinha ao balcão. O maior tempo parado está entre o forno e a loja. Propus duas fornadas menores.',
+    },
+    {
+      id: 'a8',
+      k: 'Sugestão',
+      t: 'Como exportar ícones do Figma',
+      c: 'CCE',
+      by: 'rafael',
+      d: 1,
+      ref: 'icones-figma',
+      n: 'Seção “Formato”',
+      o: 'Exporte em SVG e apague o preenchimento fixo para a cor seguir o texto.',
+      w: 'Exporte em SVG, apague o preenchimento fixo para a cor seguir o texto e confira o tamanho em 16 px.',
     },
     {
       id: 'a7',
@@ -1257,7 +1292,7 @@ const S = {
       'Membro para Instrutor',
       'Acesso',
     ],
-    ['21/12 15:03', 'rafael', 'Consulta por MCP', 'search_knowledge · 6 trechos', 'IA'],
+    ['21/12 15:03', 'rafael', 'Consulta por MCP', 'search_knowledge, 6 trechos', 'IA'],
     [
       '21/12 11:32',
       'lucas',
@@ -1265,7 +1300,7 @@ const S = {
       'Limpar planilhas com Power Query',
       'Publicação',
     ],
-    ['20/12 19:45', 'sis', 'Consulta pelo túnel', 'Interno geral · 4 trechos', 'IA'],
+    ['20/12 19:45', 'sis', 'Consulta pelo túnel', 'Interno geral, 4 trechos', 'IA'],
     ['19/12 10:12', 'sis', 'Desativou a conta', 'Pedro Albuquerque (login da Fluxo)', 'Acesso'],
     [
       '18/12 14:26',
@@ -1284,6 +1319,43 @@ const S = {
   chat: [],
   mods: null,
   page: {},
+  dev: [],
+  role: 'admin',
+  vis: { cur: 'html-css', k: 'web' },
+};
+// O que pertence a cada pessoa. Ao trocar de visão, estes campos são guardados e trocados.
+const cheio = (o) =>
+  Object.fromEntries(Object.entries(o).map(([k, n]) => [k, new Set(Array(n).keys())]));
+const novaSessao = (me, x = {}) => ({
+  me,
+  done: {},
+  exd: new Set(),
+  op: new Set(),
+  vp: {},
+  fav: new Set(),
+  useful: {},
+  follow: new Set(),
+  noti: [],
+  chat: [],
+  draft: null,
+  mods: null,
+  page: {},
+  votos: new Set(),
+  ...x,
+});
+const SES = {
+  membro: novaSessao('larissa', {
+    done: cheio({ git: 7, figma: 10, 'html-css': 10 }),
+    fav: new Set(['handoff-figma', 'padrao-git']),
+    follow: new Set(['CCE']),
+    votos: new Set(['r1']),
+    noti: [
+      ['Sugestão', 'Rafael Teixeira sugeriu uma edição na sua doc de ícones', 'contribuicoes', 1],
+      ['Trilha', 'Faltam 2 cursos para terminar a Entrada na CCE', 'onboarding', 1],
+      ['Docs', 'Padrão de Git nos projetos da CCE foi atualizado', 'doc-padrao-git', 0],
+    ],
+  }),
+  visitante: novaSessao('Diego Azevedo', { done: cheio({ 'x-html-css': 7 }) }),
 };
 const NOBUSCA = [
   ['reembolso', 23],
