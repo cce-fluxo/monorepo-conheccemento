@@ -38,11 +38,11 @@ do outro sistema da empresa, junto com o login; o membro não o altera.
 
 ## Escopo por fase
 
-| Fase                     | Entrega                                                                                                                                                                                                                                                                                                           |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1 (MVP)**              | Onboarding da leva (cronograma, gamificação com ranking e pódio, tarefas de desenvolvimento), login interno e externo, papéis, documentações (editor, versões, aprovação de toda doc nova), cursos (player, quiz, certificado simples), Home e busca, campanhas externas, fila de aprovação e indicadores básicos |
-| **2: conhecimento vivo** | Sugestão de edição, validade e curadoria, mural de pedidos, desafios práticos, trilha de cursos de onboarding, pílulas, glossário, especialistas e gamificação de contribuição, túnel para a IA interna (busca vetorial + palavra-chave)                                                                          |
-| **3: IA e avançados**    | Chat com a base, servidor MCP, vídeo/áudio para doc, duplicidade/resumo/quiz, grafo, digest, PDF e apresentação                                                                                                                                                                                                   |
+| Fase                     | Entrega                                                                                                                                                                                                                                                                                                                     |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1 (MVP)**              | Onboarding da leva (cronograma, gamificação com ranking e pódio; tarefas de desenvolvimento a definir), login interno e externo, papéis, documentações (editor, versões, aprovação de toda doc nova), cursos (player, quiz, certificado simples), Home e busca, campanhas externas, fila de aprovação e indicadores básicos |
+| **2: conhecimento vivo** | Sugestão de edição, validade e curadoria, mural de pedidos, desafios práticos, trilha de cursos de onboarding, pílulas, glossário, especialistas e gamificação de contribuição, túnel para a IA interna (busca vetorial + palavra-chave)                                                                                    |
+| **3: IA e avançados**    | Chat com a base, servidor MCP, vídeo/áudio para doc, duplicidade/resumo/quiz, grafo, digest, PDF e apresentação                                                                                                                                                                                                             |
 
 Fora de escopo: bots para Slack, Discord e Microsoft Teams.
 
@@ -91,8 +91,8 @@ Bloqueiam o desenvolvimento da Fase 1:
 - **D10:** hospedagem de vídeo que restrinja quem abre (link "não listado" não serve).
 - **D11:** quem desenvolve, com qual tecnologia e prazo (comparar construir do zero com adaptar ferramenta pronta).
 
-Pendentes: **D15** (prazo da primeira entrega, com o responsável), **D19** (como receber a entrega
-das tarefas de desenvolvimento, com o responsável) e **D20** (base legal e prazos de retenção, com o
+Pendentes: **D15** (prazo da primeira entrega, com o responsável), **D19** (como será a central de
+tarefas de desenvolvimento, com o responsável) e **D20** (base legal e prazos de retenção, com o
 Encarregado).
 
 Pendentes para depois: **D5** (o que migra do acervo antes do piloto), **D12** (duração e conteúdo

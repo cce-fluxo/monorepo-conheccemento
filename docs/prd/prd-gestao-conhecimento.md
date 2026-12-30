@@ -60,15 +60,14 @@ São sete papéis, e todos exigem login.
 
 O Trainee é o Membro vinculado a uma leva. Para o Trainee e para o Admin de onboarding geral, as permissões abaixo valem só dentro da leva da pessoa. O Admin tem escopo global, em todas as levas. Quem não está na tabela, ou não pertence à leva, não tem acesso: o padrão é negar.
 
-| Ação                                        | Externo | Membro, Instrutor e Líder ou Curador fora da leva | Trainee          | Admin de onboarding geral | Admin de onboarding técnico | Admin |
-| ------------------------------------------- | ------- | ------------------------------------------------- | ---------------- | ------------------------- | --------------------------- | ----- |
-| Ver o cronograma da leva                    | Não     | Não                                               | Sim, da sua leva | Sim, da sua leva          | A definir (D18)             | Sim   |
-| Ver o ranking da leva                       | Não     | Não                                               | Sim, da sua leva | Sim, da sua leva          | Não                         | Sim   |
-| Marcar e desmarcar tarefas de gamificação   | Não     | Não                                               | Sim, as próprias | Não                       | Não                         | Não   |
-| Ver as tarefas de desenvolvimento           | Não     | Não                                               | Sim, da sua leva | Sim, da sua leva          | A definir (D18)             | Sim   |
-| Criar e editar cronograma, tarefas e pontos | Não     | Não                                               | Não              | Sim, da sua leva          | A definir (D18)             | Sim   |
-| Fechar o pódio                              | Não     | Não                                               | Não              | Sim, da sua leva          | Não                         | Sim   |
-| Criar levas e atribuir responsáveis         | Não     | Não                                               | Não              | Não                       | Não                         | Sim   |
+| Ação                                                       | Externo | Membro, Instrutor e Líder ou Curador fora da leva | Trainee          | Admin de onboarding geral | Admin de onboarding técnico | Admin |
+| ---------------------------------------------------------- | ------- | ------------------------------------------------- | ---------------- | ------------------------- | --------------------------- | ----- |
+| Ver o cronograma da leva                                   | Não     | Não                                               | Sim, da sua leva | Sim, da sua leva          | A definir (D18)             | Sim   |
+| Ver o ranking da leva                                      | Não     | Não                                               | Sim, da sua leva | Sim, da sua leva          | Não                         | Sim   |
+| Marcar e desmarcar tarefas de gamificação                  | Não     | Não                                               | Sim, as próprias | Não                       | Não                         | Não   |
+| Criar e editar cronograma, tarefas de gamificação e pontos | Não     | Não                                               | Não              | Sim, da sua leva          | A definir (D18)             | Sim   |
+| Fechar o pódio                                             | Não     | Não                                               | Não              | Sim, da sua leva          | Não                         | Sim   |
+| Criar levas e atribuir responsáveis                        | Não     | Não                                               | Não              | Não                       | Não                         | Sim   |
 
 "A definir (D18)" quer dizer que o perfil existe, mas o que ele vê e edita depende da estrutura do onboarding técnico. A gamificação é só do onboarding geral. Até a D18 ser decidida, o Admin de onboarding técnico não tem nenhuma permissão.
 
@@ -84,16 +83,16 @@ O externo escolhe no cadastro a Coordenação do seu interesse. Essa escolha é 
 
 O MVP segue a Fase 1 do mapeamento e inclui, em versão simples, itens que estavam sem fase mas dos quais ela depende (D6).
 
-| Área               | Entra no MVP                                                                                                     | Fica para depois                                                                          |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Acesso             | Login interno e externo, papéis, vínculo com a Coordenação                                                       |                                                                                           |
-| Onboarding da leva | Leva, cronograma, gamificação (tarefas, ranking e pódio) e tarefas de desenvolvimento, todos do onboarding geral | Onboarding técnico por Coordenação (D18)                                                  |
-| Documentações      | Editor, leitor, templates, histórico de versões, aprovação de toda doc nova                                      | Sugestão de edição, validade, mural de pedidos (Fase 2); PDF e modo apresentação (Fase 3) |
-| Cursos             | Formações, cursos, player, quiz e certificado simples                                                            | Desafios, trilha de cursos de onboarding e pílulas (Fase 2)                               |
-| Descoberta         | Home, hub da Coordenação, busca em formações, cursos, aulas e docs                                               | Glossário, especialistas, gamificação de contribuição (Fase 2); grafo e digest (Fase 3)   |
-| Campanhas          | Link ou código, vagas, validade, portal externo                                                                  |                                                                                           |
-| Administração      | Fila de aprovação, gestão de conteúdo e usuários, indicadores básicos                                            | Fila de curadoria (Fase 2)                                                                |
-| IA                 |                                                                                                                  | Túnel para a IA interna (Fase 2); chat, MCP e geração de conteúdo (Fase 3)                |
+| Área               | Entra no MVP                                                                                                                 | Fica para depois                                                                          |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Acesso             | Login interno e externo, papéis, vínculo com a Coordenação                                                                   |                                                                                           |
+| Onboarding da leva | Leva, cronograma, gamificação (tarefas, ranking e pódio) e tarefas de desenvolvimento (a definir), todos do onboarding geral | Onboarding técnico por Coordenação (D18)                                                  |
+| Documentações      | Editor, leitor, templates, histórico de versões, aprovação de toda doc nova                                                  | Sugestão de edição, validade, mural de pedidos (Fase 2); PDF e modo apresentação (Fase 3) |
+| Cursos             | Formações, cursos, player, quiz e certificado simples                                                                        | Desafios, trilha de cursos de onboarding e pílulas (Fase 2)                               |
+| Descoberta         | Home, hub da Coordenação, busca em formações, cursos, aulas e docs                                                           | Glossário, especialistas, gamificação de contribuição (Fase 2); grafo e digest (Fase 3)   |
+| Campanhas          | Link ou código, vagas, validade, portal externo                                                                              |                                                                                           |
+| Administração      | Fila de aprovação, gestão de conteúdo e usuários, indicadores básicos                                                        | Fila de curadoria (Fase 2)                                                                |
+| IA                 |                                                                                                                              | Túnel para a IA interna (Fase 2); chat, MCP e geração de conteúdo (Fase 3)                |
 
 **Fora de escopo:** bots para Slack, Discord e Microsoft Teams.
 
@@ -167,12 +166,7 @@ O onboarding técnico, específico de cada Coordenação, tem perfil próprio (A
 
 **Tarefas de desenvolvimento**
 
-| ID     | Requisito                                 | Critério de aceitação                                                                                                                               |
-| ------ | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TAR-01 | Central de tarefas por capacitação        | Cada tarefa fica ligada a um evento do cronograma e tem título, detalhes e link opcional                                                            |
-| TAR-02 | Independência do ranking                  | Concluir essas tarefas não gera pontos nem altera o ranking                                                                                         |
-| TAR-03 | Edição pelo Admin de onboarding geral     | Criar, editar e remover tarefas, com registro de quem alterou e quando                                                                              |
-| TAR-04 | Entrega fora da plataforma (por enquanto) | A plataforma não recebe a entrega nem texto do trainee: ela só lista as tarefas; a forma de receber a entrega será definida com o responsável (D19) |
+A definir por enquanto. A intenção é uma central de tarefas por capacitação, para fixar o conteúdo de cada encontro, sem relação com os pontos nem com o ranking. A estrutura e a forma de receber a entrega serão definidas com o responsável (D19).
 
 **Dados pessoais da leva (LGPD).** O onboarding da leva guarda nome, e-mail, leva, tarefas concluídas, pontos e posição no ranking. A finalidade é acompanhar a integração dos novos membros e a gamificação. A base legal proposta é a execução de contrato para o cronograma e as tarefas, e o legítimo interesse para o ranking, os pontos e o pódio, com aviso ao trainee; o consentimento não é usado como base. O Encarregado valida as bases e os prazos de retenção (D20) antes do lançamento, e a spec traz a tabela "Dados pessoais (LGPD)" e o RoPA atualizado. Premissa: nenhum membro é menor de idade.
 
@@ -310,7 +304,7 @@ Cada fase só começa quando a anterior prova uso. Os critérios para passar de 
 
 A Fase 1 é grande. Entregar em etapas permite colocar a plataforma em uso antes de tudo ficar pronto:
 
-1. **Acesso e onboarding da leva:** login, papéis, vínculo e o onboarding da leva (cronograma, gamificação e tarefas). Piloto com a próxima leva.
+1. **Acesso e onboarding da leva:** login, papéis, vínculo e o onboarding da leva (cronograma e gamificação; as tarefas de desenvolvimento ficam a definir). Piloto com a próxima leva.
 2. **Documentações:** editor, leitor e busca. Piloto com uma Coordenação.
 3. **Cursos:** formações, player, quiz, aprovação e certificado. Abertura para as cinco Coordenações.
 4. **Campanhas externas:** portal externo e primeira campanha, depois dos testes de isolamento.
@@ -358,5 +352,5 @@ A PRD foi escrita supondo as recomendações abaixo, que ainda precisam de valid
 | D16 | Se o Admin de onboarding geral mudar o valor de um nível de dificuldade, os pontos já ganhos mudam?         | Decidido: sim, são recalculados, e a mudança fica registrada                                                                                                                                                                             | Fase 1           |
 | D17 | Como fica o empate entre os 3 primeiros do pódio?                                                           | Decidido: o empate fica no ranking, e a conferência final decide quem recebe o prêmio                                                                                                                                                    | Fase 1           |
 | D18 | Como estruturar o onboarding técnico por Coordenação, e quais permissões tem o Admin de onboarding técnico? | Em aberto: definir com calma antes da Fase 2. O perfil existe e não tem gamificação                                                                                                                                                      | Fase 2           |
-| D19 | Como receber a entrega das tarefas de desenvolvimento?                                                      | Em aberto: por ora, a entrega acontece fora da plataforma e não há campo de observações; definir com o responsável                                                                                                                       | Fase 1           |
+| D19 | Como será a central de tarefas de desenvolvimento (estrutura e forma de receber a entrega)?                 | Em aberto: definir com o responsável                                                                                                                                                                                                     | Fase 1           |
 | D20 | Quais são a base legal e os prazos de retenção dos dados do onboarding da leva?                             | Em aberto: o Encarregado e o jurídico definem; proposta: legítimo interesse para o ranking, com aviso; ao encerrar a leva, pontos e posição só para os admins e nome anonimizado após um prazo; pódio e auditoria pelo prazo do jurídico | Fase 1           |
