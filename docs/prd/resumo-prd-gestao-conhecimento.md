@@ -27,7 +27,10 @@ partida, e devem ser revistas após o primeiro mês.
 ## Papéis
 
 Todos exigem login: **Externo**, **Membro**, **Instrutor** (cria cursos como rascunho),
-**Líder ou Curador** (aprova e mantém o conteúdo da sua Coordenação, abre campanhas) e **Admin**.
+**Líder ou Curador** (aprova e mantém o conteúdo da sua Coordenação, abre campanhas), **Admin**
+(perfil de desenvolvedor), **Admin de onboarding geral** (cuida de uma leva: cronograma, tarefas,
+pontos e pódio) e **Admin de onboarding técnico** (perfil criado; estrutura e permissões a definir).
+O trainee é um Membro vinculado a uma leva.
 
 Visibilidade do conteúdo: _Interno geral_ (qualquer membro), _Restrito à Coordenação_ (só quem tem
 vínculo) e _Externo_ (só o curso da campanha e materiais públicos). O vínculo com a Coordenação vem
@@ -35,20 +38,24 @@ do outro sistema da empresa, junto com o login; o membro não o altera.
 
 ## Escopo por fase
 
-| Fase                     | Entrega                                                                                                                                                                                                             |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1 (MVP)**              | Login interno e externo, papéis, documentações (editor, versões, aprovação de toda doc nova), cursos (player, quiz, certificado simples), Home e busca, campanhas externas, fila de aprovação e indicadores básicos |
-| **2: conhecimento vivo** | Sugestão de edição, validade e curadoria, mural de pedidos, desafios práticos, trilha de onboarding, pílulas, glossário, especialistas e gamificação, túnel para a IA interna (busca vetorial + palavra-chave)      |
-| **3: IA e avançados**    | Chat com a base, servidor MCP, vídeo/áudio para doc, duplicidade/resumo/quiz, grafo, digest, PDF e apresentação                                                                                                     |
+| Fase                     | Entrega                                                                                                                                                                                                                                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1 (MVP)**              | Onboarding da leva (cronograma, gamificação com ranking e pódio, tarefas de desenvolvimento), login interno e externo, papéis, documentações (editor, versões, aprovação de toda doc nova), cursos (player, quiz, certificado simples), Home e busca, campanhas externas, fila de aprovação e indicadores básicos |
+| **2: conhecimento vivo** | Sugestão de edição, validade e curadoria, mural de pedidos, desafios práticos, trilha de cursos de onboarding, pílulas, glossário, especialistas e gamificação de contribuição, túnel para a IA interna (busca vetorial + palavra-chave)                                                                          |
+| **3: IA e avançados**    | Chat com a base, servidor MCP, vídeo/áudio para doc, duplicidade/resumo/quiz, grafo, digest, PDF e apresentação                                                                                                                                                                                                   |
 
 Fora de escopo: bots para Slack, Discord e Microsoft Teams.
 
-Ordem dentro do MVP: (1) acesso e docs, com piloto em uma Coordenação; (2) cursos, abertos às cinco
-Coordenações; (3) campanhas externas, depois dos testes de isolamento. Se o prazo apertar, saem
+Ordem dentro do MVP: (1) acesso e onboarding da leva, com piloto na próxima leva; (2) docs, com
+piloto em uma Coordenação; (3) cursos, abertos às cinco Coordenações; (4) campanhas externas, depois
+dos testes de isolamento. Se o prazo apertar, saem
 favoritos, comentários, restauração de versões e verificação pública do certificado.
 
 ## Regras que moldam o produto
 
+- Onboarding da leva: tudo é isolado por leva; o ranking mostra só a própria leva; o trainee marca as
+  tarefas sem validação prévia, e só no fim o Admin de onboarding geral confere e fecha o pódio (3
+  primeiros). A gamificação existe só no onboarding geral.
 - Toda doc nova só é publicada após aprovação do líder da Coordenação responsável ou do Admin.
 - Conteúdo tem uma Coordenação responsável e pode ter outras relacionadas.
 - Conteúdo restrito não aparece na busca, em listas nem por URL direta sem vínculo.
@@ -82,6 +89,10 @@ Bloqueiam o desenvolvimento da Fase 1:
 - **D10:** hospedagem de vídeo que restrinja quem abre (link "não listado" não serve).
 - **D11:** quem desenvolve, com qual tecnologia e prazo (comparar construir do zero com adaptar ferramenta pronta).
 
+Pendentes: **D15** (prazo da primeira entrega, com o responsável) e **D19** (como receber as
+observações das tarefas de desenvolvimento, a validar com o responsável).
+
 Pendentes para depois: **D5** (o que migra do acervo antes do piloto), **D12** (duração e conteúdo
-da trilha de onboarding) e **D13** (conferência do doc gerado por IA, recomendação: segue a regra de
-aprovação). D1, D3, D4, D6, D7, D8, D9 e D14 já estão decididas no PRD.
+da trilha de cursos de onboarding), **D13** (conferência do doc gerado por IA, recomendação: segue a
+regra de aprovação) e **D18** (estrutura e permissões do onboarding técnico). D1, D3, D4, D6, D7, D8,
+D9, D14, D16 e D17 já estão decididas no PRD.
