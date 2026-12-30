@@ -323,18 +323,22 @@ V.curso = (id, ext) => {
     exs = L.reduce((a, l) => a + (l[3].ex?.length || 0), 0);
   const go1 = `<a class="bt w" href="${aulaH(k)}">${ic('play')}${p === 100 ? 'Rever curso' : p ? 'Continuar curso' : 'Começar curso'}</a>`;
   return (
-    band(ext ? 'Olá, Diego!' : esc(c.t), ext ? `Continue ${esc(c.t)} de onde parou.` : esc(c.d), {
-      c: `u u-${c.c}`,
-      crumb: ext ? null : [['Aprender', '#aprender'], ['Cursos', '#aprender'], [esc(c.t)]],
-      acts:
-        go1 +
-        (ext
-          ? ''
-          : bt('Editar curso', '#montar-' + id, 'g', 'pencil') +
-            (c.vis.startsWith('Ext') ? bt('Ver campanhas', '#campanhas', 'g') : '')),
-      art: `<div class="art">${cArt(c)}</div>`,
-    }) +
-    `<div class="wrap u-${c.c}" style="--brand-ic:var(--ct)"><div class="side"><div class="stack"><section class="card"><header><h2>Conteúdo do curso</h2><span class="end sm t2">${pl(L.length, 'aula', 'aulas')} · ${pl(exs, 'exercício', 'exercícios')}</span></header>${[
+    band(
+      ext ? `Olá, ${esc(per(ME).n.split(' ')[0])}!` : esc(c.t),
+      ext ? `Continue ${esc(c.t)} de onde parou.` : esc(c.d),
+      {
+        c: `u u-${c.c}`,
+        crumb: ext ? null : [['Aprender', '#aprender'], ['Cursos', '#aprender'], [esc(c.t)]],
+        acts:
+          go1 +
+          (ext || !adm()
+            ? ''
+            : bt('Editar curso', '#montar-' + id, 'g', 'pencil') +
+              (c.vis.startsWith('Ext') ? bt('Ver campanhas', '#campanhas', 'g') : '')),
+        art: `<div class="art">${cArt(c)}</div>`,
+      },
+    ) +
+    `<div class="wrap u-${c.c}" style="--brand-ic:var(--ct)"><div class="side"><div class="stack"><section class="card"><header><h2>Conteúdo do curso</h2><span class="end sm t2">${pl(L.length, 'aula', 'aulas')}, ${pl(exs, 'exercício', 'exercícios')}</span></header>${[
       ...c.m,
       'Conclusão',
     ]
@@ -344,10 +348,16 @@ V.curso = (id, ext) => {
           ? `<details class="mdl" ${L[nx][0] === i ? 'open' : ''}><summary><span class="gr"><span class="sm t2">${i < c.m.length ? 'Módulo ' + String(i + 1).padStart(2, '0') : 'Para terminar'}</span><b>${esc(m)}</b></span><span class="sm t2">${ls.filter(([, j]) => D.has(j)).length}/${ls.length}</span>${ic('chevron-down')}</summary>${ls.map(([l, j]) => `<a class="les ${D.has(j) ? 'dn' : ''}" href="${aulaH(k, j)}">${ic(D.has(j) ? 'circle-check-big' : lesIc(l))}<span class="gr"><span class="t2 num">${num3(j)}</span> ${esc(l[1])}</span>${l[3].vs === 'pend' && l[2] === 'Vídeo' ? bg('Em gravação', 'wa') : ''}<span class="sm t2 num">${durL(l)}</span></a>`).join('')}</details>`
           : '';
       })
-      .join(
-        '',
-      )}</section>${ext || !c.docs?.length ? '' : `<section class="card"><header>${ic('file-text')}<h2>Docs relacionadas</h2></header>${c.docs.map((d) => docRow(by(DOCS, d))).join('')}</section>`}</div>
-  <aside class="stack"><section class="card st12"><h2 class="b">Seu progresso</h2><span style="font:800 52px/1 var(--disp)">${p}%</span><div style="--pc:var(--c)">${bar(p)}</div><p class="sm t2">${nFeitas(k)} de ${L.length} aulas concluídas</p>${p === 100 ? bt('Ver certificado', 'cert:' + k, '', 'award') : `<p class="sm">A seguir: <a class="b" href="${aulaH(k)}">${esc(L[nx][1])}</a></p>`}</section><section class="card st12"><h2 class="b">Sobre o curso</h2>${ext ? `<p>${esc(c.d)}</p>` : ''}<dl class="dl"><dt>Nível</dt><dd>${c.lv}</dd><dt>Carga horária</dt><dd>${c.h} h</dd><dt>Certificado</dt><dd>${c.des ? 'Aulas, quiz e desafio aprovado' : 'Aulas e quiz'}</dd>${ext ? '' : `<dt>Quem pode ver</dt><dd>${c.vis}</dd>`}</dl><div class="row">${av(c.ins, 'u')}<div><b>${per(c.ins).n}</b><p class="sm t2">Responsável pelo curso · ${c.c}</p></div></div></section></aside></div></div>`
+      .join('')}</section>${
+      ext || !c.docs?.length
+        ? ''
+        : `<section class="card"><header><h2>Docs relacionadas</h2></header>${c.docs
+            .map((d) => by(DOCS, d))
+            .filter(podeVer)
+            .map(docRow)
+            .join('')}</section>`
+    }</div>
+  <aside class="stack"><section class="card st12"><h2 class="b">Seu progresso</h2><span style="font:800 52px/1 var(--disp)">${p}%</span><div style="--pc:var(--c)">${bar(p)}</div><p class="sm t2">${nFeitas(k)} de ${L.length} aulas concluídas</p>${p === 100 ? bt('Ver certificado', 'cert:' + k, '', 'award') : `<p class="sm">A seguir: <a class="b" href="${aulaH(k)}">${esc(L[nx][1])}</a></p>`}</section><section class="card st12"><h2 class="b">Sobre o curso</h2>${ext ? `<p>${esc(c.d)}</p>` : ''}<dl class="dl"><dt>Nível</dt><dd>${c.lv}</dd><dt>Carga horária</dt><dd>${c.h} h</dd><dt>Certificado</dt><dd>${c.des ? 'Aulas, quiz e desafio aprovado' : 'Aulas e quiz'}</dd>${ext ? `<dt>Seu acesso vale até</dt><dd>${S.ext.find((e) => e.n === ME)?.ex || '21/02/2027'}</dd>` : `<dt>Quem pode ver</dt><dd>${c.vis}</dd>`}</dl><div class="row">${av(c.ins, 'u')}<div><b>${per(c.ins).n}</b><p class="sm t2">Responsável pelo curso, ${c.c}</p></div></div></section></aside></div></div>`
   );
 };
 
@@ -406,7 +416,7 @@ const palco = (c, k, i, l) => {
     s = S.vp[key] || 0,
     T = Math.round((x.dur * s) / 100);
   if (x.vs === 'pend')
-    return `<div class="vid ph1"><div><span class="bg wa"><i class="pulse"></i>Vídeo em gravação</span><h2>${esc(l[1])}</h2><p>${esc(modN(c, l[0]))} · cerca de ${Math.round(x.dur / 60)} minutos</p><p>O texto da aula já está pronto. Você pode estudar por ele e voltar quando o vídeo sair.</p>${bt('Ir para o texto', 'ao-texto', '', 'arrow-down')}</div></div>`;
+    return `<div class="vid ph1"><div><span class="bg wa"><i class="pulse"></i>Vídeo em gravação</span><h2>${esc(l[1])}</h2><p>${esc(modN(c, l[0]))}, cerca de ${Math.round(x.dur / 60)} minutos</p><p>O texto da aula já está pronto. Você pode estudar por ele e voltar quando o vídeo sair.</p>${bt('Ir para o texto', 'ao-texto', '', 'arrow-down')}</div></div>`;
   if (x.vs === 'erro' && !S.page['rt-' + key])
     return `<div class="vid ph1"><div>${ic('circle-alert', 'l')}<h2>O vídeo não carregou</h2><p>Confira a sua conexão e tente de novo. O texto da aula continua disponível.</p><div class="row wr" style="justify-content:center">${bt('Tentar novamente', 'v-rt:' + key, '', 'refresh-cw')}${bt('Assistir no YouTube', 'demo:Na plataforma final, este botão abre o vídeo no YouTube', 'w', 'external-link')}</div></div></div>`;
   return `<div class="vid">${cArt(c)}${S.page.cap ? '<p class="cap">Nesta aula, você vai ver um exemplo de um projeto da Fluxo.</p>' : ''}<button type="button" class="pl" id="pl" data-a="play" data-k="${key}" data-s="${s}" aria-label="Reproduzir aula">${ic('play')}</button><div class="bt2"><span id="vt" class="num">${mmss(T) || '00:00'} / ${tot}</span><div class="gr" style="--pc:#fc4e03;--track:#f9fbff40"><div class="bar"><i id="vb" style="width:${s}%"></i></div></div><button type="button" data-a="cap" aria-pressed="${!!S.page.cap}" aria-label="Legendas em português">${ic('captions')}</button></div>${S.page.ldd === key ? '' : `<div class="vld" aria-hidden="true">${ic('loader-circle', 'l')}<b>${esc(l[1])}</b><span class="bg">Legendas em português</span></div>`}</div><p class="row sm t2">${ic('captions')}Legendas em português disponíveis no botão do player.</p>`;
@@ -455,7 +465,7 @@ const QZ = [
   ],
 ];
 const quiz = (k, ok) =>
-  `<form class="card st16" data-f="quiz:${k}" novalidate><div class="row wr"><h2 style="font-size:24px;line-height:32px">Quiz final</h2><span class="end sm t2">Nota mínima: 2 de 3 · 3 tentativas</span></div>${ok ? alertBox('Você passou no quiz.', 'ok', 'circle-check-big') : ''}${QZ.map(([q, o], i) => `<fieldset style="border:0;padding:0;margin:0" class="st8"><legend class="b" style="padding:0 0 8px">${i + 1}. ${q}</legend>${o.map((x, j) => `<label class="opt"><input type="radio" name="q${i}" value="${j}">${x}</label>`).join('')}</fieldset>`).join('')}<p class="msg er b" id="qm" role="alert" hidden></p><div><button class="bt">${ok ? 'Refazer quiz' : 'Enviar respostas'}</button></div></form>`;
+  `<form class="card st16" data-f="quiz:${k}" novalidate><div class="row wr"><h2 style="font-size:24px;line-height:32px">Quiz final</h2><span class="end sm t2">Nota mínima: 2 de 3, com 3 tentativas</span></div>${ok ? alertBox('Você passou no quiz.', 'ok', 'circle-check-big') : ''}${QZ.map(([q, o], i) => `<fieldset style="border:0;padding:0;margin:0" class="st8"><legend class="b" style="padding:0 0 8px">${i + 1}. ${q}</legend>${o.map((x, j) => `<label class="opt"><input type="radio" name="q${i}" value="${j}">${x}</label>`).join('')}</fieldset>`).join('')}<p class="msg er b" id="qm" role="alert" hidden></p><div><button class="bt">${ok ? 'Refazer quiz' : 'Enviar respostas'}</button></div></form>`;
 
 // Tela da aula: cabeçalho fixo, conteúdo com rolagem própria e grade curricular
 V.aula = (arg) => {
@@ -507,7 +517,7 @@ V.aula = (arg) => {
     tp === 'Quiz'
       ? quiz(k, ok)
       : tp === 'Desafio'
-        ? `<section class="card st16"><h2 class="lt">Desafio prático</h2><p>Aplique o que aprendeu em um caso pequeno e envie o resultado. Uma pessoa instrutora ou a liderança da ${c.c} avalia antes de liberar o certificado.</p>${ok ? alertBox('Desafio aprovado. O seu certificado está liberado.', 'ok', 'circle-check-big') : S.appr.some((a) => a.key === k) ? alertBox('Entrega enviada. Você recebe uma notificação quando a avaliação sair.', '', 'clock') : `${field('dsl', 'Link da entrega', '<input id="dsl" type="text" placeholder="https://...">')}${field('dst', 'Conte como você fez (opcional)', '<textarea id="dst"></textarea>')}<div>${bt('Enviar desafio', 'desafio:' + k, '', 'send')}</div>`}</section>`
+        ? `<section class="card st16"><h2 class="lt">Desafio prático</h2><p>Aplique o que aprendeu em um caso pequeno e envie o resultado. Uma pessoa instrutora ou a liderança da ${c.c} avalia antes de liberar o certificado.</p>${ok ? alertBox('Desafio aprovado. O seu certificado está liberado.', 'ok', 'circle-check-big') : S.appr.some((a) => a.key === k && a.by === ME) ? alertBox('Entrega enviada. Você recebe uma notificação quando a avaliação sair.', '', 'clock') : `${field('dsl', 'Link da entrega', '<input id="dsl" type="text" placeholder="https://...">')}${field('dst', 'Conte como você fez (opcional)', '<textarea id="dst"></textarea>')}<div>${bt('Enviar desafio', 'desafio:' + k, '', 'send')}</div>`}</section>`
         : (tp === 'Vídeo' ? `<div class="st8">${palco(c, k, i, l)}</div>` : '') + txt;
   const exs = x.ex?.length
     ? `<section class="stack" style="gap:16px"><div class="sec"><h2>Exercícios</h2><span class="end sm t2">${x.ex.filter((_, j) => S.exd.has(`${k}-${i}-${j}`)).length} de ${x.ex.length} concluídos</span></div>${x.ex.map((e, j) => exCard(e, k, i, j)).join('')}</section>`
@@ -534,7 +544,11 @@ V.aula = (arg) => {
         .join(''),
     docs: () =>
       c.docs?.length
-        ? c.docs.map((d) => docRow(by(DOCS, d))).join('')
+        ? c.docs
+            .map((d) => by(DOCS, d))
+            .filter(podeVer)
+            .map(docRow)
+            .join('')
         : '<p class="t2">Este curso ainda não tem docs relacionadas.</p>',
     duv: () =>
       `<div class="st16">${(S.page['dv-' + id] ||= [
@@ -549,16 +563,9 @@ V.aula = (arg) => {
           '',
         )}<form class="row" data-f="duvida:${id}"><label class="vh" for="dvt">Sua dúvida</label><input id="dvt" type="text" placeholder="Escreva sua dúvida"><button class="bt o">Enviar</button></form></div>`,
   }[tb]();
-  return `<div class="player u-${c.c} ${sb ? '' : 'nosb'} ${tea ? 'tea' : ''} ${S.page.drw ? 'drw' : ''}" style="--brand-ic:var(--ct)">${ext ? `<div class="extn">${ic('eye')}<span class="gr">Você está vendo o que uma pessoa externa vê.</span><a class="b" href="#campanhas">Voltar à gestão</a></div>` : ''}
-  <header class="phd"><a class="ib" href="${ext ? '#portal-externo-' + id : '#aprender'}" aria-label="${ext ? 'Voltar ao curso' : 'Voltar ao catálogo'}" data-tip="${ext ? 'Voltar ao curso' : 'Voltar ao catálogo'}">${ic('arrow-left')}</a><div class="gr"><p class="cut"><a href="${ext ? '#portal-externo-' + id : '#curso-' + id}">${esc(c.t)}</a><span class="pmn"> · ${mi < c.m.length ? `Módulo ${mi + 1}: ` : ''}${esc(modN(c, mi))}</span></p><h1 class="cut" tabindex="-1"><span class="num">${num3(i)}</span> ${esc(t)}</h1></div>
-  <div class="phb"><span class="hd1">${nav(i - 1, 'Aula anterior', 'chevron-left')}${nav(i + 1, 'Próxima aula', 'chevron-right')}</span>${okB()}<span class="hd2">${ib(tea ? 'minimize-2' : 'maximize-2', tea ? 'Sair do modo teatro' : 'Modo teatro', 'tea', `aria-pressed="${tea}"`)}${ib(sb ? 'panel-right-close' : 'panel-right-open', sb ? 'Esconder aulas' : 'Mostrar aulas', 'sbt', `aria-expanded="${sb}"`)}</span>${
-    ext
-      ? ''
-      : more('Mais opções do curso', [
-          ['Editar curso', '#montar-' + id, 'pencil'],
-          ['Ver página do curso', '#curso-' + id, 'graduation-cap'],
-        ])
-  }<button type="button" class="ib hd3" data-a="drw" aria-label="Ver aulas do curso">${ic('menu')}</button></div></header>
+  return `<div class="player u-${c.c} ${sb ? '' : 'nosb'} ${tea ? 'tea' : ''} ${S.page.drw ? 'drw' : ''}" style="--brand-ic:var(--ct)">
+  <header class="phd"><a class="ib" href="${ext ? '#portal-externo-' + id : '#aprender'}" aria-label="${ext ? 'Voltar ao curso' : 'Voltar ao catálogo'}" data-tip="${ext ? 'Voltar ao curso' : 'Voltar ao catálogo'}">${ic('arrow-left')}</a><div class="gr"><p class="cut"><a href="${ext ? '#portal-externo-' + id : '#curso-' + id}">${esc(c.t)}</a><span class="pmn">, ${mi < c.m.length ? `Módulo ${mi + 1}: ` : ''}${esc(modN(c, mi))}</span></p><h1 class="cut" tabindex="-1"><span class="num">${num3(i)}</span> ${esc(t)}</h1></div>
+  <div class="phb"><span class="hd1">${nav(i - 1, 'Aula anterior', 'chevron-left')}${nav(i + 1, 'Próxima aula', 'chevron-right')}</span>${okB()}<span class="hd2">${ib(tea ? 'minimize-2' : 'maximize-2', tea ? 'Sair do modo teatro' : 'Modo teatro', 'tea', `aria-pressed="${tea}"`)}${ib(sb ? 'panel-right-close' : 'panel-right-open', sb ? 'Esconder aulas' : 'Mostrar aulas', 'sbt', `aria-expanded="${sb}"`)}</span>${ext ? '' : more('Mais opções do curso', [...(adm() ? [['Editar curso', '#montar-' + id, 'pencil']] : []), ['Ver página do curso', '#curso-' + id, 'graduation-cap']])}<button type="button" class="ib hd3" data-a="drw" aria-label="Ver aulas do curso">${ic('menu')}</button></div></header>
   <div class="pbd"><div class="pm" id="pm"><div class="pc">${main}${exs}${man ? `<section class="card"><div class="chips" style="margin-bottom:20px">${ab.map(([v, y]) => `<button type="button" class="chip" aria-pressed="${tb === v}" data-a="tab:ct:${v}">${y}</button>`).join('')}</div>${extra}</section>` : ''}<nav class="pnv" aria-label="Entre aulas">${nav(i - 1, 'Aula anterior', 'chevron-left', 1)}${okB(1)}${nav(i + 1, 'Próxima aula', 'chevron-right', 1)}</nav><p class="xs t2">Protótipo com conteúdo fictício.</p></div></div>
   <button type="button" class="pvl" data-a="drw" aria-label="Fechar lista de aulas" tabindex="-1"></button>
   <aside class="ps" aria-label="Aulas do curso"><div class="psh"><div class="row"><b class="gr">Conteúdo do curso</b><button type="button" class="ib hd3" data-a="drw" aria-label="Fechar">${ic('x')}</button><span class="row" style="gap:0">${ib('chevrons-up-down', 'Expandir módulos', 'xp:' + k + ':1')}${ib('chevrons-down-up', 'Recolher módulos', 'xp:' + k + ':0')}</span></div><div style="--pc:var(--c)">${bar(p, 'Progresso do curso')}</div><p class="sm t2">${nFeitas(k)} de ${L.length} aulas concluídas (${p}%)</p>${p === 100 ? bt('Ver certificado', 'cert:' + k, 'p', 'award') : ''}</div>
