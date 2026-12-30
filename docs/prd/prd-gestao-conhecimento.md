@@ -58,20 +58,20 @@ São sete papéis, e todos exigem login.
 
 ### Permissões do onboarding da leva
 
-O Trainee é o Membro vinculado a uma leva. Todas as permissões abaixo valem só dentro da leva da pessoa.
+O Trainee é o Membro vinculado a uma leva. Para o Trainee e para o Admin de onboarding geral, as permissões abaixo valem só dentro da leva da pessoa. O Admin tem escopo global, em todas as levas. Quem não está na tabela, ou não pertence à leva, não tem acesso: o padrão é negar.
 
-| Ação                                        | Externo | Membro fora da leva | Trainee          | Admin de onboarding geral | Admin de onboarding técnico | Admin |
-| ------------------------------------------- | ------- | ------------------- | ---------------- | ------------------------- | --------------------------- | ----- |
-| Ver o cronograma da leva                    | Não     | Não                 | Sim, da sua leva | Sim, da sua leva          | A definir (D18)             | Sim   |
-| Ver o ranking da leva                       | Não     | Não                 | Sim, da sua leva | Sim, da sua leva          | Não                         | Sim   |
-| Marcar e desmarcar tarefas de gamificação   | Não     | Não                 | Sim, as próprias | Não                       | Não                         | Não   |
-| Ver as tarefas de desenvolvimento           | Não     | Não                 | Sim, da sua leva | Sim, da sua leva          | A definir (D18)             | Sim   |
-| Escrever observações sobre a entrega        | Não     | Não                 | Sim, as próprias | Não                       | Não                         | Não   |
-| Criar e editar cronograma, tarefas e pontos | Não     | Não                 | Não              | Sim, da sua leva          | A definir (D18)             | Sim   |
-| Fechar o pódio                              | Não     | Não                 | Não              | Sim, da sua leva          | Não                         | Sim   |
-| Criar levas e atribuir responsáveis         | Não     | Não                 | Não              | Não                       | Não                         | Sim   |
+| Ação                                        | Externo | Membro, Instrutor e Líder ou Curador fora da leva | Trainee          | Admin de onboarding geral | Admin de onboarding técnico | Admin |
+| ------------------------------------------- | ------- | ------------------------------------------------- | ---------------- | ------------------------- | --------------------------- | ----- |
+| Ver o cronograma da leva                    | Não     | Não                                               | Sim, da sua leva | Sim, da sua leva          | A definir (D18)             | Sim   |
+| Ver o ranking da leva                       | Não     | Não                                               | Sim, da sua leva | Sim, da sua leva          | Não                         | Sim   |
+| Marcar e desmarcar tarefas de gamificação   | Não     | Não                                               | Sim, as próprias | Não                       | Não                         | Não   |
+| Ver as tarefas de desenvolvimento           | Não     | Não                                               | Sim, da sua leva | Sim, da sua leva          | A definir (D18)             | Sim   |
+| Escrever observações sobre a entrega        | Não     | Não                                               | Sim, as próprias | Não                       | Não                         | Não   |
+| Criar e editar cronograma, tarefas e pontos | Não     | Não                                               | Não              | Sim, da sua leva          | A definir (D18)             | Sim   |
+| Fechar o pódio                              | Não     | Não                                               | Não              | Sim, da sua leva          | Não                         | Sim   |
+| Criar levas e atribuir responsáveis         | Não     | Não                                               | Não              | Não                       | Não                         | Sim   |
 
-"A definir (D18)" quer dizer que o perfil existe, mas o que ele vê e edita depende da estrutura do onboarding técnico. A gamificação é só do onboarding geral.
+"A definir (D18)" quer dizer que o perfil existe, mas o que ele vê e edita depende da estrutura do onboarding técnico. A gamificação é só do onboarding geral. Até a D18 ser decidida, o Admin de onboarding técnico não tem nenhuma permissão.
 
 ### Visibilidade do conteúdo
 
@@ -137,11 +137,11 @@ O onboarding técnico, específico de cada Coordenação, tem perfil próprio (A
 
 **Leva**
 
-| ID     | Requisito               | Critério de aceitação                                                                                                          |
-| ------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| LEV-01 | Criar e gerenciar levas | Nome e período são obrigatórios; o Admin vincula os trainees e atribui os responsáveis                                         |
-| LEV-02 | Isolamento por leva     | O trainee só vê cronograma, ranking e tarefas da própria leva; testes automáticos de isolamento entre levas e contra o Externo |
-| LEV-03 | Responsáveis pela leva  | Cada leva tem Admin de onboarding geral com escopo nela; a mudança de responsável vale já na ação seguinte                     |
+| ID     | Requisito               | Critério de aceitação                                                                                                                                                                                                         |
+| ------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LEV-01 | Criar e gerenciar levas | Nome e período são obrigatórios; o Admin (desenvolvedor) vincula os trainees e atribui os responsáveis                                                                                                                        |
+| LEV-02 | Isolamento por leva     | O trainee só vê cronograma, ranking e tarefas da própria leva; recurso de outra leva responde 404; os testes automáticos cobrem Externo, Membro fora da leva, Trainee de outra leva e Admin de onboarding geral de outra leva |
+| LEV-03 | Responsáveis pela leva  | Cada leva tem Admin de onboarding geral com escopo nela; a mudança de responsável vale já na ação seguinte                                                                                                                    |
 
 **Cronograma**
 
@@ -158,7 +158,7 @@ O onboarding técnico, específico de cada Coordenação, tem perfil próprio (A
 | ------ | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GAM-01 | Tarefas de recepção e alinhamento | Cada tarefa tem título, dificuldade (fácil, médio ou difícil), detalhes e link opcional; o Admin de onboarding geral cria, edita e remove                                                           |
 | GAM-02 | Pontos por dificuldade            | O Admin de onboarding geral define quanto vale cada nível (ex.: fácil 10, médio 20, difícil 30); se o valor mudar, os pontos já ganhos são recalculados e a mudança fica registrada (D16)           |
-| GAM-03 | Marcar e desmarcar tarefas        | O trainee marca ou desmarca as próprias tarefas, sem validação prévia, e a pontuação e o ranking atualizam na hora                                                                                  |
+| GAM-03 | Marcar e desmarcar tarefas        | O trainee marca ou desmarca as próprias tarefas, sem validação prévia, e a pontuação e o ranking atualizam na hora; o servidor define de quem é a tarefa pela sessão, nunca pelo pedido             |
 | GAM-04 | Progresso do trainee              | Mostra as tarefas concluídas sobre o total, em percentual, e os pontos; a conta é a mesma em todas as telas                                                                                         |
 | GAM-05 | Ranking da leva                   | Mostra só a própria leva, para os trainees e para o Admin de onboarding geral; o empate fica empatado, com a mesma posição                                                                          |
 | GAM-06 | Conferência final e pódio         | Ao final, o Admin de onboarding geral confere as marcações e fecha o pódio; só os 3 primeiros recebem prêmio; em caso de empate no pódio, a conferência decide (D17); registra quem fechou e quando |
@@ -353,7 +353,7 @@ A PRD foi escrita supondo as recomendações abaixo, que ainda precisam de valid
 | D13 | O documento que a IA escreve a partir da transcrição precisa de conferência antes de publicar?              | Segue a regra de D3: quem enviou o arquivo confere e manda para aprovação                                                                                            | Fase 3           |
 | D14 | As campanhas da Fase 1 podem usar cursos com desafio, que só chega na Fase 2?                               | Decidido: não. Curso com desafio só entra em campanha a partir da Fase 2                                                                                             | Fase 1           |
 | D15 | Qual o prazo da primeira entrega, o onboarding da leva?                                                     | Em aberto: a definir pelo responsável                                                                                                                                | Fase 1           |
-| D16 | Se o Admin mudar o valor de um nível de dificuldade, os pontos já ganhos mudam?                             | Decidido: sim, são recalculados, e a mudança fica registrada                                                                                                         | Fase 1           |
+| D16 | Se o Admin de onboarding geral mudar o valor de um nível de dificuldade, os pontos já ganhos mudam?         | Decidido: sim, são recalculados, e a mudança fica registrada                                                                                                         | Fase 1           |
 | D17 | Como fica o empate entre os 3 primeiros do pódio?                                                           | Decidido: o empate fica no ranking, e a conferência final decide quem recebe o prêmio                                                                                | Fase 1           |
 | D18 | Como estruturar o onboarding técnico por Coordenação, e quais permissões tem o Admin de onboarding técnico? | Em aberto: definir com calma antes da Fase 2. O perfil existe e não tem gamificação                                                                                  | Fase 2           |
 | D19 | Como receber as observações sobre a entrega das tarefas de desenvolvimento?                                 | Em aberto: validar com o responsável; por ora, campo de observações em texto livre                                                                                   | Fase 1           |
