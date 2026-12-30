@@ -53,9 +53,11 @@ favoritos, comentários, restauração de versões e verificação pública do c
 
 ## Regras que moldam o produto
 
-- Onboarding da leva: tudo é isolado por leva; o ranking mostra só a própria leva; o trainee marca as
-  tarefas sem validação prévia, e só no fim o Admin de onboarding geral confere e fecha o pódio (3
-  primeiros). A gamificação existe só no onboarding geral.
+- Onboarding da leva: tudo é isolado por leva, que vai do início do onboarding até a chegada da
+  próxima (então o trainee perde o acesso). O ranking mostra nome e pontuação da própria leva, com
+  aviso de privacidade. O trainee marca as tarefas sem validação prévia, e só no fim o Admin de
+  onboarding geral confere e fecha o pódio (3 primeiros), com log de auditoria. A gamificação existe
+  só no onboarding geral.
 - Toda doc nova só é publicada após aprovação do líder da Coordenação responsável ou do Admin.
 - Conteúdo tem uma Coordenação responsável e pode ter outras relacionadas.
 - Conteúdo restrito não aparece na busca, em listas nem por URL direta sem vínculo.
@@ -89,8 +91,9 @@ Bloqueiam o desenvolvimento da Fase 1:
 - **D10:** hospedagem de vídeo que restrinja quem abre (link "não listado" não serve).
 - **D11:** quem desenvolve, com qual tecnologia e prazo (comparar construir do zero com adaptar ferramenta pronta).
 
-Pendentes: **D15** (prazo da primeira entrega, com o responsável) e **D19** (como receber as
-observações das tarefas de desenvolvimento, a validar com o responsável).
+Pendentes: **D15** (prazo da primeira entrega, com o responsável), **D19** (como receber a entrega
+das tarefas de desenvolvimento, com o responsável) e **D20** (base legal e prazos de retenção, com o
+Encarregado).
 
 Pendentes para depois: **D5** (o que migra do acervo antes do piloto), **D12** (duração e conteúdo
 da trilha de cursos de onboarding), **D13** (conferência do doc gerado por IA, recomendação: segue a
