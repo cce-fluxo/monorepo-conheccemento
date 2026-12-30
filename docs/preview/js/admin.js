@@ -536,7 +536,7 @@ V.analytics = () => {
         )
         .join(
           '',
-        )}</div></section><section class="card flush"><header style="padding:24px 24px 0;margin:0"><h2>Trilhas de entrada</h2></header>${table(
+        )}</div></section><section class="card flush"><header style="padding:24px 24px 0;margin:0"><h2>Trilhas de cursos</h2></header>${table(
         'Trilhas',
         [['Pessoa'], ['Trilha'], ['Cursos concluídos'], ['Situação']],
         onbPeople().map(([n, o, d, l]) => [
@@ -666,7 +666,7 @@ V.auditoria = () => {
     }) +
     `<div class="wrap">${chips(
       'au',
-      ['Tudo', 'Acesso', 'Publicação', 'Campanha', 'IA'].map((x) => [x, x]),
+      ['Tudo', 'Acesso', 'Publicação', 'Campanha', 'IA', 'Onboarding'].map((x) => [x, x]),
       k,
     )}<section class="card flush">${
       L.length
@@ -723,7 +723,8 @@ const MAPA = [
       ['Glossário', 'glossario', 2],
       ['Quem sabe o quê', 'especialistas', 2],
       ['Reconhecimento', 'ranking', 2],
-      ['Trilhas de entrada', 'onboarding', 2],
+      ['Trilhas de cursos', 'onboarding', 2],
+      ['Onboarding: cronograma e gamificação', 'campanha-onboarding', 1],
       ['Mapa do conhecimento', 'grafo', 3],
       ['Assistente', 'assistente', 3],
       ['Modo apresentação', 'apresentar-escopo-aberto', 3],
