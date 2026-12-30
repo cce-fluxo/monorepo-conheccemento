@@ -232,6 +232,13 @@ O roadmap ainda não tem datas, porque elas dependem da equipe e da tecnologia (
 
 Roadmap · 3 fases e 2 critérios de passagem
 
+Cada fase só começa quando a anterior prova uso. Os critérios para passar de uma fase à outra são:
+
+| Para abrir | Critérios                                                                             |
+| ---------- | ------------------------------------------------------------------------------------- |
+| Fase 2     | Cinco Coordenações publicando e 60% dos membros ativos no mês                         |
+| Fase 3     | 85% das docs dentro da validade e o túnel para a IA interna respeitando as permissões |
+
 ### Ordem de entrega dentro do MVP
 
 A Fase 1 é grande. Entregar em etapas permite colocar a plataforma em uso antes de tudo ficar pronto:
