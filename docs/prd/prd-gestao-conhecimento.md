@@ -6,7 +6,7 @@
 
 A plataforma reúne em um só lugar os cursos e as documentações internas da Fluxo, organizados pelas cinco Coordenações: PRO, MNP, ACE, CCE e QAB. Ela também abre cursos gratuitos escolhidos para o público externo, sempre com login e sem acesso ao conteúdo interno.
 
-O MVP (Fase 1) entrega acesso e permissões, documentações, cursos, busca e campanhas externas. A trilha de onboarding, o engajamento e a curadoria vêm na Fase 2, e os recursos avançados de IA na Fase 3.
+O MVP (Fase 1) entrega o onboarding da leva, acesso e permissões, documentações, cursos, busca e campanhas externas. A trilha de cursos de onboarding, o engajamento e a curadoria vêm na Fase 2, e os recursos avançados de IA na Fase 3.
 
 Três decisões precisam sair antes do desenvolvimento. São elas: como conectar o login do outro sistema, onde os vídeos ficam hospedados e quem vai desenvolver. Todas estão em **Decisões em aberto**, no fim do documento, com uma recomendação para cada uma.
 
@@ -85,15 +85,16 @@ O externo escolhe no cadastro a Coordenação do seu interesse. Essa escolha é 
 
 O MVP segue a Fase 1 do mapeamento e inclui, em versão simples, itens que estavam sem fase mas dos quais ela depende (D6).
 
-| Área          | Entra no MVP                                                                | Fica para depois                                                                          |
-| ------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Acesso        | Login interno e externo, papéis, vínculo com a Coordenação                  |                                                                                           |
-| Documentações | Editor, leitor, templates, histórico de versões, aprovação de toda doc nova | Sugestão de edição, validade, mural de pedidos (Fase 2); PDF e modo apresentação (Fase 3) |
-| Cursos        | Formações, cursos, player, quiz e certificado simples                       | Desafios, onboarding e pílulas (Fase 2)                                                   |
-| Descoberta    | Home, hub da Coordenação, busca em formações, cursos, aulas e docs          | Glossário, especialistas, gamificação (Fase 2); grafo e digest (Fase 3)                   |
-| Campanhas     | Link ou código, vagas, validade, portal externo                             |                                                                                           |
-| Administração | Fila de aprovação, gestão de conteúdo e usuários, indicadores básicos       | Fila de curadoria (Fase 2)                                                                |
-| IA            |                                                                             | Túnel para a IA interna (Fase 2); chat, MCP e geração de conteúdo (Fase 3)                |
+| Área               | Entra no MVP                                                                                                     | Fica para depois                                                                          |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Acesso             | Login interno e externo, papéis, vínculo com a Coordenação                                                       |                                                                                           |
+| Onboarding da leva | Leva, cronograma, gamificação (tarefas, ranking e pódio) e tarefas de desenvolvimento, todos do onboarding geral | Onboarding técnico por Coordenação (D18)                                                  |
+| Documentações      | Editor, leitor, templates, histórico de versões, aprovação de toda doc nova                                      | Sugestão de edição, validade, mural de pedidos (Fase 2); PDF e modo apresentação (Fase 3) |
+| Cursos             | Formações, cursos, player, quiz e certificado simples                                                            | Desafios, trilha de cursos de onboarding e pílulas (Fase 2)                               |
+| Descoberta         | Home, hub da Coordenação, busca em formações, cursos, aulas e docs                                               | Glossário, especialistas, gamificação de contribuição (Fase 2); grafo e digest (Fase 3)   |
+| Campanhas          | Link ou código, vagas, validade, portal externo                                                                  |                                                                                           |
+| Administração      | Fila de aprovação, gestão de conteúdo e usuários, indicadores básicos                                            | Fila de curadoria (Fase 2)                                                                |
+| IA                 |                                                                                                                  | Túnel para a IA interna (Fase 2); chat, MCP e geração de conteúdo (Fase 3)                |
 
 **Fora de escopo:** bots para Slack, Discord e Microsoft Teams.
 
@@ -230,17 +231,17 @@ Estes requisitos estão em nível de resultado. Os critérios detalhados devem s
 
 ### Fase 2: conhecimento vivo
 
-| Funcionalidade                 | Resultado esperado                                                                                                                                           |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sugestão de edição             | Qualquer membro propõe mudanças com comparação lado a lado, e o autor ou o líder aprova ou rejeita; basta um dos dois                                        |
-| Validade e curadoria           | A doc entra em revisão ao vencer (ex.: 6 meses) ou ao ser marcada como desatualizada                                                                         |
-| Mural de pedidos               | Membros pedem e votam em docs; a doc entregue fica ligada ao pedido                                                                                          |
-| Desafios práticos              | O instrutor ou líder aprova a entrega antes do certificado, para membros e externos; cursos sem desafio seguem sem essa etapa                                |
-| Trilha de cursos de onboarding | Seleção específica de cursos que acompanha o novo membro por um período longo (detalhes abaixo)                                                              |
-| Pílulas                        | Conteúdos de até 2 minutos de leitura ou 90 segundos de vídeo                                                                                                |
-| Glossário                      | A explicação aparece toda vez que o termo é citado em docs e cursos, inclusive para o externo nos cursos liberados; a página do glossário é só para internos |
-| Especialistas e gamificação    | Reconhecem principalmente quem escreve, revisa e mantém conteúdo                                                                                             |
-| Túnel para a IA interna        | Busca vetorial combinada com palavra-chave; cada resultado cita o documento onde está a resposta, com o trecho, a data de revisão e o link                   |
+| Funcionalidade                              | Resultado esperado                                                                                                                                           |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Sugestão de edição                          | Qualquer membro propõe mudanças com comparação lado a lado, e o autor ou o líder aprova ou rejeita; basta um dos dois                                        |
+| Validade e curadoria                        | A doc entra em revisão ao vencer (ex.: 6 meses) ou ao ser marcada como desatualizada                                                                         |
+| Mural de pedidos                            | Membros pedem e votam em docs; a doc entregue fica ligada ao pedido                                                                                          |
+| Desafios práticos                           | O instrutor ou líder aprova a entrega antes do certificado, para membros e externos; cursos sem desafio seguem sem essa etapa                                |
+| Trilha de cursos de onboarding              | Seleção específica de cursos que acompanha o novo membro por um período longo (detalhes abaixo)                                                              |
+| Pílulas                                     | Conteúdos de até 2 minutos de leitura ou 90 segundos de vídeo                                                                                                |
+| Glossário                                   | A explicação aparece toda vez que o termo é citado em docs e cursos, inclusive para o externo nos cursos liberados; a página do glossário é só para internos |
+| Especialistas e gamificação de contribuição | Reconhecem principalmente quem escreve, revisa e mantém conteúdo                                                                                             |
+| Túnel para a IA interna                     | Busca vetorial combinada com palavra-chave; cada resultado cita o documento onde está a resposta, com o trecho, a data de revisão e o link                   |
 
 ### Trilha de cursos de onboarding
 
@@ -307,9 +308,12 @@ Cada fase só começa quando a anterior prova uso. Os critérios para passar de 
 
 A Fase 1 é grande. Entregar em etapas permite colocar a plataforma em uso antes de tudo ficar pronto:
 
-1. **Acesso e documentações:** login, papéis, vínculo, editor, leitor e busca. Piloto com uma Coordenação.
-2. **Cursos:** formações, player, quiz, aprovação e certificado. Abertura para as cinco Coordenações.
-3. **Campanhas externas:** portal externo e primeira campanha, depois dos testes de isolamento.
+1. **Acesso e onboarding da leva:** login, papéis, vínculo e o onboarding da leva (cronograma, gamificação e tarefas). Piloto com a próxima leva.
+2. **Documentações:** editor, leitor e busca. Piloto com uma Coordenação.
+3. **Cursos:** formações, player, quiz, aprovação e certificado. Abertura para as cinco Coordenações.
+4. **Campanhas externas:** portal externo e primeira campanha, depois dos testes de isolamento.
+
+O onboarding da leva depende do login (D2). Enquanto ele não sai, a saída provisória descrita em Acesso (lista de membros sincronizada e código por e-mail) pode atender a primeira leva.
 
 Se o prazo apertar, podem sair do MVP sem quebrar o restante: favoritos, comentários, restauração de versões e verificação pública do certificado.
 
