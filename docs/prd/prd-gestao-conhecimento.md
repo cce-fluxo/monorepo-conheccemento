@@ -109,6 +109,51 @@ O método de conexão depende de como o outro sistema funciona hoje:
 | Tem login e senha próprios    | Ele passa a autenticar a plataforma por OpenID Connect                                 |
 | Não pode ser alterado         | Lista de membros sincronizada e código por e-mail, como solução provisória             |
 
+### Onboarding da leva
+
+Uma **leva** é a turma de novos membros (trainees) que entra junta na Fluxo. O onboarding da leva é a primeira entrega do MVP e é todo isolado por leva: cada trainee vê só o cronograma, o ranking e as tarefas da própria leva. O trainee é um Membro vinculado a uma leva, e não um papel novo. O Externo não acessa nada desta seção. Quem edita o conteúdo é o Admin de onboarding geral da leva.
+
+O onboarding técnico, específico de cada Coordenação, tem perfil próprio (Admin de onboarding técnico), mas a sua estrutura e as suas permissões ainda serão definidas (D18). A gamificação existe só no onboarding geral.
+
+**Leva**
+
+| ID     | Requisito               | Critério de aceitação                                                                                                          |
+| ------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| LEV-01 | Criar e gerenciar levas | Nome e período são obrigatórios; o Admin vincula os trainees e atribui os responsáveis                                         |
+| LEV-02 | Isolamento por leva     | O trainee só vê cronograma, ranking e tarefas da própria leva; testes automáticos de isolamento entre levas e contra o Externo |
+| LEV-03 | Responsáveis pela leva  | Cada leva tem Admin de onboarding geral com escopo nela; a mudança de responsável vale já na ação seguinte                     |
+
+**Cronograma**
+
+| ID     | Requisito                             | Critério de aceitação                                                                                                                                 |
+| ------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CRO-01 | Calendário das capacitações           | Cada evento tem título, data e hora e um indicador de presencial ou remota                                                                            |
+| CRO-02 | Detalhes ao clicar no evento          | Abre uma janela com as informações gerais; se é remota, mostra o link do Google Meet e, quando houver, o da gravação; se é presencial, mostra o local |
+| CRO-03 | Gravação por link                     | A plataforma guarda só o link da gravação, sem hospedar o vídeo, e o link só aparece para a leva                                                      |
+| CRO-04 | Edição pelo Admin de onboarding geral | Criar, editar e remover eventos, links e informações; toda alteração registra quem fez e quando                                                       |
+
+**Gamificação (ranking)**
+
+| ID     | Requisito                         | Critério de aceitação                                                                                                                                                                               |
+| ------ | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GAM-01 | Tarefas de recepção e alinhamento | Cada tarefa tem título, dificuldade (fácil, médio ou difícil), detalhes e link opcional; o Admin de onboarding geral cria, edita e remove                                                           |
+| GAM-02 | Pontos por dificuldade            | O Admin de onboarding geral define quanto vale cada nível (ex.: fácil 10, médio 20, difícil 30); se o valor mudar, os pontos já ganhos são recalculados e a mudança fica registrada (D16)           |
+| GAM-03 | Marcar e desmarcar tarefas        | O trainee marca ou desmarca as próprias tarefas, sem validação prévia, e a pontuação e o ranking atualizam na hora                                                                                  |
+| GAM-04 | Progresso do trainee              | Mostra as tarefas concluídas sobre o total, em percentual, e os pontos; a conta é a mesma em todas as telas                                                                                         |
+| GAM-05 | Ranking da leva                   | Mostra só a própria leva, para os trainees e para o Admin de onboarding geral; o empate fica empatado, com a mesma posição                                                                          |
+| GAM-06 | Conferência final e pódio         | Ao final, o Admin de onboarding geral confere as marcações e fecha o pódio; só os 3 primeiros recebem prêmio; em caso de empate no pódio, a conferência decide (D17); registra quem fechou e quando |
+
+**Tarefas de desenvolvimento**
+
+| ID     | Requisito                             | Critério de aceitação                                                                                                                                                                 |
+| ------ | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TAR-01 | Central de tarefas por capacitação    | Cada tarefa fica ligada a um evento do cronograma e tem título, detalhes e link opcional                                                                                              |
+| TAR-02 | Independência do ranking              | Concluir essas tarefas não gera pontos nem altera o ranking                                                                                                                           |
+| TAR-03 | Edição pelo Admin de onboarding geral | Criar, editar e remover tarefas, com registro de quem alterou e quando                                                                                                                |
+| TAR-04 | Observações sobre a entrega           | O trainee escreve observações em texto livre em cada tarefa, com aviso para não incluir dado pessoal de terceiros; a forma de receber a entrega será validada com o responsável (D19) |
+
+**Dados pessoais da leva (LGPD).** O onboarding da leva guarda nome, e-mail, leva, tarefas concluídas, pontos, posição no ranking e as observações em texto livre. A finalidade é acompanhar a integração dos novos membros e a gamificação. A base legal será confirmada com o jurídico antes do lançamento, e a spec traz a tabela "Dados pessoais (LGPD)" e o RoPA atualizado.
+
 ### Documentações
 
 | ID     | Requisito                                          | Critério de aceitação                                                                                                                                               |
@@ -166,19 +211,19 @@ Estes requisitos estão em nível de resultado. Os critérios detalhados devem s
 
 ### Fase 2: conhecimento vivo
 
-| Funcionalidade              | Resultado esperado                                                                                                                                           |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sugestão de edição          | Qualquer membro propõe mudanças com comparação lado a lado, e o autor ou o líder aprova ou rejeita; basta um dos dois                                        |
-| Validade e curadoria        | A doc entra em revisão ao vencer (ex.: 6 meses) ou ao ser marcada como desatualizada                                                                         |
-| Mural de pedidos            | Membros pedem e votam em docs; a doc entregue fica ligada ao pedido                                                                                          |
-| Desafios práticos           | O instrutor ou líder aprova a entrega antes do certificado, para membros e externos; cursos sem desafio seguem sem essa etapa                                |
-| Trilha de onboarding        | Seleção específica de cursos que acompanha o novo membro por um período longo (detalhes abaixo)                                                              |
-| Pílulas                     | Conteúdos de até 2 minutos de leitura ou 90 segundos de vídeo                                                                                                |
-| Glossário                   | A explicação aparece toda vez que o termo é citado em docs e cursos, inclusive para o externo nos cursos liberados; a página do glossário é só para internos |
-| Especialistas e gamificação | Reconhecem principalmente quem escreve, revisa e mantém conteúdo                                                                                             |
-| Túnel para a IA interna     | Busca vetorial combinada com palavra-chave; cada resultado cita o documento onde está a resposta, com o trecho, a data de revisão e o link                   |
+| Funcionalidade                 | Resultado esperado                                                                                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Sugestão de edição             | Qualquer membro propõe mudanças com comparação lado a lado, e o autor ou o líder aprova ou rejeita; basta um dos dois                                        |
+| Validade e curadoria           | A doc entra em revisão ao vencer (ex.: 6 meses) ou ao ser marcada como desatualizada                                                                         |
+| Mural de pedidos               | Membros pedem e votam em docs; a doc entregue fica ligada ao pedido                                                                                          |
+| Desafios práticos              | O instrutor ou líder aprova a entrega antes do certificado, para membros e externos; cursos sem desafio seguem sem essa etapa                                |
+| Trilha de cursos de onboarding | Seleção específica de cursos que acompanha o novo membro por um período longo (detalhes abaixo)                                                              |
+| Pílulas                        | Conteúdos de até 2 minutos de leitura ou 90 segundos de vídeo                                                                                                |
+| Glossário                      | A explicação aparece toda vez que o termo é citado em docs e cursos, inclusive para o externo nos cursos liberados; a página do glossário é só para internos |
+| Especialistas e gamificação    | Reconhecem principalmente quem escreve, revisa e mantém conteúdo                                                                                             |
+| Túnel para a IA interna        | Busca vetorial combinada com palavra-chave; cada resultado cita o documento onde está a resposta, com o trecho, a data de revisão e o link                   |
 
-### Trilha de onboarding
+### Trilha de cursos de onboarding
 
 A trilha de onboarding é o caminho principal de formação de quem entra na Fluxo. Ela é uma seleção específica de cursos, montada para o novo membro, e acompanha a pessoa muito além das primeiras semanas. A duração ainda será definida (D12).
 
