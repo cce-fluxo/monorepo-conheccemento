@@ -16,63 +16,43 @@ As cinco Coordenações trabalham em áreas muito diferentes, e o conhecimento d
 
 As metas abaixo são propostas, porque ainda não há medição de partida. Elas devem ser revistas após o primeiro mês de uso.
 
-Objetivo Como medir Meta proposta
-
-| Encontrar respostas sem depender de outra pessoa | Buscas que terminam com um conteúdo aberto | 70% das buscas em 3 meses     |
-| ------------------------------------------------ | ------------------------------------------ | ----------------------------- |
-| Registrar o conhecimento das cinco áreas         | Documentações publicadas por Coordenação   | 15 por Coordenação em 3 meses |
-
-Criar hábito de uso Membros ativos por mês sobre o 60% em 3 meses
-
-total de membros
-
-Objetivo Como medir Meta proposta
-
-| Capacitar os membros                  | Matrículas em cursos que chegam à conclusão | 50% das matrículas  |
-| ------------------------------------- | ------------------------------------------- | ------------------- |
-| Fortalecer a marca com cursos abertos | Externos que concluem o curso da campanha   | 25% dos que iniciam |
-
-Manter o conteúdo confiável Documentações dentro do prazo 85% da base (Fase 2) de validade
+| Objetivo                                         | Como medir                                      | Meta proposta                 |
+| ------------------------------------------------ | ----------------------------------------------- | ----------------------------- |
+| Encontrar respostas sem depender de outra pessoa | Buscas que terminam com um conteúdo aberto      | 70% das buscas em 3 meses     |
+| Registrar o conhecimento das cinco áreas         | Documentações publicadas por Coordenação        | 15 por Coordenação em 3 meses |
+| Criar hábito de uso                              | Membros ativos por mês sobre o total de membros | 60% em 3 meses                |
+| Capacitar os membros                             | Matrículas em cursos que chegam à conclusão     | 50% das matrículas            |
+| Fortalecer a marca com cursos abertos            | Externos que concluem o curso da campanha       | 25% dos que iniciam           |
+| Manter o conteúdo confiável                      | Documentações dentro do prazo de validade       | 85% da base (Fase 2)          |
 
 ## Usuários, papéis e permissões
 
 São cinco papéis, e todos exigem login.
 
-Papel O que precisa fazer na plataforma
-
-Externo Fazer o curso liberado pela campanha e emitir o certificado
-
-Membro Encontrar respostas, estudar e registrar o que aprendeu
-
-Instrutor Montar cursos e enviá-los para aprovação
-
-Líder ou Curador Aprovar, organizar e manter o conteúdo da sua Coordenação, e abrir
-
-campanhas com os cursos dela
-
-Admin Cuidar de usuários, papéis, campanhas e integrações
+| Papel            | O que precisa fazer na plataforma                                                               |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| Externo          | Fazer o curso liberado pela campanha e emitir o certificado                                     |
+| Membro           | Encontrar respostas, estudar e registrar o que aprendeu                                         |
+| Instrutor        | Montar cursos e enviá-los para aprovação                                                        |
+| Líder ou Curador | Aprovar, organizar e manter o conteúdo da sua Coordenação, e abrir campanhas com os cursos dela |
+| Admin            | Cuidar de usuários, papéis, campanhas e integrações                                             |
 
 ### Matriz de permissões
 
-Ação Externo Membro Instrutor Líder ou Admin Curador
-
-| Acessar o curso liberado por campanha              | Sim | Sim | Sim | Sim | Sim |
-| -------------------------------------------------- | --- | --- | --- | --- | --- |
-| Acessar formações, cursos e documentações internas | Não | Sim | Sim | Sim | Sim |
-| Criar documentações e editar as próprias           | Não | Sim | Sim | Sim | Sim |
-| Sugerir edição na documentação de outra pessoa     | Não | Sim | Sim | Sim | Sim |
-
-Ação Externo Membro Instrutor Líder ou Admin Curador
-
-| Aprovar documentações novas                          | Não                  | Não               | Não               | Na sua área | Sim |
-| ---------------------------------------------------- | -------------------- | ----------------- | ----------------- | ----------- | --- |
-| Aprovar sugestões de edição                          | Não                  | Nas próprias docs | Nas próprias docs | Na sua área | Sim |
-| Criar cursos, aulas e quizzes                        | Não                  | Não               | Como rascunho     | Na sua área | Sim |
-| Publicar cursos e formações                          | Não                  | Não               | Não               | Na sua área | Sim |
-| Enviar desafios práticos                             | Nos cursos liberados | Sim               | Sim               | Sim         | Sim |
-| Avaliar desafios práticos                            | Não                  | Não               | Nos seus cursos   | Na sua área | Sim |
-| Gerenciar Coordenações e papéis                      | Não                  | Não               | Não               | Não         | Sim |
-| Liberar cursos, criar e gerenciar campanhas externas | Não                  | Não               | Não               | Na sua área | Sim |
+| Ação                                                 | Externo              | Membro            | Instrutor         | Líder ou Curador | Admin |
+| ---------------------------------------------------- | -------------------- | ----------------- | ----------------- | ---------------- | ----- |
+| Acessar o curso liberado por campanha                | Sim                  | Sim               | Sim               | Sim              | Sim   |
+| Acessar formações, cursos e documentações internas   | Não                  | Sim               | Sim               | Sim              | Sim   |
+| Criar documentações e editar as próprias             | Não                  | Sim               | Sim               | Sim              | Sim   |
+| Sugerir edição na documentação de outra pessoa       | Não                  | Sim               | Sim               | Sim              | Sim   |
+| Aprovar documentações novas                          | Não                  | Não               | Não               | Na sua área      | Sim   |
+| Aprovar sugestões de edição                          | Não                  | Nas próprias docs | Nas próprias docs | Na sua área      | Sim   |
+| Criar cursos, aulas e quizzes                        | Não                  | Não               | Como rascunho     | Na sua área      | Sim   |
+| Publicar cursos e formações                          | Não                  | Não               | Não               | Na sua área      | Sim   |
+| Enviar desafios práticos                             | Nos cursos liberados | Sim               | Sim               | Sim              | Sim   |
+| Avaliar desafios práticos                            | Não                  | Não               | Nos seus cursos   | Na sua área      | Sim   |
+| Gerenciar Coordenações e papéis                      | Não                  | Não               | Não               | Não              | Sim   |
+| Liberar cursos, criar e gerenciar campanhas externas | Não                  | Não               | Não               | Na sua área      | Sim   |
 
 ### Visibilidade do conteúdo
 
@@ -86,21 +66,15 @@ O externo escolhe no cadastro a Coordenação do seu interesse. Essa escolha é 
 
 O MVP segue a Fase 1 do mapeamento e inclui, em versão simples, itens que estavam sem fase mas dos quais ela depende (D6).
 
-Área Entra no MVP Fica para depois
-
-| Acesso        | Login interno e externo, papéis, vínculo com a Coordenação                  |                                                                                           |
+| Área          | Entra no MVP                                                                | Fica para depois                                                                          |
 | ------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Acesso        | Login interno e externo, papéis, vínculo com a Coordenação                  |                                                                                           |
 | Documentações | Editor, leitor, templates, histórico de versões, aprovação de toda doc nova | Sugestão de edição, validade, mural de pedidos (Fase 2); PDF e modo apresentação (Fase 3) |
 | Cursos        | Formações, cursos, player, quiz e certificado simples                       | Desafios, onboarding e pílulas (Fase 2)                                                   |
 | Descoberta    | Home, hub da Coordenação, busca em formações, cursos, aulas e docs          | Glossário, especialistas, gamificação (Fase 2); grafo e digest (Fase 3)                   |
-| Campanhas     | Link ou código, vagas, validade, portal externo                             |                                                                                           |
+| Campanhas     | Link ou código, vagas, validade, portal externo                             |                                                                                           |
 | Administração | Fila de aprovação, gestão de conteúdo e usuários, indicadores básicos       | Fila de curadoria (Fase 2)                                                                |
-
-IA   Túnel para a IA interna (Fase 2);
-
-chat, MCP e geração de conteúdo
-
-(Fase 3)
+| IA            |                                                                             | Túnel para a IA interna (Fase 2); chat, MCP e geração de conteúdo (Fase 3)                |
 
 **Fora de escopo:** bots para Slack, Discord e Microsoft Teams.
 
@@ -112,16 +86,13 @@ Cada requisito só está pronto quando o critério de aceitação passa em teste
 
 ### Acesso
 
-| ID  | Requisito        | Critério de aceitação                                                         |
-| --- | ---------------- | ----------------------------------------------------------------------------- |
-| AC- | Saída de membros | Quem é desativado no outro sistema                                            |
-| 05  |                  | perde o acesso aqui, e suas docs continuam publicadas com um novo responsável |
-
-| AC-01 | Login interno com a mesma conta que os membros já usam em outro sistema da empresa (método em D2) | O membro entra sem criar outra senha, e quem não tem conta ativa no sistema de origem não entra no portal interno  |
+| ID    | Requisito                                                                                         | Critério de aceitação                                                                                              |
 | ----- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| AC-01 | Login interno com a mesma conta que os membros já usam em outro sistema da empresa (método em D2) | O membro entra sem criar outra senha, e quem não tem conta ativa no sistema de origem não entra no portal interno  |
 | AC-02 | Cadastro externo por link ou código de campanha, com escolha da Coordenação de interesse          | Sem código válido, o cadastro não é concluído; a Coordenação escolhida não libera nenhum conteúdo                  |
 | AC-03 | Papéis na plataforma e vínculo com a Coordenação recebido do outro sistema                        | O vínculo é atualizado a cada login e o membro não consegue alterá-lo; a mudança de papel vale já na ação seguinte |
 | AC-04 | Conteúdo restrito protegido em todos os pontos de acesso                                          | Sem vínculo, a doc restrita não aparece na busca, em listas ou em links relacionados, e a URL direta é negada      |
+| AC-05 | Saída de membros                                                                                  | Quem é desativado no outro sistema perde o acesso aqui, e suas docs continuam publicadas com um novo responsável   |
 
 **Como funciona o login interno (proposta, a validar com quem mantém o outro sistema):**
 
@@ -132,84 +103,62 @@ Cada requisito só está pronto quando o critério de aceitação passa em teste
 
 O método de conexão depende de como o outro sistema funciona hoje:
 
-Situação do outro sistema Como conectar
-
-Entra com Google ou Microsoft Os dois sistemas aceitam a mesma conta, e a Coordenação vem de uma consulta entre eles
-
-Tem login e senha próprios Ele passa a autenticar a plataforma por OpenID Connect
-
-Situação do outro sistema Como conectar
-
-Não pode ser alterado Lista de membros sincronizada e código por e-mail, como solução provisória
+| Situação do outro sistema     | Como conectar                                                                          |
+| ----------------------------- | -------------------------------------------------------------------------------------- |
+| Entra com Google ou Microsoft | Os dois sistemas aceitam a mesma conta, e a Coordenação vem de uma consulta entre eles |
+| Tem login e senha próprios    | Ele passa a autenticar a plataforma por OpenID Connect                                 |
+| Não pode ser alterado         | Lista de membros sincronizada e código por e-mail, como solução provisória             |
 
 ### Documentações
 
-| ID   | Requisito                     | Critério de aceitação                                                                   |
-| ---- | ----------------------------- | --------------------------------------------------------------------------------------- |
-| DOC- | Conteúdo ligado a mais de uma | Docs e cursos têm uma Coordenação                                                       |
-| 08   | Coordenação                   | responsável, que aprova, e podem ter outras relacionadas, em cujos hubs também aparecem |
-
-| DOC-01 | Criar docs a partir de templates por Coordenação   | Título, Coordenação responsável, categoria e visibilidade são obrigatórios para publicar                                                                            |
+| ID     | Requisito                                          | Critério de aceitação                                                                                                                                               |
 | ------ | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DOC-01 | Criar docs a partir de templates por Coordenação   | Título, Coordenação responsável, categoria e visibilidade são obrigatórios para publicar                                                                            |
 | DOC-02 | Rascunho e publicação                              | O rascunho só é visível para o autor; toda doc nova só é publicada após aprovação do líder da Coordenação responsável ou do Admin, e a rejeição exige um comentário |
 | DOC-03 | Embeds e blocos de código                          | Figma, Miro, Loom, PDF e planilhas abrem na página; se o embed falhar, aparece o link                                                                               |
 | DOC-04 | Histórico de versões                               | O autor ou líder consegue ver e restaurar uma versão anterior                                                                                                       |
 | DOC-05 | Leitor com sumário, autor, data e tempo de leitura | O sumário leva à seção certa no computador e no celular                                                                                                             |
 | DOC-06 | Comentários, favoritos e “Isso foi útil?”          | Cada pessoa vota uma vez por doc e pode mudar o voto                                                                                                                |
 | DOC-07 | Ligação entre docs e cursos                        | O vínculo criado em um lado aparece no outro, respeitando a visibilidade                                                                                            |
+| DOC-08 | Conteúdo ligado a mais de uma Coordenação          | Docs e cursos têm uma Coordenação responsável, que aprova, e podem ter outras relacionadas, em cujos hubs também aparecem                                           |
 
 ### Cursos
 
-ID Requisito Critério de aceitação
-
-| CUR-01 | Montar formação, curso, módulo e aula | O líder muda a ordem dos itens sem apagar o progresso de quem já começou           |
-| ------ | ------------------------------------- | ---------------------------------------------------------------------------------- |
-| CUR-02 | Fluxo de aprovação de cursos          | O curso do instrutor só é publicado após aprovação; a rejeição exige um comentário |
-| CUR-03 | Player com vídeo, texto e embeds      | A pessoa volta à aula em que parou, em qualquer dispositivo                        |
-| CUR-04 | Progresso por curso e formação        | O percentual corresponde às aulas concluídas                                       |
-| CUR-05 | Quiz simples                          | Múltipla escolha, com nota mínima e número de tentativas definidos pelo instrutor  |
-
-CUR- Certificado É emitido ao concluir todas as aulas e atingir a 06 nota mínima, com código de verificação; se o
-
-curso tem desafio, só depois da aprovação da
-
-entrega
+| ID     | Requisito                             | Critério de aceitação                                                                                                                              |
+| ------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CUR-01 | Montar formação, curso, módulo e aula | O líder muda a ordem dos itens sem apagar o progresso de quem já começou                                                                           |
+| CUR-02 | Fluxo de aprovação de cursos          | O curso do instrutor só é publicado após aprovação; a rejeição exige um comentário                                                                 |
+| CUR-03 | Player com vídeo, texto e embeds      | A pessoa volta à aula em que parou, em qualquer dispositivo                                                                                        |
+| CUR-04 | Progresso por curso e formação        | O percentual corresponde às aulas concluídas                                                                                                       |
+| CUR-05 | Quiz simples                          | Múltipla escolha, com nota mínima e número de tentativas definidos pelo instrutor                                                                  |
+| CUR-06 | Certificado                           | É emitido ao concluir todas as aulas e atingir a nota mínima, com código de verificação; se o curso tem desafio, só depois da aprovação da entrega |
 
 ### Home e busca
 
-| ID   | Requisito                        | Critério de aceitação                     |
-| ---- | -------------------------------- | ----------------------------------------- |
-| BUS- | Registro de buscas sem resultado | O termo aparece no painel de              |
-| 04   |                                  | administração com o número de ocorrências |
-
-| BUS-01 | Home pelas Coordenações vinculadas e acompanhadas | Mostra “Continuar assistindo”, docs recentes e o atalho “Nova documentação” |
+| ID     | Requisito                                         | Critério de aceitação                                                       |
 | ------ | ------------------------------------------------- | --------------------------------------------------------------------------- |
+| BUS-01 | Home pelas Coordenações vinculadas e acompanhadas | Mostra “Continuar assistindo”, docs recentes e o atalho “Nova documentação” |
 | BUS-02 | Hub de cada Coordenação                           | Reúne líderes, formações, cursos avulsos e docs, com filtro de nível        |
 | BUS-03 | Busca única por título, conteúdo e tags           | Os filtros de tipo, Coordenação e data podem ser combinados                 |
+| BUS-04 | Registro de buscas sem resultado                  | O termo aparece no painel de administração com o número de ocorrências      |
 
 ### Campanhas externas
 
-ID Requisito Critério de aceitação
-
-| CAM-01 | Criar campanha para um curso | O líder, com cursos da sua Coordenação, ou o Admin, com qualquer curso, define link ou código, vagas, período e validade, sem outra aprovação                                       |
+| ID     | Requisito                    | Critério de aceitação                                                                                                                                                               |
 | ------ | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CAM-01 | Criar campanha para um curso | O líder, com cursos da sua Coordenação, ou o Admin, com qualquer curso, define link ou código, vagas, período e validade, sem outra aprovação                                       |
 | CAM-02 | Portal externo isolado       | O externo só recebe dados dos cursos liberados, inclusive nas respostas da API                                                                                                      |
 | CAM-03 | Versão externa do curso      | Não mostra docs internas, comentários de membros nem a página do glossário (D7); curso com desafio só entra em campanha a partir da Fase 2, quando o externo também envia a entrega |
 | CAM-04 | Fim ou revogação do acesso   | O curso deixa de abrir, e os certificados já emitidos continuam disponíveis                                                                                                         |
-
-CAM- Indicadores da campanha Mostra cadastros, inícios, conclusões e 05 certificados por campanha; o líder vê as da sua
-
-Coordenação, e o Admin vê todas
+| CAM-05 | Indicadores da campanha      | Mostra cadastros, inícios, conclusões e certificados por campanha; o líder vê as da sua Coordenação, e o Admin vê todas                                                             |
 
 ### Administração
 
-ID Requisito Critério de aceitação
-
-| ADM-01 | Fila única de aprovações                  | O líder vê só a sua Coordenação, e o Admin vê todas    |
-| ------ | ----------------------------------------- | ------------------------------------------------------ |
-| ADM-02 | Gestão de usuários, papéis e Coordenações | Toda alteração registra quem fez, o que mudou e quando |
-
-ADM- Indicadores básicos Mostra membros ativos, docs publicadas e 03 progresso por formação
+| ID     | Requisito                                 | Critério de aceitação                                           |
+| ------ | ----------------------------------------- | --------------------------------------------------------------- |
+| ADM-01 | Fila única de aprovações                  | O líder vê só a sua Coordenação, e o Admin vê todas             |
+| ADM-02 | Gestão de usuários, papéis e Coordenações | Toda alteração registra quem fez, o que mudou e quando          |
+| ADM-03 | Indicadores básicos                       | Mostra membros ativos, docs publicadas e progresso por formação |
 
 ## Requisitos das Fases 2 e 3
 
@@ -217,79 +166,44 @@ Estes requisitos estão em nível de resultado. Os critérios detalhados devem s
 
 ### Fase 2: conhecimento vivo
 
-Funcionalidade Resultado esperado
-
-Sugestão de edição Qualquer membro propõe mudanças com comparação lado
-
-a lado, e o autor ou o líder aprova ou rejeita; basta um dos
-
-dois
-
-Validade e curadoria A doc entra em revisão ao vencer (ex.: 6 meses) ou ao ser marcada como desatualizada
-
-Mural de pedidos Membros pedem e votam em docs; a doc entregue fica ligada ao pedido
-
-Desafios práticos O instrutor ou líder aprova a entrega antes do certificado,
-
-para membros e externos; cursos sem desafio seguem sem
-
-essa etapa
-
-Trilha de onboarding Seleção específica de cursos que acompanha o novo membro por um período longo (detalhes abaixo)
-
-Pílulas Conteúdos de até 2 minutos de leitura ou 90 segundos de vídeo
-
-Glossário A explicação aparece toda vez que o termo é citado em
-
-docs e cursos, inclusive para o externo nos cursos liberados;
-
-a página do glossário é só para internos
-
-Especialistas e gamificação Reconhecem principalmente quem escreve, revisa e mantém conteúdo
-
-Túnel para a IA interna Busca vetorial combinada com palavra-chave; cada resultado cita o documento onde está a resposta, com o trecho, a data de revisão e o link
+| Funcionalidade              | Resultado esperado                                                                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Sugestão de edição          | Qualquer membro propõe mudanças com comparação lado a lado, e o autor ou o líder aprova ou rejeita; basta um dos dois                                        |
+| Validade e curadoria        | A doc entra em revisão ao vencer (ex.: 6 meses) ou ao ser marcada como desatualizada                                                                         |
+| Mural de pedidos            | Membros pedem e votam em docs; a doc entregue fica ligada ao pedido                                                                                          |
+| Desafios práticos           | O instrutor ou líder aprova a entrega antes do certificado, para membros e externos; cursos sem desafio seguem sem essa etapa                                |
+| Trilha de onboarding        | Seleção específica de cursos que acompanha o novo membro por um período longo (detalhes abaixo)                                                              |
+| Pílulas                     | Conteúdos de até 2 minutos de leitura ou 90 segundos de vídeo                                                                                                |
+| Glossário                   | A explicação aparece toda vez que o termo é citado em docs e cursos, inclusive para o externo nos cursos liberados; a página do glossário é só para internos |
+| Especialistas e gamificação | Reconhecem principalmente quem escreve, revisa e mantém conteúdo                                                                                             |
+| Túnel para a IA interna     | Busca vetorial combinada com palavra-chave; cada resultado cita o documento onde está a resposta, com o trecho, a data de revisão e o link                   |
 
 ### Trilha de onboarding
 
 A trilha de onboarding é o caminho principal de formação de quem entra na Fluxo. Ela é uma seleção específica de cursos, montada para o novo membro, e acompanha a pessoa muito além das primeiras semanas. A duração ainda será definida (D12).
 
-ID Requisito Critério de aceitação
-
-| ONB-01 | Montar a trilha com cursos escolhidos | O líder ou Admin seleciona e ordena cursos já publicados, por cargo e Coordenação    |
+| ID     | Requisito                             | Critério de aceitação                                                                |
 | ------ | ------------------------------------- | ------------------------------------------------------------------------------------ |
+| ONB-01 | Montar a trilha com cursos escolhidos | O líder ou Admin seleciona e ordena cursos já publicados, por cargo e Coordenação    |
 | ONB-02 | Duração configurável                  | O prazo é definido em cada trilha, sem valor fixo no sistema                         |
 | ONB-03 | Atribuição ao novo membro             | A trilha certa aparece na Home no primeiro acesso, de acordo com o cargo e o vínculo |
 | ONB-04 | Destaque na Home                      | O novo membro vê o próximo curso, o progresso e o prazo até concluir a trilha        |
 | ONB-05 | Acompanhamento pelo líder             | O líder vê o progresso de cada novo membro da sua Coordenação e quem está atrasado   |
-
-ONB- Mudança na trilha em andamento Incluir ou retirar um curso não apaga o que a 06 pessoa já concluiu
+| ONB-06 | Mudança na trilha em andamento        | Incluir ou retirar um curso não apaga o que a pessoa já concluiu                     |
 
 ### Fase 3: IA e recursos avançados
 
-Funcionalidade Resultado esperado
-
-Chat com a base Responde com links para as fontes e avisa quando não
-
-encontra resposta
-
-Servidor MCP Assistentes e IDEs consultam a base com a conta e as permissões do membro
-
-Vídeo ou áudio para doc O arquivo é transcrito e, a partir da transcrição, a IA escreve o documento final completo, no template
-
-escolhido; quem enviou o arquivo confere e manda para
-
-aprovação, como toda doc nova
-
-Duplicidade, resumo e quiz Sugere docs parecidas e gera textos editáveis pelo autor
-
-Grafo, digest, PDF e apresentação Ajudam a descobrir e compartilhar o conteúdo
+| Funcionalidade                    | Resultado esperado                                                                                                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chat com a base                   | Responde com links para as fontes e avisa quando não encontra resposta                                                                                                                      |
+| Servidor MCP                      | Assistentes e IDEs consultam a base com a conta e as permissões do membro                                                                                                                   |
+| Vídeo ou áudio para doc           | O arquivo é transcrito e, a partir da transcrição, a IA escreve o documento final completo, no template escolhido; quem enviou o arquivo confere e manda para aprovação, como toda doc nova |
+| Duplicidade, resumo e quiz        | Sugere docs parecidas e gera textos editáveis pelo autor                                                                                                                                    |
+| Grafo, digest, PDF e apresentação | Ajudam a descobrir e compartilhar o conteúdo                                                                                                                                                |
 
 ### Regras para todas as integrações de IA
 
 - A permissão é aplicada na busca, antes de o texto chegar ao modelo.
-
-<div></div>
-
 - O túnel sem usuário identificado consulta apenas conteúdo Interno geral.
 - Contas externas não acessam o MCP nem o chat.
 - Tokens têm validade, podem ser revogados e têm limite de uso.
@@ -299,33 +213,16 @@ Grafo, digest, PDF e apresentação Ajudam a descobrir e compartilhar o conteúd
 
 Os números abaixo são propostas iniciais, a validar com quem for desenvolver.
 
-Tema Requisito
-
-Segurança As permissões são verificadas no servidor em toda requisição,
-
-e há testes automáticos de isolamento entre externo, membro
-
-e Coordenação
-
-Dados pessoais (LGPD) O externo vê a finalidade do cadastro, aceita comunicações em separado e pode pedir a exclusão dos dados; o prazo de guarda é definido antes da primeira campanha
-
-Desempenho A busca responde em até 2 segundos e as páginas principais
-
-abrem em até 3 segundos no 4G
-
-Dispositivos Leitura, aulas e busca funcionam no celular; o editor pode ser
-
-otimizado só para computador
-
-Acessibilidade WCAG 2.2 nível AA, com legendas nos vídeos
-
-Continuidade Cópia de segurança diária, com restauração testada antes do lançamento
-
-Auditoria Mudanças de permissão, publicação, exclusão e campanhas ficam registradas
-
-Portabilidade As docs podem ser exportadas em Markdown, para a empresa
-
-não depender da ferramenta
+| Tema                  | Requisito                                                                                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Segurança             | As permissões são verificadas no servidor em toda requisição, e há testes automáticos de isolamento entre externo, membro e Coordenação                           |
+| Dados pessoais (LGPD) | O externo vê a finalidade do cadastro, aceita comunicações em separado e pode pedir a exclusão dos dados; o prazo de guarda é definido antes da primeira campanha |
+| Desempenho            | A busca responde em até 2 segundos e as páginas principais abrem em até 3 segundos no 4G                                                                          |
+| Dispositivos          | Leitura, aulas e busca funcionam no celular; o editor pode ser otimizado só para computador                                                                       |
+| Acessibilidade        | WCAG 2.2 nível AA, com legendas nos vídeos                                                                                                                        |
+| Continuidade          | Cópia de segurança diária, com restauração testada antes do lançamento                                                                                            |
+| Auditoria             | Mudanças de permissão, publicação, exclusão e campanhas ficam registradas                                                                                         |
+| Portabilidade         | As docs podem ser exportadas em Markdown, para a empresa não depender da ferramenta                                                                               |
 
 ## Roadmap
 
@@ -349,68 +246,34 @@ Se o prazo apertar, podem sair do MVP sem quebrar o restante: favoritos, coment�
 
 O maior risco é lançar a plataforma vazia: sem conteúdo útil no primeiro dia, as pessoas não voltam.
 
-Risco ou dependência Como reduzir Plataforma vazia no lançamento Migrar poucas docs muito usadas de cada
-
-Coordenação antes do piloto (D5)
-
-| Risco ou dependência | Como reduzir |
-| -------------------- | ------------ |
-
-Vazamento de conteúdo interno para Separar o portal externo no servidor e testar o
-
-| externos | isolamento antes de cada campanha |
-| -------- | --------------------------------- |
-
-Fase 1 grande demais para a equipe Entregar nas três etapas do roadmap e usar a
-
-|     | lista de cortes |
-| --- | --------------- |
-
-Líderes viram gargalo de aprovação Permitir mais de um curador por Coordenação
-
-e mostrar na fila há quanto tempo cada item
-
-espera
-
-Conteúdo sem dono quando membros saem Transferir a responsabilidade no desligamento (AC-05)
-
-Vídeos acessíveis fora da plataforma Escolher hospedagem que restrinja quem abre o vídeo (D10)
-
-IA responde com conteúdo vencido ou Filtrar por permissão na busca e mostrar a restrito data de revisão da fonte
-
-Login e Coordenação dos membros Confirmar como ele autentica e se envia a dependem de outro sistema da empresa Coordenação correta e atualizada, e testar a
-
-integração antes de desenvolver o acesso (D2)
+| Risco ou dependência                                                 | Como reduzir                                                                                                                         |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Plataforma vazia no lançamento                                       | Migrar poucas docs muito usadas de cada Coordenação antes do piloto (D5)                                                             |
+| Vazamento de conteúdo interno para externos                          | Separar o portal externo no servidor e testar o isolamento antes de cada campanha                                                    |
+| Fase 1 grande demais para a equipe                                   | Entregar nas três etapas do roadmap e usar a lista de cortes                                                                         |
+| Líderes viram gargalo de aprovação                                   | Permitir mais de um curador por Coordenação e mostrar na fila há quanto tempo cada item espera                                       |
+| Conteúdo sem dono quando membros saem                                | Transferir a responsabilidade no desligamento (AC-05)                                                                                |
+| Vídeos acessíveis fora da plataforma                                 | Escolher hospedagem que restrinja quem abre o vídeo (D10)                                                                            |
+| IA responde com conteúdo vencido ou restrito                         | Filtrar por permissão na busca e mostrar a data de revisão da fonte                                                                  |
+| Login e Coordenação dos membros dependem de outro sistema da empresa | Confirmar como ele autentica e se envia a Coordenação correta e atualizada, e testar a integração antes de desenvolver o acesso (D2) |
 
 ## Decisões em aberto
 
 A PRD foi escrita supondo as recomendações abaixo, que ainda precisam de validação, exceto as marcadas como decididas. D1 a D9 têm a mesma numeração do PDF do mapeamento; D10 a D14 foram acrescentadas aqui.
 
-| #   | Decisão | Recomendação | Necessária |
-| --- | ------- | ------------ | ---------- |
-|     |         |              | para       |
-| D1  |         |              | Fase 1     |
-
-| Quem vincula a pessoa à Coordenação? | Decidido: para internos, a informação vem do outro sistema com o login; o externo escolhe a própria, só como interesse |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-
-\# Decisão Recomendação Necessária para
-
-| D2  | Como reaproveitar o login do outro sistema da empresa? | Usar o fluxo proposto na seção Acesso. Falta saber qual é o sistema e como ele autentica, para escolher o método de conexão                                          | Fase 1           |
-| --- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| D3  | Doc nova publica direto ou passa por aprovação?        | Decidido: toda doc nova passa por aprovação                                                                                                                          | Fase 1           |
-| D4  | Um conteúdo pode ser de mais de uma Coordenação?       | Decidido: sim, com uma responsável e outras como relacionadas                                                                                                        | Fase 1           |
-| D5  | O que entra do acervo atual?                           | Decidido para o desenvolvimento: usar conteúdo fictício (mockups). Falta definir o que migra antes do piloto; sugestão: poucas docs muito usadas de cada Coordenação | Piloto da Fase 1 |
-| D6  | Quiz, certificado e painel entram na Fase 1?           | Decidido: sim, em versão simples, porque campanhas e aprovações dependem deles                                                                                       | Fase 1           |
-| D7  | O que muda no curso para o externo?                    | Decidido: ele não vê comentários internos. A partir da Fase 2, o desafio e a explicação dos termos dentro do curso valem também para ele                             | Fase 1           |
-| D8  | O autor aprova sugestões na própria doc?               | Decidido: o autor e o líder podem aprovar ou rejeitar, e basta um dos dois                                                                                           | Fase 2           |
-| D9  | O túnel já nasce com busca vetorial?                   | Decidido: sim, junto com palavra-chave e citando o documento da resposta. O chat da Fase 3 reaproveita essa base                                                     | Fase 2           |
-| D10 | Onde os vídeos ficam hospedados?                       | Serviço que permita limitar o acesso; link “não listado” pode ser repassado a qualquer pessoa                                                                        | Fase 1           |
-
-\# Decisão Recomendação Necessária para
-
-| D11 | Quem desenvolve, com qual tecnologia e prazo?                                                  | Comparar construir do zero com adaptar uma ferramenta pronta antes de estimar | Fase 1 |
-| --- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------ |
-| D12 | Quanto dura a trilha de onboarding, e ela inclui leituras de docs além dos cursos?             | Prazo definido por trilha; cursos obrigatórios e docs como apoio opcional     | Fase 2 |
-| D13 | O documento que a IA escreve a partir da transcrição precisa de conferência antes de publicar? | Segue a regra de D3: quem enviou o arquivo confere e manda para aprovação     | Fase 3 |
-| D14 | As campanhas da Fase 1 podem usar cursos com desafio, que só chega na Fase 2?                  | Decidido: não. Curso com desafio só entra em campanha a partir da Fase 2      | Fase 1 |
+| #   | Decisão                                                                                        | Recomendação                                                                                                                                                         | Necessária para  |
+| --- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| D1  | Quem vincula a pessoa à Coordenação?                                                           | Decidido: para internos, a informação vem do outro sistema com o login; o externo escolhe a própria, só como interesse                                               | Fase 1           |
+| D2  | Como reaproveitar o login do outro sistema da empresa?                                         | Usar o fluxo proposto na seção Acesso. Falta saber qual é o sistema e como ele autentica, para escolher o método de conexão                                          | Fase 1           |
+| D3  | Doc nova publica direto ou passa por aprovação?                                                | Decidido: toda doc nova passa por aprovação                                                                                                                          | Fase 1           |
+| D4  | Um conteúdo pode ser de mais de uma Coordenação?                                               | Decidido: sim, com uma responsável e outras como relacionadas                                                                                                        | Fase 1           |
+| D5  | O que entra do acervo atual?                                                                   | Decidido para o desenvolvimento: usar conteúdo fictício (mockups). Falta definir o que migra antes do piloto; sugestão: poucas docs muito usadas de cada Coordenação | Piloto da Fase 1 |
+| D6  | Quiz, certificado e painel entram na Fase 1?                                                   | Decidido: sim, em versão simples, porque campanhas e aprovações dependem deles                                                                                       | Fase 1           |
+| D7  | O que muda no curso para o externo?                                                            | Decidido: ele não vê comentários internos. A partir da Fase 2, o desafio e a explicação dos termos dentro do curso valem também para ele                             | Fase 1           |
+| D8  | O autor aprova sugestões na própria doc?                                                       | Decidido: o autor e o líder podem aprovar ou rejeitar, e basta um dos dois                                                                                           | Fase 2           |
+| D9  | O túnel já nasce com busca vetorial?                                                           | Decidido: sim, junto com palavra-chave e citando o documento da resposta. O chat da Fase 3 reaproveita essa base                                                     | Fase 2           |
+| D10 | Onde os vídeos ficam hospedados?                                                               | Serviço que permita limitar o acesso; link “não listado” pode ser repassado a qualquer pessoa                                                                        | Fase 1           |
+| D11 | Quem desenvolve, com qual tecnologia e prazo?                                                  | Comparar construir do zero com adaptar uma ferramenta pronta antes de estimar                                                                                        | Fase 1           |
+| D12 | Quanto dura a trilha de onboarding, e ela inclui leituras de docs além dos cursos?             | Prazo definido por trilha; cursos obrigatórios e docs como apoio opcional                                                                                            | Fase 2           |
+| D13 | O documento que a IA escreve a partir da transcrição precisa de conferência antes de publicar? | Segue a regra de D3: quem enviou o arquivo confere e manda para aprovação                                                                                            | Fase 3           |
+| D14 | As campanhas da Fase 1 podem usar cursos com desafio, que só chega na Fase 2?                  | Decidido: não. Curso com desafio só entra em campanha a partir da Fase 2                                                                                             | Fase 1           |
