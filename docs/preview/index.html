@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Skullbrain</title>
+    <meta
+      name="claude:search"
+      content="Protótipo navegável de uma plataforma interna de cursos e documentações em quatro perfis: Admin, membro, visitante e login. A pessoa percorre a Home, os cursos, a tela da aula, as docs, as cinco coordenações e a gestão: aprovações, campanhas, pessoas, analytics e integrações de IA. Visual laranja e preto com mosaicos geométricos e uma cor por coordenação. Dados fictícios. Também chamado de LMS, wiki, mockup ou intranet."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@800;900&display=swap"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div id="mob">
+      <button type="button" class="ib" data-a="menuo" aria-label="Abrir menu">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg></button
+      ><span id="mlg"></span><strong class="nm">Skull<i>brain</i></strong
+      ><button type="button" class="ib" data-a="pal" aria-label="Buscar">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+      </button>
+    </div>
+    <header id="top"></header>
+    <div id="app">
+      <aside id="side" aria-label="Menu"></aside>
+      <main id="main"></main>
+    </div>
+    <div id="cmp" role="group" aria-label="Ver o protótipo como"></div>
+    <div id="veil" data-a="menuc" hidden></div>
+    <dialog id="dlg" aria-labelledby="dlgt"></dialog>
+    <div id="toasts" role="status" aria-live="polite"></div>
+    <script src="js/icons.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/capas.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/portal.js"></script>
+    <script src="js/cursos.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
