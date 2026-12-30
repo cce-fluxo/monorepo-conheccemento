@@ -27,15 +27,17 @@ As metas abaixo são propostas, porque ainda não há medição de partida. Elas
 
 ## Usuários, papéis e permissões
 
-São cinco papéis, e todos exigem login.
+São sete papéis, e todos exigem login.
 
-| Papel            | O que precisa fazer na plataforma                                                               |
-| ---------------- | ----------------------------------------------------------------------------------------------- |
-| Externo          | Fazer o curso liberado pela campanha e emitir o certificado                                     |
-| Membro           | Encontrar respostas, estudar e registrar o que aprendeu                                         |
-| Instrutor        | Montar cursos e enviá-los para aprovação                                                        |
-| Líder ou Curador | Aprovar, organizar e manter o conteúdo da sua Coordenação, e abrir campanhas com os cursos dela |
-| Admin            | Cuidar de usuários, papéis, campanhas e integrações                                             |
+| Papel                       | O que precisa fazer na plataforma                                                                     |
+| --------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Externo                     | Fazer o curso liberado pela campanha e emitir o certificado                                           |
+| Membro                      | Encontrar respostas, estudar e registrar o que aprendeu                                               |
+| Instrutor                   | Montar cursos e enviá-los para aprovação                                                              |
+| Líder ou Curador            | Aprovar, organizar e manter o conteúdo da sua Coordenação, e abrir campanhas com os cursos dela       |
+| Admin                       | Cuidar de usuários, papéis, campanhas, integrações e levas; é o perfil de desenvolvedor da plataforma |
+| Admin de onboarding geral   | Cuidar do onboarding de uma leva: cronograma, tarefas, pontos e pódio                                 |
+| Admin de onboarding técnico | Cuidar do onboarding técnico da sua Coordenação em uma leva; estrutura e permissões a definir (D18)   |
 
 ### Matriz de permissões
 
@@ -53,6 +55,23 @@ São cinco papéis, e todos exigem login.
 | Avaliar desafios práticos                            | Não                  | Não               | Nos seus cursos   | Na sua área      | Sim   |
 | Gerenciar Coordenações e papéis                      | Não                  | Não               | Não               | Não              | Sim   |
 | Liberar cursos, criar e gerenciar campanhas externas | Não                  | Não               | Não               | Na sua área      | Sim   |
+
+### Permissões do onboarding da leva
+
+O Trainee é o Membro vinculado a uma leva. Todas as permissões abaixo valem só dentro da leva da pessoa.
+
+| Ação                                        | Externo | Membro fora da leva | Trainee          | Admin de onboarding geral | Admin de onboarding técnico | Admin |
+| ------------------------------------------- | ------- | ------------------- | ---------------- | ------------------------- | --------------------------- | ----- |
+| Ver o cronograma da leva                    | Não     | Não                 | Sim, da sua leva | Sim, da sua leva          | A definir (D18)             | Sim   |
+| Ver o ranking da leva                       | Não     | Não                 | Sim, da sua leva | Sim, da sua leva          | Não                         | Sim   |
+| Marcar e desmarcar tarefas de gamificação   | Não     | Não                 | Sim, as próprias | Não                       | Não                         | Não   |
+| Ver as tarefas de desenvolvimento           | Não     | Não                 | Sim, da sua leva | Sim, da sua leva          | A definir (D18)             | Sim   |
+| Escrever observações sobre a entrega        | Não     | Não                 | Sim, as próprias | Não                       | Não                         | Não   |
+| Criar e editar cronograma, tarefas e pontos | Não     | Não                 | Não              | Sim, da sua leva          | A definir (D18)             | Sim   |
+| Fechar o pódio                              | Não     | Não                 | Não              | Sim, da sua leva          | Não                         | Sim   |
+| Criar levas e atribuir responsáveis         | Não     | Não                 | Não              | Não                       | Não                         | Sim   |
+
+"A definir (D18)" quer dizer que o perfil existe, mas o que ele vê e edita depende da estrutura do onboarding técnico. A gamificação é só do onboarding geral.
 
 ### Visibilidade do conteúdo
 
