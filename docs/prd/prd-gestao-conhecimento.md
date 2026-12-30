@@ -137,11 +137,14 @@ O onboarding técnico, específico de cada Coordenação, tem perfil próprio (A
 
 **Leva**
 
-| ID     | Requisito               | Critério de aceitação                                                                                                                                                                                                         |
-| ------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LEV-01 | Criar e gerenciar levas | Nome e período são obrigatórios; o Admin (desenvolvedor) vincula os trainees e atribui os responsáveis                                                                                                                        |
-| LEV-02 | Isolamento por leva     | O trainee só vê cronograma, ranking e tarefas da própria leva; recurso de outra leva responde 404; os testes automáticos cobrem Externo, Membro fora da leva, Trainee de outra leva e Admin de onboarding geral de outra leva |
-| LEV-03 | Responsáveis pela leva  | Cada leva tem Admin de onboarding geral com escopo nela; a mudança de responsável vale já na ação seguinte                                                                                                                    |
+| ID     | Requisito                   | Critério de aceitação                                                                                                                                                                                                         |
+| ------ | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LEV-01 | Criar e gerenciar levas     | Nome e período são obrigatórios; o Admin (desenvolvedor) vincula os trainees e atribui os responsáveis                                                                                                                        |
+| LEV-02 | Isolamento por leva         | O trainee só vê cronograma, ranking e tarefas da própria leva; recurso de outra leva responde 404; os testes automáticos cobrem Externo, Membro fora da leva, Trainee de outra leva e Admin de onboarding geral de outra leva |
+| LEV-03 | Responsáveis pela leva      | Cada leva tem Admin de onboarding geral com escopo nela; a mudança de responsável vale já na ação seguinte                                                                                                                    |
+| LEV-04 | Ciclo de vida da leva       | A leva vai do início do onboarding até a chegada da próxima; quando a próxima chega, a anterior é encerrada e os seus trainees perdem o acesso a ela; cada trainee pertence a uma leva só                                     |
+| LEV-05 | Direitos do titular         | O trainee exporta e corrige os próprios dados da leva; a exclusão preserva o que a empresa precisa guardar, como o registro do pódio e a auditoria                                                                            |
+| LEV-06 | Retenção ao encerrar a leva | Pontos e posição ficam só para os admins, e o nome é anonimizado depois do prazo definido com o Encarregado; o registro do pódio e a auditoria seguem pelo prazo definido pelo jurídico (D20)                                 |
 
 **Cronograma**
 
@@ -172,7 +175,7 @@ O onboarding técnico, específico de cada Coordenação, tem perfil próprio (A
 | TAR-03 | Edição pelo Admin de onboarding geral | Criar, editar e remover tarefas, com registro de quem alterou e quando                                                                                                                |
 | TAR-04 | Observações sobre a entrega           | O trainee escreve observações em texto livre em cada tarefa, com aviso para não incluir dado pessoal de terceiros; a forma de receber a entrega será validada com o responsável (D19) |
 
-**Dados pessoais da leva (LGPD).** O onboarding da leva guarda nome, e-mail, leva, tarefas concluídas, pontos, posição no ranking e as observações em texto livre. A finalidade é acompanhar a integração dos novos membros e a gamificação. A base legal será confirmada com o jurídico antes do lançamento, e a spec traz a tabela "Dados pessoais (LGPD)" e o RoPA atualizado.
+**Dados pessoais da leva (LGPD).** O onboarding da leva guarda nome, e-mail, leva, tarefas concluídas, pontos e posição no ranking. A finalidade é acompanhar a integração dos novos membros e a gamificação. A base legal proposta é a execução de contrato para o cronograma e as tarefas, e o legítimo interesse para o ranking, os pontos e o pódio, com aviso ao trainee; o consentimento não é usado como base. O Encarregado valida as bases e os prazos de retenção (D20) antes do lançamento, e a spec traz a tabela "Dados pessoais (LGPD)" e o RoPA atualizado. Premissa: nenhum membro é menor de idade.
 
 ### Documentações
 
@@ -278,16 +281,16 @@ A trilha de onboarding é o caminho principal de formação de quem entra na Flu
 
 Os números abaixo são propostas iniciais, a validar com quem for desenvolver.
 
-| Tema                  | Requisito                                                                                                                                                         |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Segurança             | As permissões são verificadas no servidor em toda requisição, e há testes automáticos de isolamento entre externo, membro e Coordenação                           |
-| Dados pessoais (LGPD) | O externo vê a finalidade do cadastro, aceita comunicações em separado e pode pedir a exclusão dos dados; o prazo de guarda é definido antes da primeira campanha |
-| Desempenho            | A busca responde em até 2 segundos e as páginas principais abrem em até 3 segundos no 4G                                                                          |
-| Dispositivos          | Leitura, aulas e busca funcionam no celular; o editor pode ser otimizado só para computador                                                                       |
-| Acessibilidade        | WCAG 2.2 nível AA, com legendas nos vídeos                                                                                                                        |
-| Continuidade          | Cópia de segurança diária, com restauração testada antes do lançamento                                                                                            |
-| Auditoria             | Mudanças de permissão, publicação, exclusão e campanhas ficam registradas                                                                                         |
-| Portabilidade         | As docs podem ser exportadas em Markdown, para a empresa não depender da ferramenta                                                                               |
+| Tema                  | Requisito                                                                                                                                                                                                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Segurança             | As permissões são verificadas no servidor em toda requisição, e há testes automáticos de isolamento entre externo, membro e Coordenação                                                                                                                                               |
+| Dados pessoais (LGPD) | O externo vê a finalidade do cadastro, aceita comunicações em separado e pode pedir a exclusão dos dados; o prazo de guarda é definido antes da primeira campanha; o membro interno também exporta e corrige os próprios dados, e a exclusão preserva o que a empresa precisa guardar |
+| Desempenho            | A busca responde em até 2 segundos e as páginas principais abrem em até 3 segundos no 4G                                                                                                                                                                                              |
+| Dispositivos          | Leitura, aulas e busca funcionam no celular; o editor pode ser otimizado só para computador                                                                                                                                                                                           |
+| Acessibilidade        | WCAG 2.2 nível AA, com legendas nos vídeos                                                                                                                                                                                                                                            |
+| Continuidade          | Cópia de segurança diária, com restauração testada antes do lançamento                                                                                                                                                                                                                |
+| Auditoria             | Mudanças de permissão, publicação, exclusão e campanhas ficam registradas                                                                                                                                                                                                             |
+| Portabilidade         | As docs podem ser exportadas em Markdown, para a empresa não depender da ferramenta                                                                                                                                                                                                   |
 
 ## Roadmap
 
