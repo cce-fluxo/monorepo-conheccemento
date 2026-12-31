@@ -394,12 +394,14 @@ input[type='time'] {
   background: var(--er-bg);
   box-shadow: inset 4px 0 0 #d93a2f;
 }
-.lvf.pe {
+.lvf.pe,
+.lvf.ho {
   background: var(--hoje);
   color: #101820;
   box-shadow: inset 4px 0 0 var(--hoje-bg);
 }
-.lvf.pe .t2 {
+.lvf.pe .t2,
+.lvf.ho .t2 {
   color: #101820;
 }
 .lvf.en {
