@@ -234,6 +234,65 @@ const CAMP = {
     },
     'Otávio Reis': { t1: '10/12 22:00', t2: '10/12 22:03', t3: '15/12 08:10' },
   },
+  // Tarefas de fixação de conteúdo: cada uma vem de uma capacitação (encontro) e não vale pontos.
+  // As de onboarding e alinhamento, com pontos, são as de CAMP.tar.
+  fix: [
+    [
+      'f1',
+      'e2',
+      '2026-12-11',
+      'Dois valores da Fluxo no seu dia a dia',
+      'Escolha dois valores e conte, com um exemplo seu, como eles aparecem no trabalho.',
+      'Roteiro-cultura-e-valores.pdf',
+    ],
+    [
+      'f2',
+      'e3',
+      '2026-12-16',
+      'Mapa das cinco coordenações',
+      'Resuma em uma página o que cada coordenação faz e qual projeto de exemplo chamou a sua atenção.',
+      '',
+    ],
+    [
+      'f3',
+      'e4',
+      '2026-12-18',
+      'Organize a sua pasta de arquivos da Fluxo',
+      'Siga o passo a passo, monte a estrutura de pastas e envie uma captura de tela.',
+      'Passo-a-passo-ferramentas.pdf',
+    ],
+    [
+      'f4',
+      'e5',
+      '2026-12-23',
+      'Case: diagnóstico de um projeto',
+      'Leia o case e liste as perguntas que você faria ao cliente na reunião de diagnóstico.',
+      'Case-projeto-padaria.pdf',
+    ],
+    [
+      'f5',
+      'e7',
+      '2027-01-08',
+      'Reescreva um e-mail para o cliente',
+      'O enunciado traz um e-mail confuso. Reescreva em até 10 linhas, claro e cordial.',
+      'Email-para-reescrever.docx',
+    ],
+  ].map(([id, ev, pz, t, d, enun]) => ({ id, ev, pz, t, d, enun })),
+  // Entregas: pessoa, tarefa de fixação, arquivo e comentário (no protótipo, só o nome do arquivo fica guardado)
+  ent: {
+    julia: {
+      f1: {
+        arq: 'Valores-julia.docx',
+        com: 'Escolhi respeito e transparência.',
+        q: '10/12 09:20',
+      },
+    },
+    larissa: { f2: { arq: 'Mapa-coordenacoes.pdf', com: '', q: '15/12 21:40' } },
+    'Caio Mendes': {
+      f1: { arq: 'Dois-valores.pdf', com: 'Usei um exemplo do meu estágio.', q: '09/12 18:05' },
+      f3: { arq: 'Captura-pastas.png', com: '', q: '17/12 08:50' },
+    },
+  },
   ciente: new Set(),
   conf: new Set(),
   podio: null,
@@ -367,13 +426,19 @@ const lvCron = () => {
 };
 const lvLinha = (i, t, v, copia) =>
   `<div class="lvl">${ic(i)}<span class="gr"><span class="sm t2">${t}</span><span class="b lvu">${esc(v)}</span></span>${copia ? `<button type="button" class="bt o p" data-a="copy" data-c="${esc(v)}">${ic('copy', 's')} Copiar</button>` : ''}</div>`;
+// Tarefas de fixação ligadas a uma capacitação, com atalho para a seção de tarefas
+const lvEvFix = (id) => {
+  const L = CAMP.fix.filter((t) => t.ev === id);
+  if (!L.length) return '';
+  return `<section aria-label="Tarefas desta capacitação"><h3 style="font-size:16px;margin-bottom:8px">${pl(L.length, 'tarefa de fixação', 'tarefas de fixação')}</h3>${L.map((t) => `<div class="li"><span class="gr">${esc(t.t)}</span><span class="sm t2 nw">Prazo ${dm(t.pz).slice(0, 5)}</span></div>`).join('')}<div style="margin-top:12px">${bt('Ver na seção de tarefas', 'lv-ver-tar:' + id, 'o', 'list-checks')}</div></section>`;
+};
 const lvEvento = (id) => {
   const e = by(CAMP.ev, id);
   if (!e) return;
   const ed = campEdita();
   modal(
     esc(e.t),
-    `<div class="st12"><p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p></div>`,
+    `<div class="st12"><p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p>${lvEvFix(e.id)}</div>`,
     `${ed ? `${bt('Remover', 'lv-ev-rm:' + id, 'o d', 'trash-2')}${bt('Editar', 'lv-ev-ed:' + id, 'o', 'pencil')}` : ''}${bt('Fechar', 'close')}`,
   );
 };
@@ -530,6 +595,151 @@ const lvTarForm = (id, re) => {
   );
 };
 
+// Tarefas de fixação de conteúdo: ligadas às capacitações, com prazo, enunciado e entrega
+const lvFixItem = (t, ed) => {
+  const e = by(CAMP.ev, t.ev),
+    a = CAMP.ent[ME]?.[t.id],
+    nEnt = CAMP.ps.filter((k) => CAMP.ent[k]?.[t.id]).length,
+    status = ed
+      ? ''
+      : a
+        ? bg('Entregue', 'ok', 'check')
+        : t.pz < HOJE
+          ? bg('Atrasada', 'er', 'clock')
+          : bg('Pendente', '', 'clock');
+  return `<div class="li lvt"><span class="lvq">${ic('file-text')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(t.d)}</span><span class="lvm"><span>${ic('calendar', 's')} <button type="button" class="lvb" data-a="lv-ev:${e.id}">${esc(e.t)}</button></span><span>${ic('clock', 's')} Prazo ${dm(t.pz).slice(0, 5)}</span>${t.enun ? `<button type="button" class="lvb" data-a="lv-enun:${t.id}">${ic('file-text', 's')} ${esc(t.enun)}</button>` : ''}${status}</span></span>${ed ? `<span class="sm nw t2">${nEnt} de ${CAMP.ps.length} entregaram</span>${bt('Entregas', 'lv-ents:' + t.id, 'o p', 'inbox')}${ib('pencil', 'Editar a tarefa', 'lv-f-ed:' + t.id)}${ib('trash-2', 'Remover a tarefa', 'lv-f-rm:' + t.id)}` : noCamp(ME) ? bt(a ? 'Ver entrega' : 'Entregar', 'lv-ent:' + t.id, 'o p', 'upload') : ''}</div>`;
+};
+const lvFix = () => {
+  const ed = campEdita(),
+    f = st('lf', 'Pendentes'),
+    ce = by(CAMP.ev, st('lc', '')),
+    feita = (t) => !!CAMP.ent[ME]?.[t.id],
+    pend = CAMP.fix.filter((t) => !feita(t)).length,
+    L = CAMP.fix
+      .filter((t) => !ce || t.ev === ce.id)
+      .filter((t) => ed || (f === 'Entregues') === feita(t))
+      .sort((a, b) => a.pz.localeCompare(b.pz));
+  return `<div id="lv-tar" tabindex="-1" class="st16"><div class="flt">${
+    ed
+      ? ''
+      : chips(
+          'lf',
+          [
+            ['Pendentes', `Pendentes (${pend})`],
+            ['Entregues', `Entregues (${CAMP.fix.length - pend})`],
+          ],
+          f,
+        )
+  }${ed ? `<span class="end">${bt('Nova tarefa', 'lv-f-ed:nova', '', 'plus')}</span>` : ''}</div>${ce ? `<div class="al in">${ic('calendar')}<div class="gr">Mostrando só as tarefas de <b>${esc(ce.t)}</b>.</div>${bt('Ver todas', 'lv-lc:', 'o p')}</div>` : ''}<section class="card"><header><h2>${ed ? 'Tarefas de fixação' : 'Suas tarefas de fixação'}</h2><span class="end sm t2">Fixam o conteúdo de cada capacitação e não valem pontos. As tarefas com pontos ficam em Gamificação.</span></header>${L.map((t) => lvFixItem(t, ed)).join('') || `<p class="t2">${ed || f === 'Entregues' ? 'Nada por aqui ainda.' : 'Tudo entregue por aqui. Boa!'}</p>`}</section></div>`;
+};
+const lvFixForm = (id, re) => {
+  const t = by(CAMP.fix, id) || { t: '', d: '', ev: '', pz: '', enun: '' },
+    E = evs();
+  if (!E.length)
+    return toast(
+      'Crie um encontro no cronograma antes: toda tarefa vem de uma capacitação.',
+      null,
+      1,
+    );
+  modal(
+    id === 'nova' ? 'Nova tarefa de fixação' : 'Editar tarefa de fixação',
+    `<div class="st12">${field('ff-t', 'Título', `<input id="ff-t" type="text" value="${esc(t.t)}">`)}${field(
+      'ff-e',
+      'Capacitação',
+      sel(
+        'ff-e',
+        'Capacitação',
+        [['', 'Escolha o encontro'], ...E.map((e) => [e.id, `${dm(e.d).slice(0, 5)}, ${e.t}`])],
+        t.ev,
+      ),
+      'A tarefa aparece no pop-up deste encontro.',
+    )}${field('ff-z', 'Prazo', `<input id="ff-z" type="date" value="${t.pz}">`)}${field('ff-d', 'Descrição', `<textarea id="ff-d">${esc(t.d)}</textarea>`)}${field(
+      'ff-a',
+      'Enunciado ou case (opcional)',
+      '<input id="ff-a" type="file">',
+      t.enun
+        ? `Arquivo atual: ${esc(t.enun)}. Escolher outro arquivo substitui. No protótipo, o arquivo não sai do seu computador.`
+        : 'Anexe o enunciado ou o case para a turma. No protótipo, o arquivo não sai do seu computador.',
+    )}${t.enun ? '<label class="ck"><input type="checkbox" id="ff-ar"><span>Remover o arquivo atual</span></label>' : ''}</div>`,
+    `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">Salvar tarefa</button>`,
+    {
+      ok: () => {
+        const ev = (v) => by(CAMP.ev, v);
+        if (
+          !need([
+            ['ff-t', 'Digite o título.'],
+            ['ff-e', 'Escolha a capacitação da tarefa.', (v) => !!ev(v)],
+            [
+              'ff-z',
+              'Escolha o prazo, no dia do encontro ou depois.',
+              (v) => !!v && (!ev($('#ff-e').value) || v >= ev($('#ff-e').value).d),
+            ],
+            ['ff-d', 'Escreva a descrição da tarefa.'],
+          ])
+        )
+          return false;
+        const n = {
+          t: $('#ff-t').value.trim(),
+          ev: $('#ff-e').value,
+          pz: $('#ff-z').value,
+          d: $('#ff-d').value.trim(),
+          enun: $('#ff-a').files[0]?.name || ($('#ff-ar')?.checked ? '' : t.enun),
+        };
+        t.id ? Object.assign(t, n) : CAMP.fix.push({ id: 'f' + Date.now(), ...n });
+        lvLog(t.id ? 'Alterou a tarefa de fixação' : 'Criou a tarefa de fixação', n.t);
+        re();
+        toast('Tarefa salva');
+        return true;
+      },
+    },
+  );
+};
+// Entrega: a pessoa anexa o arquivo e escreve um comentário; o admin vê todas
+const lvEntForm = (id, re) => {
+  const t = by(CAMP.fix, id),
+    a = CAMP.ent[ME]?.[id];
+  modal(
+    `Entrega: ${esc(t.t)}`,
+    `<div class="st12">${t.enun ? `<p class="row">${ic('file-text')}<span>Enunciado: <b>${esc(t.enun)}</b></span></p>` : ''}${a ? `<p class="sm t2">Entrega atual: <b>${esc(a.arq)}</b>, enviada em ${a.q}. Enviar de novo substitui.</p>` : ''}${field('en-a', 'Arquivo da entrega', '<input id="en-a" type="file">', 'No protótipo, o arquivo não sai do seu computador.')}${field('en-c', 'Comentário (opcional)', `<textarea id="en-c">${esc(a?.com || '')}</textarea>`)}</div>`,
+    `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">Enviar entrega</button>`,
+    {
+      ok: () => {
+        if (!need([['en-a', 'Escolha o arquivo da entrega.', () => !!a || !!$('#en-a').files[0]]]))
+          return false;
+        // A pessoa vem sempre da sessão (ME), nunca do pedido
+        (CAMP.ent[ME] ||= {})[id] = {
+          arq: $('#en-a').files[0]?.name || a.arq,
+          com: $('#en-c').value.trim(),
+          q: hora(),
+        };
+        lvLog('Entregou a tarefa de fixação', t.t);
+        re();
+        toast('Entrega enviada');
+        return true;
+      },
+    },
+  );
+};
+const lvEntsAdmin = (id) => {
+  const t = by(CAMP.fix, id),
+    L = CAMP.ps.filter((k) => CAMP.ent[k]?.[id]);
+  modal(
+    `Entregas: ${esc(t.t)}`,
+    `<p class="t2" style="margin-bottom:12px">${L.length} de ${CAMP.ps.length} entregaram.</p>${
+      L.map((k) => {
+        const a = CAMP.ent[k][id];
+        return `<div class="li">${av(k, 'u u-' + per(k).c)}<span class="gr"><b>${esc(per(k).n)}</b><span class="sm t2" style="display:block">${ic('file-text', 's')} ${esc(a.arq)}, ${a.q}</span>${a.com ? `<span style="display:block">${esc(a.com)}</span>` : ''}</span></div>`;
+      }).join('') || '<p class="t2">Ninguém entregou ainda.</p>'
+    }<p class="sm t2" style="margin-top:12px">Faltam: ${
+      CAMP.ps
+        .filter((k) => !CAMP.ent[k]?.[id])
+        .map((k) => esc(per(k).n))
+        .join(', ') || 'ninguém'
+    }.</p>`,
+    bt('Fechar', 'close'),
+  );
+};
+
 // Ranking: só quem participa, só nome e pontos; o empate fica empatado
 const lvAviso = () =>
   `<section class="card lvav">${ic('shield-check')}<div class="st12"><h2>Antes de ver o ranking</h2><p>O ranking mostra o seu <b>nome e a sua pontuação</b> para quem participa do seu onboarding e para quem cuida dele. O e-mail não aparece.</p><ul><li><b>Para quê:</b> acompanhar a integração da turma e a gamificação.</li><li><b>Base legal:</b> legítimo interesse da Fluxo.</li><li><b>Quando o onboarding termina:</b> pontos e posição ficam só com os admins, e o nome é anonimizado 1 ano depois.</li></ul><div>${bt('Entendi, ver o ranking', 'lv-ciente', '', 'eye')}</div></div></section>`;
@@ -636,6 +846,7 @@ V['campanha-onboarding'] = () => {
     tab = st('lv', 'cron'),
     abas = [
       ['cron', 'Cronograma'],
+      ['fix', 'Tarefas das capacitações'],
       ['gam', 'Gamificação'],
       ...(ed ? [['conf', 'Conferência e pódio']] : []),
       ...(S.role === 'admin' ? [['camp', 'Campanhas']] : []),
@@ -646,11 +857,11 @@ V['campanha-onboarding'] = () => {
       CAMP.n,
       ed
         ? `Cronograma, gamificação e pódio. Responsável: ${per(CAMP.resp).n}.`
-        : 'Seu onboarding: os encontros da turma, o ranking e as tarefas de recepção.',
+        : 'Seu onboarding: os encontros da turma, as tarefas de cada capacitação, o ranking e as tarefas de recepção.',
       { ics: ['flag', 'calendar', 'trophy'], seed: 91 },
     ) +
     tabs('lv', abas, t) +
-    `<div class="wrap">${{ cron: lvCron, gam: lvGam, conf: lvConfTab, camp: lvCampTab }[t]()}</div>`
+    `<div class="wrap">${{ cron: lvCron, fix: lvFix, gam: lvGam, conf: lvConfTab, camp: lvCampTab }[t]()}</div>`
   );
 };
 
@@ -668,7 +879,14 @@ const campAcoes = (re) => ({
   'lv-ev': ([id]) => lvEvento(id),
   'lv-ev-ed': ([id]) => lvEvForm(id, re),
   'lv-ev-rm': ([id]) => {
-    const e = by(CAMP.ev, id);
+    const e = by(CAMP.ev, id),
+      nt = CAMP.fix.filter((t) => t.ev === id).length;
+    if (nt)
+      return toast(
+        `${pl(nt, 'tarefa de fixação está ligada', 'tarefas de fixação estão ligadas')} a este encontro. Mude a capacitação delas antes de remover.`,
+        null,
+        1,
+      );
     ask(
       'Remover o encontro?',
       `“${esc(e.t)}” sai do cronograma de todas as pessoas do onboarding. Fica registrado quem removeu.`,
@@ -692,6 +910,43 @@ const campAcoes = (re) => ({
     re();
   },
   'lv-t-ed': ([id]) => lvTarForm(id, re),
+  'lv-f-ed': ([id]) => lvFixForm(id, re),
+  'lv-f-rm': ([id]) => {
+    const t = by(CAMP.fix, id);
+    ask(
+      'Remover a tarefa de fixação?',
+      `“${esc(t.t)}” e as entregas dela saem da plataforma.`,
+      'Remover',
+      () => {
+        CAMP.fix = CAMP.fix.filter((x) => x !== t);
+        lvLog('Removeu a tarefa de fixação', t.t);
+        re();
+        toast('Tarefa removida');
+      },
+    );
+  },
+  'lv-ent': ([id]) => {
+    if (campEdita() || !noCamp(ME))
+      return toast('Só quem participa do onboarding entrega as próprias tarefas.', null, 1);
+    lvEntForm(id, re);
+  },
+  'lv-ents': ([id]) => (campEdita() ? lvEntsAdmin(id) : null),
+  'lv-enun': ([id]) =>
+    toast(
+      `No protótipo o arquivo ${by(CAMP.fix, id).enun} não abre. Na plataforma, ele baixa aqui.`,
+    ),
+  'lv-lc': ([id]) => {
+    S.page.lc = id;
+    re();
+  },
+  // Do pop-up do encontro para a seção de tarefas, já filtrada pela capacitação
+  'lv-ver-tar': ([id]) => {
+    closeDlg();
+    Object.assign(S.page, { lv: 'fix', lc: id, lf: 'Pendentes' });
+    re();
+    $('#lv-tar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('#lv-tar')?.focus({ preventScroll: true });
+  },
   'lv-t-rm': ([id]) => {
     const t = by(CAMP.tar, id);
     ask(
@@ -864,7 +1119,7 @@ const campAcoes = (re) => ({
       at = by(CAMPS, CAMP.id);
     ask(
       `Iniciar ${esc(c.n)}?`,
-      `${esc(at.n)} será encerrada: as ${pl(CAMP.ps.length, 'pessoa', 'pessoas')} dela perdem o acesso, e pontos e posição ficam só com os admins. ${esc(c.n)} começa com ${pl(campPs(c).length, 'pessoa', 'pessoas')}, as mesmas tarefas e pontos, e o cronograma vazio.`,
+      `${esc(at.n)} será encerrada: as ${pl(CAMP.ps.length, 'pessoa', 'pessoas')} dela perdem o acesso, e pontos e posição ficam só com os admins. ${esc(c.n)} começa com ${pl(campPs(c).length, 'pessoa', 'pessoas')}, as mesmas tarefas de onboarding e pontos, e o cronograma vazio. As tarefas de fixação começam do zero, porque dependem dos encontros novos.`,
       'Iniciar campanha',
       () => {
         Object.assign(at, {
@@ -882,6 +1137,8 @@ const campAcoes = (re) => ({
           val: { ...CAMP.val },
           tar: CAMP.tar.map((t) => ({ ...t })),
           ev: [],
+          fix: [],
+          ent: {},
           marc: {},
           ciente: new Set(),
           conf: new Set(),
