@@ -1,7 +1,7 @@
 /* Campanha de onboarding: calendário, tarefas e avisos */
 /* Amarelo do que é de hoje: encontro, aviso, calendário e entregas pendentes */
 :root {
-  --hoje: #ffe66d;
+  --hoje: #fddd0f;
 }
 input[type='time'] {
   width: 100%;
