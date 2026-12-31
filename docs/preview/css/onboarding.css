@@ -3,6 +3,8 @@
 :root {
   --hoje: #fddd0f;
   --hoje-bg: #fff8d6;
+  --lar: #fc4e03;
+  --lar-bg: #ffeadd;
 }
 input[type='time'] {
   width: 100%;
@@ -312,9 +314,9 @@ input[type='time'] {
   box-shadow: inset 4px 0 0 #d93a2f;
 }
 .lve.hoje {
-  background: var(--hoje-bg);
+  background: var(--hoje);
   color: #101820;
-  box-shadow: inset 6px 0 0 var(--hoje);
+  box-shadow: inset 6px 0 0 var(--hoje-bg);
 }
 .lve.fut {
   background: var(--ok-bg);
@@ -393,8 +395,12 @@ input[type='time'] {
   box-shadow: inset 4px 0 0 #d93a2f;
 }
 .lvf.pe {
-  background: var(--hoje-bg);
-  box-shadow: inset 4px 0 0 var(--hoje);
+  background: var(--hoje);
+  color: #101820;
+  box-shadow: inset 4px 0 0 var(--hoje-bg);
+}
+.lvf.pe .t2 {
+  color: #101820;
 }
 .lvf.en {
   background: var(--ok-bg);
@@ -425,9 +431,9 @@ input[type='time'] {
 
 /* Seção Hoje, no topo do cronograma */
 .card.lvhj:has(> header):not(.flush) {
-  background: var(--hoje-bg);
+  background: var(--hoje);
   color: #101820;
-  box-shadow: inset 8px 0 0 var(--hoje);
+  box-shadow: inset 8px 0 0 var(--hoje-bg);
   padding: 20px 24px 20px 32px;
 }
 .lvhj-e {
@@ -456,9 +462,9 @@ input[type='time'] {
 
 /* Aviso de hoje no pop-up do encontro */
 .al.hoje {
-  background: var(--hoje-bg);
+  background: var(--hoje);
   color: #101820;
-  box-shadow: inset 8px 0 0 var(--hoje);
+  box-shadow: inset 8px 0 0 var(--hoje-bg);
 }
 .al.hoje .ic {
   color: #101820;
@@ -472,8 +478,9 @@ input[type='time'] {
 }
 /* Atrasadas e pendentes juntas, no topo: laranja da marca */
 .card.lvsum.ac {
-  border-left-color: #fc4e03;
-  background: #ffeadd;
+  border-left-color: var(--lar-bg);
+  background: var(--lar);
+  color: #101820;
 }
 .card.lvsum.en {
   border-left-color: #1a9e5c;
