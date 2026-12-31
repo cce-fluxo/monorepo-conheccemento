@@ -470,13 +470,10 @@ input[type='time'] {
   border-left: 6px solid var(--line2);
   background: var(--subtle);
 }
-.card.lvsum.at {
-  border-left-color: #d93a2f;
-  background: var(--er-bg);
-}
-.card.lvsum.pe {
-  border-left-color: var(--hoje);
-  background: var(--hoje-bg);
+/* Atrasadas e pendentes juntas, no topo: laranja da marca */
+.card.lvsum.ac {
+  border-left-color: #fc4e03;
+  background: #ffeadd;
 }
 .card.lvsum.en {
   border-left-color: #1a9e5c;

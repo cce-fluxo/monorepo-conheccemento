@@ -685,7 +685,7 @@ const lvFix = () => {
     prox = [...at, ...pe].sort((a, b) => a.pz.localeCompare(b.pz))[0],
     resumo =
       at.length + pe.length
-        ? `<section class="card lvsum ${at.length ? 'at' : 'pe'}"><p class="b">${[at.length ? pl(at.length, 'atrasada', 'atrasadas') : '', pe.length ? pl(pe.length, 'pendente', 'pendentes') : ''].filter(Boolean).join(', ')}.</p><p class="sm">${at.length ? `Mais antiga: ${esc(at[0].t)}, ${fixRel(at[0].pz)}.` : `Próximo prazo: ${esc(prox.t)}, ${dm(prox.pz).slice(0, 5)} (${fixRel(prox.pz)}).`}</p></section>`
+        ? `<section class="card lvsum ac"><p class="b">${[at.length ? pl(at.length, 'atrasada', 'atrasadas') : '', pe.length ? pl(pe.length, 'pendente', 'pendentes') : ''].filter(Boolean).join(', ')}.</p><p class="sm">${at.length ? `Mais antiga: ${esc(at[0].t)}, ${fixRel(at[0].pz)}.` : `Próximo prazo: ${esc(prox.t)}, ${dm(prox.pz).slice(0, 5)} (${fixRel(prox.pz)}).`}</p></section>`
         : `<section class="card lvsum en"><p class="b">Tudo em dia.</p><p class="sm">Nenhuma entrega atrasada ou pendente.</p></section>`;
   return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${resumo}${
     at.length + pe.length
