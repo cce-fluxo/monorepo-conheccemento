@@ -118,7 +118,7 @@
     return m === 'l'
       ? negado(
           'Você não participa deste onboarding',
-          'O cronograma, a gamificação e o ranking são só de quem participa do onboarding. Se você deveria estar, fale com quem cuida dele.',
+          'O cronograma, as tarefas e o ranking são só de quem participa do onboarding. Se você deveria estar, fale com quem cuida dele.',
           `<div class="acts" style="margin-top:8px">${bt('Voltar ao início', '#home')}${b('trainee')}</div>`,
         )
       : m === 'g'
