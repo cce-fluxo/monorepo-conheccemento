@@ -285,3 +285,83 @@ input[type='time'] {
 .lvp-n small {
   font-size: 32px;
 }
+.lvpl {
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+}
+.lvpl .ck[hidden] {
+  display: none;
+}
+.lvpl .ck:has(input:disabled) {
+  opacity: 0.55;
+}
+
+/* Encontros no tempo: já aconteceu (vermelho), hoje (amarelo) e ainda vai acontecer (verde) */
+.lve.pas {
+  background: var(--er-bg);
+  color: var(--er);
+  box-shadow: inset 4px 0 0 #d93a2f;
+}
+.lve.hoje {
+  background: #fddd0f;
+  color: #101820;
+}
+.lve.fut {
+  background: var(--ok-bg);
+  color: var(--ok);
+  box-shadow: inset 4px 0 0 #1a9e5c;
+}
+.lvdt.pas {
+  background: var(--er-bg);
+  color: var(--er);
+}
+.lvdt.pas small {
+  color: var(--er);
+}
+.lvdt.hoje {
+  background: #fddd0f;
+  color: #101820;
+}
+.lvdt.hoje small {
+  color: #101820;
+}
+.lvdt.fut {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.lvdt.fut small {
+  color: var(--ok);
+}
+.lvlg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 12px 24px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink2);
+}
+.lvlg span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lvlg i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+.lvlg .pas {
+  background: #d93a2f;
+}
+.lvlg .hoje {
+  background: #fddd0f;
+}
+.lvlg .fut {
+  background: #1a9e5c;
+}

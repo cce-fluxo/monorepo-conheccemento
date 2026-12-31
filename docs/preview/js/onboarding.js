@@ -270,9 +270,12 @@ const CAMPS = [
 ];
 
 // Quem pode o quê
-const campEdita = () => S.role === 'admin' || S.role === 'onb',
+const campEdita = () => S.role === 'admin' || (S.role === 'onb' && ME === CAMP.resp),
   noCamp = (k) => CAMP.ps.includes(k),
   podeCamp = () => campEdita() || noCamp(ME);
+// Quem está em cada campanha: cada pessoa fica em uma só
+const campPs = (c) => (c.id === CAMP.id ? CAMP.ps : c.eq || []),
+  campDe = (k) => CAMPS.find((c) => c.st !== 'Encerrada' && campPs(c).includes(k));
 // Pontos e posição: a conta é uma só e vale em todas as telas
 const tarFeitas = (k) => CAMP.tar.filter((t) => CAMP.marc[k]?.[t.id]),
   lvPts = (k) => tarFeitas(k).reduce((a, t) => a + CAMP.val[t.n], 0),
@@ -320,6 +323,8 @@ const hora = () => `22/12 ${new Date().toTimeString().slice(0, 5)}`,
   pos = (n) => n + 'º';
 
 // Cronograma: grade do mês e lista de encontros
+// Onde o encontro está no tempo: pas (já aconteceu), hoje ou fut (ainda vai acontecer)
+const tempo = (e) => (e.d < HOJE ? 'pas' : e.d === HOJE ? 'hoje' : 'fut');
 const grade = (ym) => {
   const [y, m] = ym.split('-').map(Number),
     ini = new Date(y, m - 1, 1 - new Date(y, m - 1, 1).getDay()),
@@ -332,7 +337,7 @@ const grade = (ym) => {
       .filter((e) => e.d === iso)
       .map(
         (e) =>
-          `<button type="button" class="lve ${e.m === 'R' ? 'r' : 'p'}" data-a="lv-ev:${e.id}" title="${esc(e.t)}" aria-label="${esc(`${e.t}, ${e.h}, ${e.m === 'R' ? 'remota' : 'presencial'}`)}">${ic(e.m === 'R' ? 'video' : 'building-2', 's')}<span>${esc(e.t)}</span></button>`,
+          `<button type="button" class="lve ${tempo(e)}" data-a="lv-ev:${e.id}" title="${esc(e.t)}" aria-label="${esc(`${e.t}, ${e.h}, ${e.m === 'R' ? 'remota' : 'presencial'}, ${{ pas: 'já aconteceu', hoje: 'hoje', fut: 'ainda vai acontecer' }[tempo(e)]}`)}">${ic(e.m === 'R' ? 'video' : 'building-2', 's')}<span>${esc(e.t)}</span></button>`,
       )
       .join('')}</div></div></td>`;
   };
@@ -343,13 +348,13 @@ const grade = (ym) => {
   ).join('')}</tbody></table></div>`;
 };
 const evRow = (e) =>
-  `<div class="li"><span class="lvdt"><b>${e.d.slice(8)}</b><small>${MES[+e.d.slice(5, 7) - 1].slice(0, 3)}</small></span><span class="gr"><button type="button" class="lvb tt" data-a="lv-ev:${e.id}">${esc(e.t)}</button><span class="sm t2" style="display:block">${dsem(e.d)}, ${e.h}</span></span>${e.d < HOJE && e.rec ? bg('Gravação', 'ok', 'video') : ''}${modBg(e)}</div>`;
+  `<div class="li"><span class="lvdt ${tempo(e)}"><b>${e.d.slice(8)}</b><small>${MES[+e.d.slice(5, 7) - 1].slice(0, 3)}</small></span><span class="gr"><button type="button" class="lvb tt" data-a="lv-ev:${e.id}">${esc(e.t)}</button><span class="sm t2" style="display:block">${dsem(e.d)}, ${e.h}</span></span>${e.d < HOJE && e.rec ? bg('Gravação', 'ok', 'video') : ''}${modBg(e)}</div>`;
 const lvCron = () => {
   const mes = st('lm', '2026-12'),
     L = evs(),
     ed = campEdita();
   return `${ed ? `<div class="flt"><span class="end">${bt('Novo encontro', 'lv-ev-ed:novo', '', 'plus')}</span></div>` : ''}
-  <section class="card flush lvcal">${grade(mes)}</section>
+  <section class="card flush lvcal">${grade(mes)}<p class="lvlg"><span><i class="pas"></i>Já aconteceu</span><span><i class="hoje"></i>Hoje</span><span><i class="fut"></i>Ainda vai acontecer</span></p></section>
   <div class="g2"><section class="card"><header><h2>Próximos encontros</h2></header>${
     L.filter((e) => e.d >= HOJE)
       .map(evRow)
@@ -529,12 +534,14 @@ const lvTarForm = (id, re) => {
 const lvAviso = () =>
   `<section class="card lvav">${ic('shield-check')}<div class="st12"><h2>Antes de ver o ranking</h2><p>O ranking mostra o seu <b>nome e a sua pontuação</b> para quem participa do seu onboarding e para quem cuida dele. O e-mail não aparece.</p><ul><li><b>Para quê:</b> acompanhar a integração da turma e a gamificação.</li><li><b>Base legal:</b> legítimo interesse da Fluxo.</li><li><b>Quando o onboarding termina:</b> pontos e posição ficam só com os admins, e o nome é anonimizado 1 ano depois.</li></ul><div>${bt('Entendi, ver o ranking', 'lv-ciente', '', 'eye')}</div></div></section>`;
 const lvPodio = (ord, f) =>
-  `<section class="card"><header><h2>${f ? 'Pódio do onboarding' : 'Destaques do onboarding'}</h2>${f ? bg('Fechado', 'ok', 'lock') : ''}<span class="end sm t2">${f ? `Fechado por ${per(f.por).n} em ${f.quando}` : 'Posição de agora, ainda sem conferência'}</span></header><div class="stp">${[1, 0, 2].map((i) => `<div>${av(ord[i], 'u u-' + per(ord[i]).c)}<p class="b" style="margin-top:6px">${per(ord[i]).n}</p><p class="sm t2">${lvPts(ord[i])} pontos</p><div style="height:${[190, 130, 96][i]}px;background:${['#fc4e03', '#fcb07b', 'var(--subtle)'][i]};color:${i === 2 ? 'var(--ink)' : '#101820'}">${i + 1}º</div></div>`).join('')}</div></section>`;
+  `<section class="card"><header><h2>${f ? 'Pódio do onboarding' : 'Destaques do onboarding'}</h2>${f ? bg('Fechado', 'ok', 'lock') : ''}<span class="end sm t2">${f ? `Fechado por ${per(f.por).n} em ${f.quando}` : 'Posição de agora, ainda sem conferência'}</span></header><div class="stp">${[1, 0, 2].map((i) => (!ord[i] ? '<div></div>' : `<div>${av(ord[i], 'u u-' + per(ord[i]).c)}<p class="b" style="margin-top:6px">${per(ord[i]).n}</p><p class="sm t2">${lvPts(ord[i])} pontos</p><div style="height:${[190, 130, 96][i]}px;background:${['#fc4e03', '#fcb07b', 'var(--subtle)'][i]};color:${i === 2 ? 'var(--ink)' : '#101820'}">${i + 1}º</div></div>`)).join('')}</div></section>`;
 const lvRankBloco = () => {
   if (!campEdita() && !CAMP.ciente.has(ME))
     return `<div id="lv-rank" tabindex="-1">${lvAviso()}</div>`;
-  const R = lvRank(),
-    mx = Math.max(1, R[0].p),
+  const R = lvRank();
+  if (!R.length)
+    return `<div id="lv-rank" tabindex="-1" class="card">${empty('Ninguém neste onboarding ainda', 'O Admin vincula as pessoas na aba Campanhas.')}</div>`;
+  const mx = Math.max(1, R[0].p),
     ord = CAMP.podio ? CAMP.podio.ord : R.slice(0, 3).map((r) => r.k);
   return `<div id="lv-rank" tabindex="-1" class="st16"><div class="g2">${lvPodio(ord, CAMP.podio)}<section class="card"><header><h2>Como pontua</h2></header>${[
     'F',
@@ -552,7 +559,9 @@ const lvRankBloco = () => {
 // Progresso no topo da gamificação, com atalhos para o ranking e as tarefas
 const lvProg = () => {
   const ed = campEdita(),
-    pc = ed ? Math.round(CAMP.ps.reduce((a, k) => a + lvPct(k), 0) / CAMP.ps.length) : lvPct(ME);
+    pc = ed
+      ? Math.round(CAMP.ps.reduce((a, k) => a + lvPct(k), 0) / (CAMP.ps.length || 1))
+      : lvPct(ME);
   return `<section class="card lvp"><div class="lvp-t"><div><p class="lvp-k">${ed ? 'PROGRESSO DA TURMA' : 'SEU PROGRESSO'}</p><p class="b" style="font-size:18px">${ed ? `${pc}% das tarefas em média` : `${tarFeitas(ME).length} de ${CAMP.tar.length} tarefas · ${pc}%`}</p></div>${ed ? '' : `<p class="lvp-n" aria-label="${lvPts(ME)} pontos">${lvPts(ME)} <small>pts</small></p>`}</div>${bar(pc, ed ? 'Progresso médio da turma' : 'Seu progresso no onboarding')}<div class="acts" style="margin-top:16px">${bt('Ver ranking', 'lv-ir:rank', 'o', 'trophy')}${bt('Ver tarefas', 'lv-ir:tar', 'o', 'list-checks')}</div></section>`;
 };
 const lvGam = () => `<div class="st16">${lvProg()}${lvRankBloco()}${lvTar()}</div>`;
@@ -609,18 +618,18 @@ const lvCampTab = () =>
     'Campanhas de onboarding',
     [['Campanha'], ['Período'], ['Responsável'], ['Pessoas', 'num'], ['Situação'], ['']],
     CAMPS.map((l) => [
-      `<b>${esc(l.n)}</b>${l.podio ? `<span class="sm t2" style="display:block">Pódio registrado: ${l.podio.join(', ')}</span>` : ''}`,
+      `<b>${esc(l.n)}</b>${l.podio?.length ? `<span class="sm t2" style="display:block">Pódio registrado: ${l.podio.join(', ')}</span>` : ''}`,
       `${l.ini} a ${l.fim}`,
       per(l.resp).n,
-      l.ps || (l.id === CAMP.id ? CAMP.ps.length : 0),
+      l.st === 'Encerrada' ? l.ps : campPs(l).length,
       bg(
         l.st,
         l.st === 'Ativa' ? 'ok' : '',
         l.st === 'Ativa' ? 'circle-dot' : l.st === 'Encerrada' ? 'lock' : 'clock',
       ),
-      l.st === 'Encerrada' ? '' : bt('Editar', 'lv-camp:' + l.id, 'o p', 'pencil'),
+      `<span class="row" style="gap:8px">${l.st === 'Encerrada' ? '' : bt('Editar', 'lv-camp:' + l.id, 'o p', 'pencil')}${l.st === 'Planejada' ? bt('Iniciar', 'lv-iniciar:' + l.id, 'p', 'play') : ''}</span>`,
     ]),
-  )}</section><p class="sm t2">Só quem está na campanha vê o onboarding. Quando a próxima campanha começa, a anterior é encerrada e as pessoas dela perdem o acesso. Pontos e posição ficam só com os admins, e o nome é anonimizado 1 ano depois.</p>`;
+  )}</section><p class="sm t2">Só há uma campanha ativa por vez. Quando a próxima começa, a anterior é encerrada e as pessoas dela perdem o acesso. Pontos e posição ficam só com os admins, e o nome é anonimizado 1 ano depois. Qualquer pessoa ativa pode ser responsável: basta o Admin atribuir aqui.</p>`;
 
 V['campanha-onboarding'] = () => {
   const ed = campEdita(),
@@ -651,7 +660,7 @@ const campCard = () => {
   const ed = campEdita(),
     px = evs().find((e) => e.d >= HOJE),
     R = lvRank().find((r) => r.k === ME);
-  return `<section class="card"><header><h2>${ed ? CAMP.n : 'Seu onboarding'}</h2><a class="lk end" href="#campanha-onboarding">Abrir o onboarding</a></header><div class="row wr" style="gap:24px"><div class="gr">${ed ? `<p class="b">${pl(CAMP.ps.length, 'pessoa', 'pessoas')} no onboarding, ${Math.round(CAMP.ps.reduce((a, k) => a + lvPct(k), 0) / CAMP.ps.length)}% das tarefas em média.</p>` : `<p class="b">${tarFeitas(ME).length} de ${CAMP.tar.length} tarefas, ${lvPts(ME)} pontos${R && CAMP.ciente.has(ME) ? `, ${pos(R.pos)} lugar` : ''}.</p>${bar(lvPct(ME), 'Progresso no onboarding')}`}</div>${px ? `<p class="sm t2">Próximo encontro: <button type="button" class="lvb" data-a="lv-ev:${px.id}">${esc(px.t)}</button>, ${dsem(px.d)} ${dm(px.d).slice(0, 5)} às ${px.h}</p>` : ''}</div></section>`;
+  return `<section class="card"><header><h2>${ed ? CAMP.n : 'Seu onboarding'}</h2><a class="lk end" href="#campanha-onboarding">Abrir o onboarding</a></header><div class="row wr" style="gap:24px"><div class="gr">${ed ? `<p class="b">${pl(CAMP.ps.length, 'pessoa', 'pessoas')} no onboarding, ${Math.round(CAMP.ps.reduce((a, k) => a + lvPct(k), 0) / (CAMP.ps.length || 1))}% das tarefas em média.</p>` : `<p class="b">${tarFeitas(ME).length} de ${CAMP.tar.length} tarefas, ${lvPts(ME)} pontos${R && CAMP.ciente.has(ME) ? `, ${pos(R.pos)} lugar` : ''}.</p>${bar(lvPct(ME), 'Progresso no onboarding')}`}</div>${px ? `<p class="sm t2">Próximo encontro: <button type="button" class="lvb" data-a="lv-ev:${px.id}">${esc(px.t)}</button>, ${dsem(px.d)} ${dm(px.d).slice(0, 5)} às ${px.h}</p>` : ''}</div></section>`;
 };
 
 // Ações. O app.js entrega re (redesenhar) e go (navegar).
@@ -748,6 +757,7 @@ const campAcoes = (re) => ({
     ),
   'lv-fechar': () => {
     const emp = lvEmpate();
+    if (!CAMP.ps.length) return toast('Vincule as pessoas antes de fechar o pódio.', null, 1);
     if (!CAMP.ps.every((k) => CAMP.conf.has(k)))
       return toast('Confira as marcações de todas as pessoas antes de fechar.', null, 1);
     let ord = lvRank()
@@ -787,10 +797,23 @@ const campAcoes = (re) => ({
     const l = by(CAMPS, id),
       iso = (d) => d.split('/').reverse().join('-');
     // A campanha de exemplo (Onboarding 2026.2) serve de modelo para a nova
-    const m = l || CAMPS[0];
+    const m = l || by(CAMPS, CAMP.id),
+      eq = l ? campPs(l) : [],
+      ativos = Object.entries(P).filter(([, p]) => p.st === 'Ativo'),
+      cand = [...new Set([...ativos.map(([k]) => k), ...CAMP.ps])].sort((a, b) =>
+        per(a).n.localeCompare(per(b).n),
+      ),
+      lista = cand
+        .map((k) => {
+          const o = campDe(k),
+            fora = o && o !== l;
+          return `<label class="ck"><input type="checkbox" name="nl-p" value="${esc(k)}" ${eq.includes(k) ? 'checked' : ''} ${fora ? 'disabled' : ''}><span>${esc(per(k).n)} <span class="sm t2">${per(k).c}${fora ? `, já está em ${esc(o.n)}` : ''}</span></span></label>`;
+        })
+        .join(''),
+      resps = ativos.map(([k, p]) => [k, `${p.n}, ${p.cg} da ${p.c}`]);
     modal(
       l ? 'Editar campanha de onboarding' : 'Nova campanha de onboarding',
-      `<div class="st12">${l ? '' : alertBox('Os campos vêm do exemplo Onboarding 2026.2. Edite o nome e o período.', 'in', 'info')}${field('nl-n', 'Nome', `<input id="nl-n" type="text" value="${esc(m.n)}">`)}<div class="g2">${field('nl-i', 'Início', `<input id="nl-i" type="date" value="${iso(m.ini)}">`)}${field('nl-f', 'Fim', `<input id="nl-f" type="date" value="${iso(m.fim)}">`)}</div></div>`,
+      `<div class="st12">${l ? '' : alertBox('Os campos vêm do exemplo Onboarding 2026.2. Edite o nome e o período.', 'in', 'info')}${field('nl-n', 'Nome', `<input id="nl-n" type="text" value="${esc(m.n)}">`)}<div class="g2">${field('nl-i', 'Início', `<input id="nl-i" type="date" value="${iso(m.ini)}">`)}${field('nl-f', 'Fim', `<input id="nl-f" type="date" value="${iso(m.fim)}">`)}</div>${field('nl-r', 'Admin de onboarding geral (responsável)', sel('nl-r', 'Responsável', resps, l ? l.resp : CAMP.resp), 'Quem for escolhido ganha o acesso de edição desta campanha na hora.')}<div class="fd"><label for="nl-q">Trainees</label><input id="nl-q" type="search" placeholder="Buscar pessoa"><div class="lvpl" role="group" aria-label="Trainees">${lista}</div><span class="sm t2">Cada pessoa fica em uma campanha só.</span></div></div>`,
       `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">${l ? 'Salvar campanha' : 'Criar campanha'}</button>`,
       {
         ok: () => {
@@ -803,20 +826,76 @@ const campAcoes = (re) => ({
           )
             return false;
           const n = {
-            n: $('#nl-n').value.trim(),
-            ini: dm($('#nl-i').value),
-            fim: dm($('#nl-f').value),
-          };
+              n: $('#nl-n').value.trim(),
+              ini: dm($('#nl-i').value),
+              fim: dm($('#nl-f').value),
+            },
+            resp = $('#nl-r').value,
+            ps = $$('input[name=nl-p]:checked').map((x) => x.value),
+            antes = l ? [...campPs(l)] : [],
+            respAntes = l?.resp,
+            nomes = (L) => L.map((k) => per(k).n).join(', ');
           if (l) {
-            Object.assign(l, n);
-            if (l.id === CAMP.id) Object.assign(CAMP, n);
-          } else CAMPS.unshift({ id: 'l' + Date.now(), st: 'Planejada', resp: CAMP.resp, ...n });
-          lvLog(l ? 'Editou a campanha de onboarding' : 'Criou a campanha de onboarding', n.n);
+            Object.assign(l, n, { resp });
+            if (l.id === CAMP.id) Object.assign(CAMP, n, { resp, ps });
+            else l.eq = ps;
+          } else CAMPS.unshift({ id: 'c' + Date.now(), st: 'Planejada', eq: ps, resp, ...n });
+          lvLog(l ? 'Editou a campanha' : 'Criou a campanha de onboarding', n.n);
+          if (!l || resp !== respAntes)
+            lvLog('Atribuiu o responsável', `${per(resp).n}, em ${n.n}`);
+          const mais = ps.filter((k) => !antes.includes(k)),
+            menos = antes.filter((k) => !ps.includes(k));
+          if (mais.length) lvLog('Vinculou ao onboarding', `${nomes(mais)}, em ${n.n}`);
+          if (menos.length) lvLog('Removeu do onboarding', `${nomes(menos)}, de ${n.n}`);
+          SES.onb.me = CAMP.resp;
           re();
           toast(l ? 'Campanha salva' : 'Campanha criada. A atual só encerra quando esta começar.');
           return true;
         },
       },
+    );
+    $('#nl-q').addEventListener('input', (e) => {
+      const q = norm(e.target.value);
+      $$('.lvpl .ck').forEach((x) => (x.hidden = !norm(x.textContent).includes(q)));
+    });
+  },
+  'lv-iniciar': ([id]) => {
+    const c = by(CAMPS, id),
+      at = by(CAMPS, CAMP.id);
+    ask(
+      `Iniciar ${esc(c.n)}?`,
+      `${esc(at.n)} será encerrada: as ${pl(CAMP.ps.length, 'pessoa', 'pessoas')} dela perdem o acesso, e pontos e posição ficam só com os admins. ${esc(c.n)} começa com ${pl(campPs(c).length, 'pessoa', 'pessoas')}, as mesmas tarefas e pontos, e o cronograma vazio.`,
+      'Iniciar campanha',
+      () => {
+        Object.assign(at, {
+          st: 'Encerrada',
+          ps: CAMP.ps.length,
+          podio: CAMP.podio ? CAMP.podio.ord.map((k) => per(k).n) : [],
+        });
+        Object.assign(CAMP, {
+          id: c.id,
+          n: c.n,
+          ini: c.ini,
+          fim: c.fim,
+          resp: c.resp,
+          ps: [...(c.eq || [])],
+          val: { ...CAMP.val },
+          tar: CAMP.tar.map((t) => ({ ...t })),
+          ev: [],
+          marc: {},
+          ciente: new Set(),
+          conf: new Set(),
+          podio: null,
+          log: [],
+        });
+        c.st = 'Ativa';
+        S.page.lm = '2026-12';
+        SES.onb.me = CAMP.resp;
+        lvLog('Iniciou a campanha', `${c.n}; ${at.n} foi encerrada`);
+        re();
+        toast(`${c.n} iniciada. ${at.n} foi encerrada.`);
+      },
+      0,
     );
   },
 });
