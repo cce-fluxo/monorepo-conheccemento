@@ -1,4 +1,4 @@
-// Campanha de onboarding: cronograma, entregas, tarefas (ranking, progresso e tarefas com pontos), conferência final e pódio.
+// Campanha de onboarding: cronograma, entregas, gamificação (ranking, progresso e tarefas com pontos), conferência final e pódio.
 // Os pontos daqui são só do onboarding e não se misturam com os de contribuição (P[x].pts).
 const HOJE = '2026-12-22',
   NIV = { F: 'Fácil', M: 'Médio', D: 'Difícil' };
@@ -630,7 +630,7 @@ const lvFix = () => {
           ],
           f,
         )
-  }${ed ? `<span class="end">${bt('Nova entrega', 'lv-f-ed:nova', '', 'plus')}</span>` : ''}</div>${ce ? `<div class="al in">${ic('calendar')}<div class="gr">Mostrando só as tarefas de <b>${esc(ce.t)}</b>.</div>${bt('Ver todas', 'lv-lc:', 'o p')}</div>` : ''}<section class="card"><header><h2>${ed ? 'Entregas' : 'Suas entregas'}</h2><span class="end sm t2">Fixam o conteúdo de cada encontro e não valem pontos. O que vale pontos fica na aba Tarefas.</span></header>${L.map((t) => lvFixItem(t, ed)).join('') || `<p class="t2">${ed || f === 'Enviadas' ? 'Nada por aqui ainda.' : 'Tudo enviado por aqui. Boa!'}</p>`}</section></div>`;
+  }${ed ? `<span class="end">${bt('Nova entrega', 'lv-f-ed:nova', '', 'plus')}</span>` : ''}</div>${ce ? `<div class="al in">${ic('calendar')}<div class="gr">Mostrando só as tarefas de <b>${esc(ce.t)}</b>.</div>${bt('Ver todas', 'lv-lc:', 'o p')}</div>` : ''}<section class="card"><header><h2>${ed ? 'Entregas' : 'Suas entregas'}</h2><span class="end sm t2">Fixam o conteúdo de cada encontro e não valem pontos. O que vale pontos fica na aba Gamificação.</span></header>${L.map((t) => lvFixItem(t, ed)).join('') || `<p class="t2">${ed || f === 'Enviadas' ? 'Nada por aqui ainda.' : 'Tudo enviado por aqui. Boa!'}</p>`}</section></div>`;
 };
 const lvFixForm = (id, re) => {
   const t = by(CAMP.fix, id) || { t: '', d: '', ev: '', pz: '', enun: '' },
@@ -738,7 +738,7 @@ const lvEntsAdmin = (id) => {
 
 // Ranking: só quem participa, só nome e pontos; o empate fica empatado
 const lvAviso = () =>
-  `<section class="card lvav">${ic('shield-check')}<div class="st12"><h2>Antes de ver o ranking</h2><p>O ranking mostra o seu <b>nome e a sua pontuação</b> para quem participa do seu onboarding e para quem cuida dele. O e-mail não aparece.</p><ul><li><b>Para quê:</b> acompanhar a integração da turma e as tarefas.</li><li><b>Base legal:</b> legítimo interesse da Fluxo.</li><li><b>Quando o onboarding termina:</b> pontos e posição ficam só com os admins, e o nome é anonimizado 1 ano depois.</li></ul><div>${bt('Entendi, ver o ranking', 'lv-ciente', '', 'eye')}</div></div></section>`;
+  `<section class="card lvav">${ic('shield-check')}<div class="st12"><h2>Antes de ver o ranking</h2><p>O ranking mostra o seu <b>nome e a sua pontuação</b> para quem participa do seu onboarding e para quem cuida dele. O e-mail não aparece.</p><ul><li><b>Para quê:</b> acompanhar a integração da turma e a gamificação.</li><li><b>Base legal:</b> legítimo interesse da Fluxo.</li><li><b>Quando o onboarding termina:</b> pontos e posição ficam só com os admins, e o nome é anonimizado 1 ano depois.</li></ul><div>${bt('Entendi, ver o ranking', 'lv-ciente', '', 'eye')}</div></div></section>`;
 const lvPodio = (ord, f) =>
   `<section class="card"><header><h2>${f ? 'Pódio do onboarding' : 'Destaques do onboarding'}</h2>${f ? bg('Fechado', 'ok', 'lock') : ''}<span class="end sm t2">${f ? `Fechado por ${per(f.por).n} em ${f.quando}` : 'Posição de agora, ainda sem conferência'}</span></header><div class="stp">${[1, 0, 2].map((i) => (!ord[i] ? '<div></div>' : `<div>${av(ord[i], 'u u-' + per(ord[i]).c)}<p class="b" style="margin-top:6px">${per(ord[i]).n}</p><p class="sm t2">${lvPts(ord[i])} pontos</p><div style="height:${[190, 130, 96][i]}px;background:${['#fc4e03', '#fcb07b', 'var(--subtle)'][i]};color:${i === 2 ? 'var(--ink)' : '#101820'}">${i + 1}º</div></div>`)).join('')}</div></section>`;
 const lvRankBloco = () => {
@@ -762,7 +762,7 @@ const lvRankBloco = () => {
       '',
     )}</section></div><section class="card"><header><h2>Ranking completo</h2><span class="end sm t2">${CAMP.n}. Só nome e pontos.</span></header><ol class="st8">${R.map((r) => `<li class="rk u-${per(r.k).c}" style="--brand-soft:var(--cs)"><i style="width:${(r.p / mx) * 100}%"></i><b style="width:32px">${pos(r.pos)}</b>${av(r.k, 'x u')}<span class="${r.k === ME ? 'b' : ''}">${per(r.k).n}${r.k === ME ? ' (você)' : ''}</span>${R.filter((x) => x.pos === r.pos).length > 1 ? bg('Empate', 'in') : ''}<span class="end num">${r.p} pontos</span></li>`).join('')}</ol></section><p class="sm t2">Estes pontos são só do onboarding e não se misturam com o <a class="lk" href="#ranking">Reconhecimento</a> da plataforma.</p></div>`;
 };
-// Progresso no topo da aba Tarefas, com atalhos para o ranking e as tarefas
+// Progresso no topo da gamificação, com atalhos para o ranking e as tarefas
 const lvProg = () => {
   const ed = campEdita(),
     pc = ed
@@ -843,7 +843,7 @@ V['campanha-onboarding'] = () => {
     abas = [
       ['cron', 'Cronograma'],
       ['fix', 'Entregas'],
-      ['gam', 'Tarefas'],
+      ['gam', 'Gamificação'],
       ...(ed ? [['conf', 'Conferência e pódio']] : []),
       ...(S.role === 'admin' ? [['camp', 'Campanhas']] : []),
     ],
@@ -852,8 +852,8 @@ V['campanha-onboarding'] = () => {
     band(
       CAMP.n,
       ed
-        ? `Cronograma, entregas, tarefas e pódio. Responsável: ${per(CAMP.resp).n}.`
-        : 'Seu onboarding: os encontros da turma, as entregas de cada encontro, as tarefas e o ranking.',
+        ? `Cronograma, entregas, gamificação e pódio. Responsável: ${per(CAMP.resp).n}.`
+        : 'Seu onboarding: os encontros da turma, as entregas de cada encontro, o ranking e as tarefas de recepção.',
       { ics: ['flag', 'calendar', 'trophy'], seed: 91 },
     ) +
     tabs('lv', abas, t) +
