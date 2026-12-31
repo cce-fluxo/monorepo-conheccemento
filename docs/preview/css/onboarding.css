@@ -394,14 +394,12 @@ input[type='time'] {
   background: var(--er-bg);
   box-shadow: inset 4px 0 0 #d93a2f;
 }
-.lvf.pe,
-.lvf.ho {
+.lvf.pe {
   background: var(--hoje);
   color: #101820;
   box-shadow: inset 4px 0 0 var(--hoje-bg);
 }
-.lvf.pe .t2,
-.lvf.ho .t2 {
+.lvf.pe .t2 {
   color: #101820;
 }
 .lvf.en {
@@ -424,25 +422,8 @@ input[type='time'] {
 .lvlg .fu {
   background: var(--line2);
 }
-/* Divisor leve entre o que pede ação e o que só se acompanha */
-.lvdiv {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 16px;
-  padding: 14px 24px 0;
-  border-top: 2px solid var(--line2);
-  font-size: 13px;
-  color: var(--ink2);
-}
-.lvdiv.sem {
-  margin-top: 0;
-  border-top: 0;
-}
-.lvdiv span:first-child {
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.lvfx > header {
+  padding: 20px 24px 12px;
 }
 .lvfx .lvf {
   padding: 16px 24px;

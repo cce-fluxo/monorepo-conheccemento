@@ -613,18 +613,17 @@ const lvLink = (u, txt) =>
     `<a class="lk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${txt}</a>`,
   httpsOk = (v) => /^https:\/\/\S+$/.test(v.trim());
 // Entregas (fixação de conteúdo): ligadas aos encontros, com prazo, enunciado e envio
-// Situação da entrega: at (atrasada), ho (vence hoje), pe (pendente), en (entregue) ou fu (em breve, o encontro ainda não aconteceu).
+// Situação da entrega: at (atrasada), pe (pendente), en (entregue) ou fu (em breve, o encontro ainda não aconteceu).
 // Para o admin, "entregue" é quando a turma toda entregou; no resto, vale o tempo.
 const lvFixSt = (t, ed) => {
   const e = by(CAMP.ev, t.ev),
     n = CAMP.ps.filter((k) => CAMP.ent[k]?.[t.id]).length;
   if (ed ? CAMP.ps.length && n === CAMP.ps.length : CAMP.ent[ME]?.[t.id]) return 'en';
-  return t.pz < HOJE ? 'at' : t.pz === HOJE ? 'ho' : e && e.d > HOJE ? 'fu' : 'pe';
+  return t.pz < HOJE ? 'at' : e && e.d > HOJE ? 'fu' : 'pe';
 };
 const fixBg = (k, ed) =>
     ({
       at: bg('Atrasada', 'er', 'clock'),
-      ho: bg('Vence hoje', 'wa', 'clock'),
       pe: bg('Pendente', 'wa', 'clock'),
       fu: bg('Em breve', '', 'calendar'),
       en: bg(ed ? 'Todos entregaram' : 'Entregue', 'ok', 'check'),
@@ -643,7 +642,7 @@ const lvFixItem = (t, ed) => {
     a = CAMP.ent[ME]?.[t.id],
     nEnt = CAMP.ps.filter((k) => CAMP.ent[k]?.[t.id]).length,
     sit = lvFixSt(t, ed),
-    rel = !ed && (sit === 'at' || sit === 'ho' || sit === 'pe') ? `, ${fixRel(t.pz)}` : '';
+    rel = !ed && (sit === 'at' || sit === 'pe') ? `, ${fixRel(t.pz)}` : '';
   return `<div class="li lvt lvf ${sit}"><span class="lvq">${ic('file-text')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(t.d)}</span><span class="lvm"><span>${ic('calendar', 's')} <button type="button" class="lvb" data-a="lv-ev:${e.id}">${esc(e.t)}</button></span><span>${ic('clock', 's')} Prazo ${dm(t.pz).slice(0, 5)}${rel}</span>${t.enun ? `<span>${ic('link', 's')} ${lvLink(t.enun, 'Enunciado ou case')}</span>` : ''}${fixBg(sit, ed)}</span></span>${ed ? `<span class="sm nw t2">${nEnt} de ${CAMP.ps.length} enviaram</span>${bt('Envios', 'lv-ents:' + t.id, 'o p', 'inbox')}${ib('pencil', 'Editar a tarefa', 'lv-f-ed:' + t.id)}${ib('trash-2', 'Remover a tarefa', 'lv-f-rm:' + t.id)}` : noCamp(ME) ? bt(a ? 'Ver envio' : 'Enviar', 'lv-ent:' + t.id, 'o p', 'upload') : ''}</div>`;
 };
 // Pop-up das entregas de hoje: avisa que vencem hoje e leva ao envio
@@ -665,17 +664,6 @@ const lvFixMini = (t) => {
     sit = lvFixSt(t, 0);
   return `<div class="li lvt lvf mini ${sit}"><span class="lvq">${ic(sit === 'en' ? 'check' : 'calendar')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(e.t)}, ${sit === 'en' ? `enviada em ${a.q}` : `abre depois do encontro, em ${dm(e.d).slice(0, 5)}`}</span></span>${sit === 'en' ? bt('Ver envio', 'lv-ent:' + t.id, 'o p', 'upload') : fixBg(sit)}</div>`;
 };
-// Seção própria das entregas que vencem hoje
-const lvFixHoje = (L, ed) =>
-  L.length
-    ? `<section class="card lvhj" aria-label="Entregas que vencem hoje"><header><h2>Vence hoje</h2>${bg(pl(L.length, 'entrega', 'entregas'), 'wa', 'clock')}</header>${L.map(
-        (t) => {
-          const e = by(CAMP.ev, t.ev),
-            n = CAMP.ps.filter((k) => CAMP.ent[k]?.[t.id]).length;
-          return `<div class="lvhj-e">${ic('file-text')}<div class="gr"><p class="lvhj-k">VENCE HOJE, ${dm(t.pz).slice(0, 5)}</p><h3>${esc(t.t)}</h3><p>${esc(e.t)}${ed ? `, ${n} de ${CAMP.ps.length} enviaram` : ''}</p></div>${bt('Ver detalhes', 'lv-fix-info:' + t.id, 'o p')}${ed ? bt('Envios', 'lv-ents:' + t.id, 'p', 'inbox') : bt(CAMP.ent[ME]?.[t.id] ? 'Ver envio' : 'Enviar', 'lv-ent:' + t.id, 'p', 'upload')}</div>`;
-        },
-      ).join('')}</section>`
-    : '';
 const lvFixGrupo = (k, titulo, L, fn) =>
   L.length
     ? `<h3 class="lvgh"><i class="${k}"></i>${titulo} (${L.length})</h3>${L.map(fn).join('')}`
@@ -688,11 +676,10 @@ const lvFix = () => {
     topo = `${ed ? `<div class="flt"><span class="end">${bt('Nova entrega', 'lv-f-ed:nova', '', 'plus')}</span></div>` : ''}${ce ? `<div class="al in">${ic('calendar')}<div class="gr">Mostrando só as entregas de <b>${esc(ce.t)}</b>.</div>${bt('Ver todas', 'lv-lc:', 'o p')}</div>` : ''}`;
   if (ed) {
     // Admin: um bloco por encontro, com o andamento da turma
-    const H = T.filter((t) => t.pz === HOJE),
-      B = evs()
-        .map((e) => [e, T.filter((t) => t.ev === e.id && t.pz !== HOJE)])
-        .filter(([, L]) => L.length);
-    return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${lvFixHoje(H, 1)}${
+    const B = evs()
+      .map((e) => [e, T.filter((t) => t.ev === e.id)])
+      .filter(([, L]) => L.length);
+    return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${
       B.map(([e, L]) => {
         const tot = L.length * CAMP.ps.length,
           fei = L.reduce((a, t) => a + CAMP.ps.filter((k) => CAMP.ent[k]?.[t.id]).length, 0),
@@ -703,23 +690,22 @@ const lvFix = () => {
   }
   // Trainee: primeiro o que precisa de ação, depois o que só se acompanha
   const G = (k) => T.filter((t) => lvFixSt(t, 0) === k),
-    ho = G('ho'),
     at = G('at'),
     pe = G('pe'),
     fu = G('fu'),
     en = G('en'),
-    prox = [...ho, ...pe].sort((a, b) => a.pz.localeCompare(b.pz))[0],
+    prox = [...at, ...pe].sort((a, b) => a.pz.localeCompare(b.pz))[0],
     resumo =
-      ho.length + at.length + pe.length
-        ? `<section class="card lvsum ac"><p class="b">${[ho.length ? `${pl(ho.length, 'vence', 'vencem')} hoje` : '', at.length ? pl(at.length, 'atrasada', 'atrasadas') : '', pe.length ? pl(pe.length, 'pendente', 'pendentes') : ''].filter(Boolean).join(', ')}.</p><p class="sm">${at.length ? `Mais antiga: ${esc(at[0].t)}, ${fixRel(at[0].pz)}.` : `Próximo prazo: ${esc(prox.t)}, ${dm(prox.pz).slice(0, 5)} (${fixRel(prox.pz)}).`}</p></section>`
+      at.length + pe.length
+        ? `<section class="card lvsum ac"><p class="b">${[at.length ? pl(at.length, 'atrasada', 'atrasadas') : '', pe.length ? pl(pe.length, 'pendente', 'pendentes') : ''].filter(Boolean).join(', ')}.</p><p class="sm">${at.length ? `Mais antiga: ${esc(at[0].t)}, ${fixRel(at[0].pz)}.` : `Próximo prazo: ${esc(prox.t)}, ${dm(prox.pz).slice(0, 5)} (${fixRel(prox.pz)}).`}</p></section>`
         : `<section class="card lvsum en"><p class="b">Tudo em dia.</p><p class="sm">Nenhuma entrega atrasada ou pendente.</p></section>`;
-  return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${resumo}${lvFixHoje(ho, 0)}${
-    at.length + pe.length + fu.length + en.length
-      ? `<section class="card flush lvfx">${lvFixGrupo('at', 'Atrasadas', at, (t) => lvFixItem(t, 0))}${lvFixGrupo('pe', 'Pendentes', pe, (t) => lvFixItem(t, 0))}${
-          fu.length + en.length
-            ? `<p class="lvdiv${at.length + pe.length ? '' : ' sem'}"><span>Para acompanhar</span><span>${en.length} de ${T.length} entregues</span></p>${lvFixGrupo('fu', 'Em breve', fu, lvFixMini)}${lvFixGrupo('en', 'Entregues', en, lvFixMini)}`
-            : ''
-        }</section>`
+  return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${resumo}${
+    at.length + pe.length
+      ? `<section class="card flush lvfx"><header><h2>O que fazer</h2></header>${lvFixGrupo('at', 'Atrasadas', at, (t) => lvFixItem(t, 0))}${lvFixGrupo('pe', 'Pendentes', pe, (t) => lvFixItem(t, 0))}</section>`
+      : ''
+  }${
+    fu.length + en.length
+      ? `<section class="card flush lvfx"><header><h2>O que acompanhar</h2><span class="end sm t2">${en.length} de ${T.length} entregues</span></header>${lvFixGrupo('fu', 'Em breve', fu, lvFixMini)}${lvFixGrupo('en', 'Entregues', en, lvFixMini)}</section>`
       : ''
   }</div>`;
 };
@@ -1040,7 +1026,6 @@ const campAcoes = (re) => ({
     lvEntForm(id, re);
   },
   'lv-ents': ([id]) => (campEdita() ? lvEntsAdmin(id) : null),
-  'lv-fix-info': ([id]) => lvFixInfo([id]),
   'lv-lc': ([id]) => {
     S.page.lc = id;
     re();
