@@ -57,7 +57,7 @@
       ['membro', 'Membro'],
       ['trainee', 'Trainee'],
       ['onb', 'Admin de onboarding'],
-      ['fora', 'Membro fora do onboarding'],
+      ['fora', 'Membro fora de onboarding'],
       ['visitante', 'Visitante'],
     ],
     INICIO = {
