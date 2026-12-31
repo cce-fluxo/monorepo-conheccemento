@@ -714,12 +714,12 @@ const lvFix = () => {
         ? `<section class="card lvsum ac"><p class="b">${[ho.length ? `${pl(ho.length, 'vence', 'vencem')} hoje` : '', at.length ? pl(at.length, 'atrasada', 'atrasadas') : '', pe.length ? pl(pe.length, 'pendente', 'pendentes') : ''].filter(Boolean).join(', ')}.</p><p class="sm">${at.length ? `Mais antiga: ${esc(at[0].t)}, ${fixRel(at[0].pz)}.` : `Próximo prazo: ${esc(prox.t)}, ${dm(prox.pz).slice(0, 5)} (${fixRel(prox.pz)}).`}</p></section>`
         : `<section class="card lvsum en"><p class="b">Tudo em dia.</p><p class="sm">Nenhuma entrega atrasada ou pendente.</p></section>`;
   return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${resumo}${lvFixHoje(ho, 0)}${
-    at.length + pe.length
-      ? `<section class="card flush lvfx"><header><h2>Para entregar</h2></header>${lvFixGrupo('at', 'Atrasadas', at, (t) => lvFixItem(t, 0))}${lvFixGrupo('pe', 'Pendentes', pe, (t) => lvFixItem(t, 0))}</section>`
-      : ''
-  }${
-    fu.length + en.length
-      ? `<section class="card flush lvfx"><header><h2>Acompanhe</h2><span class="end sm t2">${en.length} de ${T.length} entregues</span></header>${lvFixGrupo('fu', 'Em breve', fu, lvFixMini)}${lvFixGrupo('en', 'Entregues', en, lvFixMini)}</section>`
+    at.length + pe.length + fu.length + en.length
+      ? `<section class="card flush lvfx">${lvFixGrupo('at', 'Atrasadas', at, (t) => lvFixItem(t, 0))}${lvFixGrupo('pe', 'Pendentes', pe, (t) => lvFixItem(t, 0))}${
+          fu.length + en.length
+            ? `<p class="lvdiv${at.length + pe.length ? '' : ' sem'}"><span>Para acompanhar</span><span>${en.length} de ${T.length} entregues</span></p>${lvFixGrupo('fu', 'Em breve', fu, lvFixMini)}${lvFixGrupo('en', 'Entregues', en, lvFixMini)}`
+            : ''
+        }</section>`
       : ''
   }</div>`;
 };

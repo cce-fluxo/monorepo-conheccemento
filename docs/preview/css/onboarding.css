@@ -424,8 +424,25 @@ input[type='time'] {
 .lvlg .fu {
   background: var(--line2);
 }
-.lvfx > header {
-  padding: 20px 24px 12px;
+/* Divisor leve entre o que pede ação e o que só se acompanha */
+.lvdiv {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 24px 0;
+  border-top: 2px solid var(--line2);
+  font-size: 13px;
+  color: var(--ink2);
+}
+.lvdiv.sem {
+  margin-top: 0;
+  border-top: 0;
+}
+.lvdiv span:first-child {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .lvfx .lvf {
   padding: 16px 24px;
