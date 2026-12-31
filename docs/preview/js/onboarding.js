@@ -243,7 +243,7 @@ const CAMP = {
       '2026-12-11',
       'Dois valores da Fluxo no seu dia a dia',
       'Escolha dois valores e conte, com um exemplo seu, como eles aparecem no trabalho.',
-      'Roteiro-cultura-e-valores.pdf',
+      'https://drive.example.com/enunciados/roteiro-cultura-e-valores',
     ],
     [
       'f2',
@@ -259,7 +259,7 @@ const CAMP = {
       '2026-12-18',
       'Organize a sua pasta de arquivos da Fluxo',
       'Siga o passo a passo, monte a estrutura de pastas e envie uma captura de tela.',
-      'Passo-a-passo-ferramentas.pdf',
+      'https://drive.example.com/enunciados/passo-a-passo-ferramentas',
     ],
     [
       'f4',
@@ -267,7 +267,7 @@ const CAMP = {
       '2026-12-23',
       'Case: diagnóstico de um projeto',
       'Leia o case e liste as perguntas que você faria ao cliente na reunião de diagnóstico.',
-      'Case-projeto-padaria.pdf',
+      'https://drive.example.com/enunciados/case-projeto-padaria',
     ],
     [
       'f5',
@@ -275,22 +275,32 @@ const CAMP = {
       '2027-01-08',
       'Reescreva um e-mail para o cliente',
       'O enunciado traz um e-mail confuso. Reescreva em até 10 linhas, claro e cordial.',
-      'Email-para-reescrever.docx',
+      'https://drive.example.com/enunciados/email-para-reescrever',
     ],
   ].map(([id, ev, pz, t, d, enun]) => ({ id, ev, pz, t, d, enun })),
-  // Envios: pessoa, entrega, arquivo e comentário (no protótipo, só o nome do arquivo fica guardado)
+  // Envios: pessoa, entrega, link e comentário (a plataforma guarda só o link, não o arquivo)
   ent: {
     julia: {
       f1: {
-        arq: 'Valores-julia.docx',
+        url: 'https://drive.example.com/entregas/valores-julia',
         com: 'Escolhi respeito e transparência.',
         q: '10/12 09:20',
       },
     },
-    larissa: { f2: { arq: 'Mapa-coordenacoes.pdf', com: '', q: '15/12 21:40' } },
+    larissa: {
+      f2: {
+        url: 'https://drive.example.com/entregas/mapa-coordenacoes',
+        com: '',
+        q: '15/12 21:40',
+      },
+    },
     'Caio Mendes': {
-      f1: { arq: 'Dois-valores.pdf', com: 'Usei um exemplo do meu estágio.', q: '09/12 18:05' },
-      f3: { arq: 'Captura-pastas.png', com: '', q: '17/12 08:50' },
+      f1: {
+        url: 'https://drive.example.com/entregas/dois-valores',
+        com: 'Usei um exemplo do meu estágio.',
+        q: '09/12 18:05',
+      },
+      f3: { url: 'https://drive.example.com/entregas/captura-pastas', com: '', q: '17/12 08:50' },
     },
   },
   ciente: new Set(),
@@ -548,7 +558,7 @@ const lvTar = () => {
           f,
         )
   }${ordem}</div>`;
-  return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${filtro}<section class="card"><header><h2>${ed ? 'Tarefas do onboarding' : 'Suas tarefas'}</h2><span class="end sm t2">Marque e desmarque quando quiser, sem precisar de aprovação.</span></header>${L.map((t) => lvTarefa(t, ed)).join('') || `<p class="t2">${ed || f === 'Concluídas' ? 'Nada por aqui ainda.' : 'Tudo feito por aqui. Boa!'}</p>`}</section></div>`;
+  return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${filtro}<section class="card"><header><h2>${ed ? 'Tarefas do onboarding' : 'Suas tarefas'}</h2></header>${L.map((t) => lvTarefa(t, ed)).join('') || `<p class="t2">${ed || f === 'Concluídas' ? 'Nada por aqui ainda.' : 'Tudo feito por aqui. Boa!'}</p>`}</section></div>`;
 };
 const lvTarForm = (id, re) => {
   const t = by(CAMP.tar, id) || { t: '', n: 'F', d: '', h: '' };
@@ -595,6 +605,10 @@ const lvTarForm = (id, re) => {
   );
 };
 
+// Link para fora da plataforma (a plataforma guarda só o link, não o arquivo)
+const lvLink = (u, txt) =>
+    `<a class="lk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${txt}</a>`,
+  httpsOk = (v) => /^https:\/\/\S+$/.test(v.trim());
 // Entregas (fixação de conteúdo): ligadas aos encontros, com prazo, enunciado e envio
 const lvFixItem = (t, ed) => {
   const e = by(CAMP.ev, t.ev),
@@ -607,7 +621,7 @@ const lvFixItem = (t, ed) => {
         : t.pz < HOJE
           ? bg('Atrasada', 'er', 'clock')
           : bg('Pendente', '', 'clock');
-  return `<div class="li lvt"><span class="lvq">${ic('file-text')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(t.d)}</span><span class="lvm"><span>${ic('calendar', 's')} <button type="button" class="lvb" data-a="lv-ev:${e.id}">${esc(e.t)}</button></span><span>${ic('clock', 's')} Prazo ${dm(t.pz).slice(0, 5)}</span>${t.enun ? `<button type="button" class="lvb" data-a="lv-enun:${t.id}">${ic('file-text', 's')} ${esc(t.enun)}</button>` : ''}${status}</span></span>${ed ? `<span class="sm nw t2">${nEnt} de ${CAMP.ps.length} enviaram</span>${bt('Envios', 'lv-ents:' + t.id, 'o p', 'inbox')}${ib('pencil', 'Editar a tarefa', 'lv-f-ed:' + t.id)}${ib('trash-2', 'Remover a tarefa', 'lv-f-rm:' + t.id)}` : noCamp(ME) ? bt(a ? 'Ver envio' : 'Enviar', 'lv-ent:' + t.id, 'o p', 'upload') : ''}</div>`;
+  return `<div class="li lvt"><span class="lvq">${ic('file-text')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(t.d)}</span><span class="lvm"><span>${ic('calendar', 's')} <button type="button" class="lvb" data-a="lv-ev:${e.id}">${esc(e.t)}</button></span><span>${ic('clock', 's')} Prazo ${dm(t.pz).slice(0, 5)}</span>${t.enun ? `<span>${ic('link', 's')} ${lvLink(t.enun, 'Enunciado ou case')}</span>` : ''}${status}</span></span>${ed ? `<span class="sm nw t2">${nEnt} de ${CAMP.ps.length} enviaram</span>${bt('Envios', 'lv-ents:' + t.id, 'o p', 'inbox')}${ib('pencil', 'Editar a tarefa', 'lv-f-ed:' + t.id)}${ib('trash-2', 'Remover a tarefa', 'lv-f-rm:' + t.id)}` : noCamp(ME) ? bt(a ? 'Ver envio' : 'Enviar', 'lv-ent:' + t.id, 'o p', 'upload') : ''}</div>`;
 };
 const lvFix = () => {
   const ed = campEdita(),
@@ -630,7 +644,7 @@ const lvFix = () => {
           ],
           f,
         )
-  }${ed ? `<span class="end">${bt('Nova entrega', 'lv-f-ed:nova', '', 'plus')}</span>` : ''}</div>${ce ? `<div class="al in">${ic('calendar')}<div class="gr">Mostrando só as tarefas de <b>${esc(ce.t)}</b>.</div>${bt('Ver todas', 'lv-lc:', 'o p')}</div>` : ''}<section class="card"><header><h2>${ed ? 'Entregas' : 'Suas entregas'}</h2><span class="end sm t2">Fixam o conteúdo de cada encontro e não valem pontos. O que vale pontos fica na aba Gamificação.</span></header>${L.map((t) => lvFixItem(t, ed)).join('') || `<p class="t2">${ed || f === 'Enviadas' ? 'Nada por aqui ainda.' : 'Tudo enviado por aqui. Boa!'}</p>`}</section></div>`;
+  }${ed ? `<span class="end">${bt('Nova entrega', 'lv-f-ed:nova', '', 'plus')}</span>` : ''}</div>${ce ? `<div class="al in">${ic('calendar')}<div class="gr">Mostrando só as tarefas de <b>${esc(ce.t)}</b>.</div>${bt('Ver todas', 'lv-lc:', 'o p')}</div>` : ''}<section class="card"><header><h2>${ed ? 'Entregas' : 'Suas entregas'}</h2></header>${L.map((t) => lvFixItem(t, ed)).join('') || `<p class="t2">${ed || f === 'Enviadas' ? 'Nada por aqui ainda.' : 'Tudo enviado por aqui. Boa!'}</p>`}</section></div>`;
 };
 const lvFixForm = (id, re) => {
   const t = by(CAMP.fix, id) || { t: '', d: '', ev: '', pz: '', enun: '' },
@@ -651,12 +665,10 @@ const lvFixForm = (id, re) => {
       'A entrega aparece no pop-up deste encontro.',
     )}${field('ff-z', 'Prazo', `<input id="ff-z" type="date" value="${t.pz}">`)}${field('ff-d', 'Descrição', `<textarea id="ff-d">${esc(t.d)}</textarea>`)}${field(
       'ff-a',
-      'Enunciado ou case (opcional)',
-      '<input id="ff-a" type="file">',
-      t.enun
-        ? `Arquivo atual: ${esc(t.enun)}. Escolher outro arquivo substitui. No protótipo, o arquivo não sai do seu computador.`
-        : 'Anexe o enunciado ou o case para a turma. No protótipo, o arquivo não sai do seu computador.',
-    )}${t.enun ? '<label class="ck"><input type="checkbox" id="ff-ar"><span>Remover o arquivo atual</span></label>' : ''}</div>`,
+      'Link do enunciado ou do case (opcional)',
+      `<input id="ff-a" type="text" value="${esc(t.enun)}" placeholder="https://...">`,
+      'Cole o link do enunciado ou do case (Drive, Notion, etc.). A plataforma guarda só o link, não o arquivo.',
+    )}</div>`,
     `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">Salvar tarefa</button>`,
     {
       ok: () => {
@@ -671,6 +683,7 @@ const lvFixForm = (id, re) => {
               (v) => !!v && (!ev($('#ff-e').value) || v >= ev($('#ff-e').value).d),
             ],
             ['ff-d', 'Escreva a descrição da tarefa.'],
+            ['ff-a', 'O link precisa começar com https://.', (v) => !v.trim() || httpsOk(v)],
           ])
         )
           return false;
@@ -679,7 +692,7 @@ const lvFixForm = (id, re) => {
           ev: $('#ff-e').value,
           pz: $('#ff-z').value,
           d: $('#ff-d').value.trim(),
-          enun: $('#ff-a').files[0]?.name || ($('#ff-ar')?.checked ? '' : t.enun),
+          enun: $('#ff-a').value.trim(),
         };
         t.id ? Object.assign(t, n) : CAMP.fix.push({ id: 'f' + Date.now(), ...n });
         lvLog(t.id ? 'Alterou a entrega' : 'Criou a entrega', n.t);
@@ -690,21 +703,21 @@ const lvFixForm = (id, re) => {
     },
   );
 };
-// Entrega: a pessoa anexa o arquivo e escreve um comentário; o admin vê todas
+// Envio: a pessoa cola o link da entrega e escreve um comentário; o admin vê todos
 const lvEntForm = (id, re) => {
   const t = by(CAMP.fix, id),
     a = CAMP.ent[ME]?.[id];
   modal(
     `Envio: ${esc(t.t)}`,
-    `<div class="st12">${t.enun ? `<p class="row">${ic('file-text')}<span>Enunciado: <b>${esc(t.enun)}</b></span></p>` : ''}${a ? `<p class="sm t2">Envio atual: <b>${esc(a.arq)}</b>, enviada em ${a.q}. Enviar de novo substitui.</p>` : ''}${field('en-a', 'Arquivo do envio', '<input id="en-a" type="file">', 'No protótipo, o arquivo não sai do seu computador.')}${field('en-c', 'Comentário (opcional)', `<textarea id="en-c">${esc(a?.com || '')}</textarea>`)}</div>`,
+    `<div class="st12">${t.enun ? `<p class="row">${ic('link')}<span>${lvLink(t.enun, 'Enunciado ou case')}</span></p>` : ''}${a ? `<p class="sm t2">Envio atual: ${lvLink(a.url, 'abrir link')}, enviado em ${a.q}. Enviar de novo substitui.</p>` : ''}${field('en-a', 'Link da entrega', `<input id="en-a" type="text" value="${esc(a?.url || '')}" placeholder="https://...">`, 'Cole o link do arquivo (Drive, Notion, etc.). Confira se qualquer pessoa com o link consegue abrir.')}${field('en-c', 'Comentário (opcional)', `<textarea id="en-c">${esc(a?.com || '')}</textarea>`)}</div>`,
     `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">Enviar</button>`,
     {
       ok: () => {
-        if (!need([['en-a', 'Escolha o arquivo do envio.', () => !!a || !!$('#en-a').files[0]]]))
+        if (!need([['en-a', 'Cole o link da entrega, começando com https://.', httpsOk]]))
           return false;
         // A pessoa vem sempre da sessão (ME), nunca do pedido
         (CAMP.ent[ME] ||= {})[id] = {
-          arq: $('#en-a').files[0]?.name || a.arq,
+          url: $('#en-a').value.trim(),
           com: $('#en-c').value.trim(),
           q: hora(),
         };
@@ -724,7 +737,7 @@ const lvEntsAdmin = (id) => {
     `<p class="t2" style="margin-bottom:12px">${L.length} de ${CAMP.ps.length} enviaram.</p>${
       L.map((k) => {
         const a = CAMP.ent[k][id];
-        return `<div class="li">${av(k, 'u u-' + per(k).c)}<span class="gr"><b>${esc(per(k).n)}</b><span class="sm t2" style="display:block">${ic('file-text', 's')} ${esc(a.arq)}, ${a.q}</span>${a.com ? `<span style="display:block">${esc(a.com)}</span>` : ''}</span></div>`;
+        return `<div class="li">${av(k, 'u u-' + per(k).c)}<span class="gr"><b>${esc(per(k).n)}</b><span class="sm t2" style="display:block">${ic('link', 's')} ${lvLink(a.url, 'Abrir entrega')}, ${a.q}</span>${a.com ? `<span style="display:block">${esc(a.com)}</span>` : ''}</span></div>`;
       }).join('') || '<p class="t2">Ninguém enviou ainda.</p>'
     }<p class="sm t2" style="margin-top:12px">Faltam: ${
       CAMP.ps
@@ -927,10 +940,6 @@ const campAcoes = (re) => ({
     lvEntForm(id, re);
   },
   'lv-ents': ([id]) => (campEdita() ? lvEntsAdmin(id) : null),
-  'lv-enun': ([id]) =>
-    toast(
-      `No protótipo o arquivo ${by(CAMP.fix, id).enun} não abre. Na plataforma, ele baixa aqui.`,
-    ),
   'lv-lc': ([id]) => {
     S.page.lc = id;
     re();
