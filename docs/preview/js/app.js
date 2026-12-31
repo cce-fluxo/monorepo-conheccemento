@@ -173,7 +173,7 @@
     const dd = (k, t, act, n) =>
       `<button type="button" class="mi" data-a="nav:${k}" aria-haspopup="menu" aria-expanded="false" ${act ? 'aria-current="page"' : ''}>${t}${n ? `<span class="n">${n}<span class="vh"> pendentes</span></span>` : ''}${ic('chevron-down')}</button>`;
     $('#top').innerHTML =
-      `<div class="tn"><a class="lg" href="#home" aria-label="Skullbrain, ir para a Home">${skull()}${NOME}</a><nav aria-label="Principal">${nLink(NAV[0][1][0], 'mi', on, 0)}${podeCamp() ? nLink(NAV[0][1][1], 'mi', on, 0) : ''}${nLink(NAV[0][1][2], 'mi', on, 0)}${dd('co', 'Coordenações', on === 'coordenacoes')}${nLink(NAV[0][1][4], 'mi', on, 0)}${dd('de', 'Descobrir', inG('de'))}${adm() ? dd('ge', 'Gestão', inG('ge'), pend()) : nLink(['Contribuições', 'contribuicoes', 'pencil'], 'mi', on, 0)}</nav><div class="tr"><button type="button" class="find" data-a="pal" aria-label="Buscar">${ic('search')}<span>Buscar...</span><kbd>Ctrl K</kbd></button><button type="button" class="ib" data-a="bell" aria-haspopup="menu" aria-label="Notificações, ${nw} novas">${ic('bell')}${nw ? `<span class="dot">${nw}</span>` : ''}</button><button type="button" class="avb" data-a="nav:me" aria-haspopup="menu" aria-expanded="false" aria-label="Sua conta: ${P[ME].n}, ${P[ME].r}">${av(ME)}${ic('chevron-down', 's')}</button></div></div>${adm() && inG('ge') ? `<nav class="tg" aria-label="Gestão"><div>${GRP.ge[1].map((x) => nLink(x, 'tgl', on, 0)).join('')}</div></nav>` : ''}`;
+      `<div class="tn"><a class="lg" href="#home" aria-label="Escola de Caveiras, ir para a Home">${skull()}${NOME}</a><nav aria-label="Principal">${nLink(NAV[0][1][0], 'mi', on, 0)}${podeCamp() ? nLink(NAV[0][1][1], 'mi', on, 0) : ''}${nLink(NAV[0][1][2], 'mi', on, 0)}${dd('co', 'Coordenações', on === 'coordenacoes')}${nLink(NAV[0][1][4], 'mi', on, 0)}${dd('de', 'Descobrir', inG('de'))}${adm() ? dd('ge', 'Gestão', inG('ge'), pend()) : nLink(['Contribuições', 'contribuicoes', 'pencil'], 'mi', on, 0)}</nav><div class="tr"><button type="button" class="find" data-a="pal" aria-label="Buscar">${ic('search')}<span>Buscar...</span><kbd>Ctrl K</kbd></button><button type="button" class="ib" data-a="bell" aria-haspopup="menu" aria-label="Notificações, ${nw} novas">${ic('bell')}${nw ? `<span class="dot">${nw}</span>` : ''}</button><button type="button" class="avb" data-a="nav:me" aria-haspopup="menu" aria-expanded="false" aria-label="Sua conta: ${P[ME].n}, ${P[ME].r}">${av(ME)}${ic('chevron-down', 's')}</button></div></div>${adm() && inG('ge') ? `<nav class="tg" aria-label="Gestão"><div>${GRP.ge[1].map((x) => nLink(x, 'tgl', on, 0)).join('')}</div></nav>` : ''}`;
     $('.tgl[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
   function barra() {
@@ -290,7 +290,7 @@
     if (keep && !f && fa) $(`#main [data-a="${CSS.escape(fa)}"]`)?.focus({ preventScroll: true });
     if ($('.player')) aulaPronta(keep, pm, cl);
     FX.tela(keep, v);
-    document.title = `${TIT[v] || 'Plataforma'} | Skullbrain`;
+    document.title = `${TIT[v] || 'Plataforma'} | Escola de Caveiras`;
   }
   const go = (h) => {
     if (location.hash === '#' + h) route();
