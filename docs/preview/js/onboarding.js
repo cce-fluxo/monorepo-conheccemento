@@ -525,13 +525,13 @@ const lvTarefa = (t, ed) => {
 };
 const lvTar = () => {
   const ed = campEdita(),
-    f = st('lt', 'Pendentes'),
     o = st('lo', 'dif'),
     feita = (t) => !!CAMP.marc[ME]?.[t.id],
     pend = CAMP.tar.filter((t) => !feita(t)).length,
-    L = CAMP.tar
-      .filter((t) => ed || (f === 'Concluídas') === feita(t))
-      .sort((a, b) => (o === 'dif' ? NRK[b.n] - NRK[a.n] : o === 'fac' ? NRK[a.n] - NRK[b.n] : 0));
+    // Pendentes e concluídas na mesma lista, com as pendentes primeiro
+    L = [...CAMP.tar]
+      .sort((a, b) => (o === 'dif' ? NRK[b.n] - NRK[a.n] : o === 'fac' ? NRK[a.n] - NRK[b.n] : 0))
+      .sort((a, b) => (ed ? 0 : feita(a) - feita(b)));
   const ordem = `<span class="end row" style="gap:12px"><span class="sm t2">Ordenar por dificuldade</span>${sel(
     'lv-o',
     'Ordenar por dificuldade',
@@ -546,19 +546,8 @@ const lvTar = () => {
   const topo = ed
     ? `<div class="flt"><span class="end">${bt('Nova tarefa', 'lv-t-ed:nova', '', 'plus')}</span></div><section class="card"><header><h2>Pontos por nível</h2></header><div class="lvv">${['F', 'M', 'D'].map((n) => field('lv-v' + n, NIV[n], `<input id="lv-v${n}" type="number" min="1" max="100" value="${CAMP.val[n]}">`)).join('')}${bt('Salvar valores', 'lv-val', '')}</div><p class="sm t2" style="margin-top:12px">Se o valor mudar, os pontos já ganhos são recalculados e a mudança fica registrada.</p></section>`
     : '';
-  const filtro = `<div class="flt">${
-    ed
-      ? ''
-      : chips(
-          'lt',
-          [
-            ['Pendentes', `Pendentes (${pend})`],
-            ['Concluídas', `Concluídas (${CAMP.tar.length - pend})`],
-          ],
-          f,
-        )
-  }${ordem}</div>`;
-  return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${filtro}<section class="card"><header><h2>${ed ? 'Tarefas do onboarding' : 'Suas tarefas'}</h2></header>${L.map((t) => lvTarefa(t, ed)).join('') || `<p class="t2">${ed || f === 'Concluídas' ? 'Nada por aqui ainda.' : 'Tudo feito por aqui. Boa!'}</p>`}</section></div>`;
+  const filtro = `<div class="flt">${ordem}</div>`;
+  return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${filtro}<section class="card"><header><h2>${ed ? 'Tarefas do onboarding' : 'Suas tarefas'}</h2>${ed ? '' : `<span class="end sm t2">${CAMP.tar.length - pend} de ${CAMP.tar.length} concluídas</span>`}</header>${L.map((t) => lvTarefa(t, ed)).join('') || '<p class="t2">Nada por aqui ainda.</p>'}</section></div>`;
 };
 const lvTarForm = (id, re) => {
   const t = by(CAMP.tar, id) || { t: '', n: 'F', d: '', h: '' };
