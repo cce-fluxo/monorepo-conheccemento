@@ -469,3 +469,58 @@ input[type='time'] {
 .al.hoje .ic {
   color: #101820;
 }
+
+/* Entregas: faixa-resumo, grupos por situação e linhas compactas */
+.card.lvsum:has(p) {
+  padding: 16px 24px;
+  border-left: 6px solid var(--line2);
+  background: var(--subtle);
+}
+.card.lvsum.at {
+  border-left-color: #d93a2f;
+  background: var(--er-bg);
+}
+.card.lvsum.pe {
+  border-left-color: var(--hoje);
+  background: var(--wa-bg);
+}
+.card.lvsum.en {
+  border-left-color: #1a9e5c;
+  background: var(--ok-bg);
+}
+.card.lvsum .b {
+  font-size: 20px;
+}
+.lvgh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px 8px;
+  font: 800 14px/1 var(--disp);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lvgh i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--line2);
+}
+.lvgh .at {
+  background: #d93a2f;
+}
+.lvgh .pe {
+  background: var(--hoje);
+}
+.lvgh .en {
+  background: #1a9e5c;
+}
+.lvfx .lvf.mini {
+  padding: 10px 24px;
+}
+.lvfx .lvf.mini .tt {
+  font-size: 15px;
+}
+.lvfp {
+  padding: 0 24px 12px;
+}
