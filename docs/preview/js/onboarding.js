@@ -150,6 +150,17 @@ const CAMP = {
       'Atividade em grupo para a turma se conhecer. Venha de roupa confortável.',
     ],
     [
+      'e11',
+      '2026-12-22',
+      '19:00',
+      'Tira-dúvidas das entregas',
+      'R',
+      '',
+      'https://meet.google.com/ppp-qqqq-rrr',
+      '',
+      'Traga as suas dúvidas sobre as entregas e as tarefas do onboarding.',
+    ],
+    [
       'e7',
       '2027-01-06',
       '19:00',
@@ -422,7 +433,9 @@ const lvCron = () => {
   const mes = st('lm', '2026-12'),
     L = evs(),
     ed = campEdita();
+  const hoje = L.filter((e) => e.d === HOJE);
   return `${ed ? `<div class="flt"><span class="end">${bt('Novo encontro', 'lv-ev-ed:novo', '', 'plus')}</span></div>` : ''}
+  ${hoje.map((e) => `<section class="card lvhj" aria-label="Encontro de hoje">${ic('calendar')}<div class="gr"><p class="lvhj-k">HOJE, ${dsem(e.d).toUpperCase()} ÀS ${e.h}</p><h2>${esc(e.t)}</h2><p>${e.m === 'R' ? 'Remoto, pelo Google Meet' : esc(e.loc)}</p></div>${bt('Ver detalhes', 'lv-ev:' + e.id, 'p', 'arrow-right')}</section>`).join('')}
   <section class="card flush lvcal">${grade(mes)}<p class="lvlg"><span><i class="pas"></i>Já aconteceu</span><span><i class="hoje"></i>Hoje</span><span><i class="fut"></i>Ainda vai acontecer</span></p></section>
   <div class="g2"><section class="card"><header><h2>Ainda vão acontecer</h2></header>${
     L.filter((e) => e.d >= HOJE)
@@ -450,6 +463,7 @@ const lvEvento = (id) => {
     esc(e.t),
     `<div class="st12"><p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p>${lvEvFix(e.id)}</div>`,
     `${ed ? `${bt('Remover', 'lv-ev-rm:' + id, 'o d', 'trash-2')}${bt('Editar', 'lv-ev-ed:' + id, 'o', 'pencil')}` : ''}${bt('Fechar', 'close')}`,
+    { foc: 'footer .bt:last-child' },
   );
 };
 const lvEvForm = (id, re) => {
@@ -869,7 +883,17 @@ const campCard = () => {
   const ed = campEdita(),
     px = evs().find((e) => e.d >= HOJE),
     R = lvRank().find((r) => r.k === ME);
-  return `<section class="card"><header><h2>${ed ? CAMP.n : 'Seu onboarding'}</h2><a class="lk end" href="#campanha-onboarding">Abrir o onboarding</a></header><div class="row wr" style="gap:24px"><div class="gr">${ed ? `<p class="b">${pl(CAMP.ps.length, 'pessoa', 'pessoas')} no onboarding, ${Math.round(CAMP.ps.reduce((a, k) => a + lvPct(k), 0) / (CAMP.ps.length || 1))}% das tarefas em média.</p>` : `<p class="b">${tarFeitas(ME).length} de ${CAMP.tar.length} tarefas, ${lvPts(ME)} pontos${R && CAMP.ciente.has(ME) ? `, ${pos(R.pos)} lugar` : ''}.</p>${bar(lvPct(ME), 'Progresso no onboarding')}`}</div>${px ? `<p class="sm t2">Próximo encontro: <button type="button" class="lvb" data-a="lv-ev:${px.id}">${esc(px.t)}</button>, ${dsem(px.d)} ${dm(px.d).slice(0, 5)} às ${px.h}</p>` : ''}</div></section>`;
+  return `<section class="card"><header><h2>${ed ? CAMP.n : 'Seu onboarding'}</h2><a class="lk end" href="#campanha-onboarding">Abrir o onboarding</a></header><div class="row wr" style="gap:24px"><div class="gr">${ed ? `<p class="b">${pl(CAMP.ps.length, 'pessoa', 'pessoas')} no onboarding, ${Math.round(CAMP.ps.reduce((a, k) => a + lvPct(k), 0) / (CAMP.ps.length || 1))}% das tarefas em média.</p>` : `<p class="b">${tarFeitas(ME).length} de ${CAMP.tar.length} tarefas, ${lvPts(ME)} pontos${R && CAMP.ciente.has(ME) ? `, ${pos(R.pos)} lugar` : ''}.</p>${bar(lvPct(ME), 'Progresso no onboarding')}`}</div>${px ? `<p class="sm t2">${px.d === HOJE ? 'Encontro de hoje' : 'Próximo encontro'}: <button type="button" class="lvb" data-a="lv-ev:${px.id}">${esc(px.t)}</button>, ${px.d === HOJE ? 'hoje' : `${dsem(px.d)} ${dm(px.d).slice(0, 5)}`} às ${px.h}</p>` : ''}</div></section>`;
+};
+
+// Ao chegar no onboarding (aba Cronograma) num dia de encontro, abre o pop-up dele, uma vez por pessoa
+const vistoHoje = new Set();
+const campAterrissa = () => {
+  const e = evs().find((x) => x.d === HOJE),
+    k = `${ME}:${e?.id}`;
+  if (!e || !podeCamp() || st('lv', 'cron') !== 'cron' || vistoHoje.has(k)) return;
+  vistoHoje.add(k);
+  lvEvento(e.id);
 };
 
 // Ações. O app.js entrega re (redesenhar) e go (navegar).

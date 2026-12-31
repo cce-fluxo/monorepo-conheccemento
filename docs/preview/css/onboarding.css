@@ -416,3 +416,30 @@ input[type='time'] {
 .lvfx .lvf {
   padding: 16px 24px;
 }
+
+/* Encontro de hoje em destaque, no topo do cronograma */
+.lvhj {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fddd0f;
+  color: #101820;
+  border: 2px solid #101820;
+}
+.lvhj .ic {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.lvhj h2 {
+  font-size: 24px;
+}
+.lvhj-k {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.lve.hoje {
+  outline: 2px solid #101820;
+  font-weight: 800;
+}
