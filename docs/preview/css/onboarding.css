@@ -311,8 +311,9 @@ input[type='time'] {
   box-shadow: inset 4px 0 0 #d93a2f;
 }
 .lve.hoje {
-  background: var(--hoje);
+  background: var(--wa-bg);
   color: #101820;
+  box-shadow: inset 6px 0 0 var(--hoje);
 }
 .lve.fut {
   background: var(--ok-bg);
@@ -423,17 +424,10 @@ input[type='time'] {
 
 /* Seção Hoje, no topo do cronograma */
 .card.lvhj:has(> header):not(.flush) {
-  background: var(--hoje);
+  background: var(--wa-bg);
   color: #101820;
-  border: 2px solid #101820;
-  padding: 20px 24px;
-}
-.card.lvhj > header {
-  border-bottom-color: #101820;
-}
-.card.lvhj > header .bg {
-  background: #101820;
-  color: var(--hoje);
+  box-shadow: inset 8px 0 0 var(--hoje);
+  padding: 20px 24px 20px 32px;
 }
 .lvhj-e {
   display: flex;
@@ -456,15 +450,14 @@ input[type='time'] {
   letter-spacing: 0.04em;
 }
 .lve.hoje {
-  outline: 2px solid #101820;
   font-weight: 800;
 }
 
 /* Aviso de hoje no pop-up do encontro */
 .al.hoje {
-  background: var(--hoje);
+  background: var(--wa-bg);
   color: #101820;
-  border: 2px solid #101820;
+  box-shadow: inset 8px 0 0 var(--hoje);
 }
 .al.hoje .ic {
   color: #101820;
