@@ -424,7 +424,7 @@ const lvCron = () => {
     ed = campEdita();
   return `${ed ? `<div class="flt"><span class="end">${bt('Novo encontro', 'lv-ev-ed:novo', '', 'plus')}</span></div>` : ''}
   <section class="card flush lvcal">${grade(mes)}<p class="lvlg"><span><i class="pas"></i>Já aconteceu</span><span><i class="hoje"></i>Hoje</span><span><i class="fut"></i>Ainda vai acontecer</span></p></section>
-  <div class="g2"><section class="card"><header><h2>Próximos encontros</h2></header>${
+  <div class="g2"><section class="card"><header><h2>Ainda vão acontecer</h2></header>${
     L.filter((e) => e.d >= HOJE)
       .map(evRow)
       .join('') || '<p class="t2">Nenhum encontro marcado.</p>'
@@ -599,41 +599,41 @@ const lvLink = (u, txt) =>
     `<a class="lk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${txt}</a>`,
   httpsOk = (v) => /^https:\/\/\S+$/.test(v.trim());
 // Entregas (fixação de conteúdo): ligadas aos encontros, com prazo, enunciado e envio
+// Situação da entrega: at (atrasada), pe (pendente), en (entregue) ou fu (em breve, o encontro ainda não aconteceu).
+// Para o admin, "entregue" é quando a turma toda entregou; no resto, vale o tempo.
+const lvFixSt = (t, ed) => {
+  const e = by(CAMP.ev, t.ev),
+    n = CAMP.ps.filter((k) => CAMP.ent[k]?.[t.id]).length;
+  if (ed ? CAMP.ps.length && n === CAMP.ps.length : CAMP.ent[ME]?.[t.id]) return 'en';
+  return t.pz < HOJE ? 'at' : e && e.d > HOJE ? 'fu' : 'pe';
+};
+const FIX_ORD = { at: 0, pe: 1, fu: 2, en: 3 },
+  fixBg = (k, ed) =>
+    ({
+      at: bg('Atrasada', 'er', 'clock'),
+      pe: bg('Pendente', 'wa', 'clock'),
+      fu: bg('Em breve', '', 'calendar'),
+      en: bg(ed ? 'Todos entregaram' : 'Entregue', 'ok', 'check'),
+    })[k];
 const lvFixItem = (t, ed) => {
   const e = by(CAMP.ev, t.ev),
     a = CAMP.ent[ME]?.[t.id],
     nEnt = CAMP.ps.filter((k) => CAMP.ent[k]?.[t.id]).length,
-    status = ed
-      ? ''
-      : a
-        ? bg('Enviada', 'ok', 'check')
-        : t.pz < HOJE
-          ? bg('Atrasada', 'er', 'clock')
-          : bg('Pendente', '', 'clock');
-  return `<div class="li lvt"><span class="lvq">${ic('file-text')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(t.d)}</span><span class="lvm"><span>${ic('calendar', 's')} <button type="button" class="lvb" data-a="lv-ev:${e.id}">${esc(e.t)}</button></span><span>${ic('clock', 's')} Prazo ${dm(t.pz).slice(0, 5)}</span>${t.enun ? `<span>${ic('link', 's')} ${lvLink(t.enun, 'Enunciado ou case')}</span>` : ''}${status}</span></span>${ed ? `<span class="sm nw t2">${nEnt} de ${CAMP.ps.length} enviaram</span>${bt('Envios', 'lv-ents:' + t.id, 'o p', 'inbox')}${ib('pencil', 'Editar a tarefa', 'lv-f-ed:' + t.id)}${ib('trash-2', 'Remover a tarefa', 'lv-f-rm:' + t.id)}` : noCamp(ME) ? bt(a ? 'Ver envio' : 'Enviar', 'lv-ent:' + t.id, 'o p', 'upload') : ''}</div>`;
+    sit = lvFixSt(t, ed),
+    status = fixBg(sit, ed);
+  return `<div class="li lvt lvf ${sit}"><span class="lvq">${ic('file-text')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(t.d)}</span><span class="lvm"><span>${ic('calendar', 's')} <button type="button" class="lvb" data-a="lv-ev:${e.id}">${esc(e.t)}</button></span><span>${ic('clock', 's')} Prazo ${dm(t.pz).slice(0, 5)}</span>${t.enun ? `<span>${ic('link', 's')} ${lvLink(t.enun, 'Enunciado ou case')}</span>` : ''}${status}</span></span>${ed ? `<span class="sm nw t2">${nEnt} de ${CAMP.ps.length} enviaram</span>${bt('Envios', 'lv-ents:' + t.id, 'o p', 'inbox')}${ib('pencil', 'Editar a tarefa', 'lv-f-ed:' + t.id)}${ib('trash-2', 'Remover a tarefa', 'lv-f-rm:' + t.id)}` : noCamp(ME) ? (sit === 'fu' ? '<span class="sm t2 nw">Abre depois do encontro</span>' : bt(a ? 'Ver envio' : 'Enviar', 'lv-ent:' + t.id, 'o p', 'upload')) : ''}</div>`;
 };
 const lvFix = () => {
   const ed = campEdita(),
-    f = st('lf', 'Pendentes'),
     ce = by(CAMP.ev, st('lc', '')),
     feita = (t) => !!CAMP.ent[ME]?.[t.id],
-    pend = CAMP.fix.filter((t) => !feita(t)).length,
     L = CAMP.fix
       .filter((t) => !ce || t.ev === ce.id)
-      .filter((t) => ed || (f === 'Enviadas') === feita(t))
-      .sort((a, b) => a.pz.localeCompare(b.pz));
-  return `<div id="lv-tar" tabindex="-1" class="st16"><div class="flt">${
-    ed
-      ? ''
-      : chips(
-          'lf',
-          [
-            ['Pendentes', `Pendentes (${pend})`],
-            ['Enviadas', `Enviadas (${CAMP.fix.length - pend})`],
-          ],
-          f,
-        )
-  }${ed ? `<span class="end">${bt('Nova entrega', 'lv-f-ed:nova', '', 'plus')}</span>` : ''}</div>${ce ? `<div class="al in">${ic('calendar')}<div class="gr">Mostrando só as tarefas de <b>${esc(ce.t)}</b>.</div>${bt('Ver todas', 'lv-lc:', 'o p')}</div>` : ''}<section class="card"><header><h2>${ed ? 'Entregas' : 'Suas entregas'}</h2></header>${L.map((t) => lvFixItem(t, ed)).join('') || `<p class="t2">${ed || f === 'Enviadas' ? 'Nada por aqui ainda.' : 'Tudo enviado por aqui. Boa!'}</p>`}</section></div>`;
+      .sort(
+        (a, b) => FIX_ORD[lvFixSt(a, ed)] - FIX_ORD[lvFixSt(b, ed)] || a.pz.localeCompare(b.pz),
+      ),
+    leg = `<p class="lvlg"><span><i class="at"></i>Atrasada</span><span><i class="pe"></i>Pendente</span><span><i class="en"></i>Entregue</span><span><i class="fu"></i>Em breve (o encontro ainda não aconteceu)</span></p>`;
+  return `<div id="lv-tar" tabindex="-1" class="st16">${ed ? `<div class="flt"><span class="end">${bt('Nova entrega', 'lv-f-ed:nova', '', 'plus')}</span></div>` : ''}${ce ? `<div class="al in">${ic('calendar')}<div class="gr">Mostrando só as entregas de <b>${esc(ce.t)}</b>.</div>${bt('Ver todas', 'lv-lc:', 'o p')}</div>` : ''}<section class="card flush lvfx"><header><h2>${ed ? 'Entregas' : 'Suas entregas'}</h2>${ed ? '' : `<span class="end sm t2">${CAMP.fix.filter(feita).length} de ${CAMP.fix.length} entregues</span>`}</header>${L.map((t) => lvFixItem(t, ed)).join('') || '<p class="t2" style="padding:16px 24px">Nada por aqui ainda.</p>'}${leg}</section></div>`;
 };
 const lvFixForm = (id, re) => {
   const t = by(CAMP.fix, id) || { t: '', d: '', ev: '', pz: '', enun: '' },
@@ -926,6 +926,8 @@ const campAcoes = (re) => ({
   'lv-ent': ([id]) => {
     if (campEdita() || !noCamp(ME))
       return toast('Só quem participa do onboarding envia as próprias entregas.', null, 1);
+    if (lvFixSt(by(CAMP.fix, id), 0) === 'fu')
+      return toast('O envio abre depois do encontro.', null, 1);
     lvEntForm(id, re);
   },
   'lv-ents': ([id]) => (campEdita() ? lvEntsAdmin(id) : null),
