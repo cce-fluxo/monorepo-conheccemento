@@ -186,12 +186,12 @@ const CAMP = {
       'e10',
       '2027-01-27',
       '14:00',
-      'Encerramento e pódio',
+      'Encerramento',
       'P',
       'Auditório, sede da Fluxo',
       '',
       '',
-      'Fechamento do onboarding e entrega do prêmio às três primeiras pessoas do ranking.',
+      'Fechamento do onboarding e despedida da turma.',
     ],
   ].map(([id, d, h, t, m, loc, meet, rec, i]) => ({ id, d, h, t, m, loc, meet, rec, i })),
   marc: {
@@ -738,7 +738,7 @@ const lvEntsAdmin = (id) => {
 
 // Ranking: só quem participa, só nome e pontos; o empate fica empatado
 const lvAviso = () =>
-  `<section class="card lvav">${ic('shield-check')}<div class="st12"><h2>Antes de ver o ranking</h2><p>O ranking mostra o seu <b>nome e a sua pontuação</b> para quem participa do seu onboarding e para quem cuida dele. O e-mail não aparece.</p><ul><li><b>Para quê:</b> acompanhar a integração da turma e a gamificação.</li><li><b>Base legal:</b> legítimo interesse da Fluxo.</li><li><b>Quando o onboarding termina:</b> pontos e posição ficam só com os admins, e o nome é anonimizado 1 ano depois.</li></ul><div>${bt('Entendi, ver o ranking', 'lv-ciente', '', 'eye')}</div></div></section>`;
+  `<section class="card lvav">${ic('shield-check')}<div class="st12"><h2>Antes de ver o ranking</h2><p>O ranking mostra o seu <b>nome e a sua pontuação</b> para quem participa do seu onboarding e para quem cuida dele. O e-mail não aparece.</p><ul><li><b>Para quê:</b> acompanhar a integração da turma e a gamificação.</li></ul><div>${bt('Entendi, ver o ranking', 'lv-ciente', '', 'eye')}</div></div></section>`;
 const lvPodio = (ord, f) =>
   `<section class="card"><header><h2>${f ? 'Pódio do onboarding' : 'Destaques do onboarding'}</h2>${f ? bg('Fechado', 'ok', 'lock') : ''}<span class="end sm t2">${f ? `Fechado por ${per(f.por).n} em ${f.quando}` : 'Posição de agora, ainda sem conferência'}</span></header><div class="stp">${[1, 0, 2].map((i) => (!ord[i] ? '<div></div>' : `<div>${av(ord[i], 'u u-' + per(ord[i]).c)}<p class="b" style="margin-top:6px">${per(ord[i]).n}</p><p class="sm t2">${lvPts(ord[i])} pontos</p><div style="height:${[190, 130, 96][i]}px;background:${['#fc4e03', '#fcb07b', 'var(--subtle)'][i]};color:${i === 2 ? 'var(--ink)' : '#101820'}">${i + 1}º</div></div>`)).join('')}</div></section>`;
 const lvRankBloco = () => {
@@ -760,7 +760,7 @@ const lvRankBloco = () => {
     )
     .join(
       '',
-    )}</section></div><section class="card"><header><h2>Ranking completo</h2><span class="end sm t2">${CAMP.n}. Só nome e pontos.</span></header><ol class="st8">${R.map((r) => `<li class="rk u-${per(r.k).c}" style="--brand-soft:var(--cs)"><i style="width:${(r.p / mx) * 100}%"></i><b style="width:32px">${pos(r.pos)}</b>${av(r.k, 'x u')}<span class="${r.k === ME ? 'b' : ''}">${per(r.k).n}${r.k === ME ? ' (você)' : ''}</span>${R.filter((x) => x.pos === r.pos).length > 1 ? bg('Empate', 'in') : ''}<span class="end num">${r.p} pontos</span></li>`).join('')}</ol></section><p class="sm t2">Estes pontos são só do onboarding e não se misturam com o <a class="lk" href="#ranking">Reconhecimento</a> da plataforma.</p></div>`;
+    )}</section></div><section class="card"><header><h2>Ranking completo</h2><span class="end sm t2">${CAMP.n}. Só nome e pontos.</span></header><ol class="st8">${R.map((r) => `<li class="rk u-${per(r.k).c}" style="--brand-soft:var(--cs)"><i style="width:${(r.p / mx) * 100}%"></i><b style="width:32px">${pos(r.pos)}</b>${av(r.k, 'x u')}<span class="${r.k === ME ? 'b' : ''}">${per(r.k).n}${r.k === ME ? ' (você)' : ''}</span>${R.filter((x) => x.pos === r.pos).length > 1 ? bg('Empate', 'in') : ''}<span class="end num">${r.p} pontos</span></li>`).join('')}</ol></section></div>`;
 };
 // Progresso no topo da gamificação, com atalhos para o ranking e as tarefas
 const lvProg = () => {
@@ -792,7 +792,7 @@ const lvConfTab = () => {
   )}</section>
   ${
     !P0 && emp
-      ? `<section class="card"><header><h2>Empate no pódio</h2></header>${alertBox(`${emp.g.map((r) => per(r.k).n).join(' e ')} empataram em ${pos(emp.g[0].pos)} lugar, e só ${pl(emp.vagas, 'pessoa recebe', 'pessoas recebem')} prêmio. A conferência decide.`, 'wa', 'info')}<div class="lvv">${Array.from(
+      ? `<section class="card"><header><h2>Empate no pódio</h2></header>${alertBox(`${emp.g.map((r) => per(r.k).n).join(' e ')} empataram em ${pos(emp.g[0].pos)} lugar, e só ${pl(emp.vagas, 'vaga resta', 'vagas restam')} no pódio. A conferência decide.`, 'wa', 'info')}<div class="lvv">${Array.from(
           { length: emp.vagas },
           (_, i) =>
             field(
@@ -800,7 +800,7 @@ const lvConfTab = () => {
               `Quem fica com o ${pos(emp.fora.length + 1 + i)} lugar`,
               sel(
                 'lv-d' + i,
-                'Quem recebe o prêmio',
+                'Quem fica neste lugar',
                 emp.g.map((r) => [r.k, per(r.k).n]),
                 emp.g[i].k,
               ),
@@ -835,7 +835,7 @@ const lvCampTab = () =>
       ),
       `<span class="row" style="gap:8px">${l.st === 'Encerrada' ? '' : bt('Editar', 'lv-camp:' + l.id, 'o p', 'pencil')}${l.st === 'Planejada' ? bt('Iniciar', 'lv-iniciar:' + l.id, 'p', 'play') : ''}</span>`,
     ]),
-  )}</section><p class="sm t2">Só há uma campanha ativa por vez. Quando a próxima começa, a anterior é encerrada e as pessoas dela perdem o acesso. Pontos e posição ficam só com os admins, e o nome é anonimizado 1 ano depois. Qualquer pessoa ativa pode ser responsável: basta o Admin atribuir aqui.</p>`;
+  )}</section><p class="sm t2">Só há uma campanha ativa por vez. Quando a próxima começa, a anterior é encerrada e as pessoas dela perdem o acesso.</p>`;
 
 V['campanha-onboarding'] = () => {
   const ed = campEdita(),
@@ -1064,7 +1064,7 @@ const campAcoes = (re) => ({
       resps = ativos.map(([k, p]) => [k, `${p.n}, ${p.cg} da ${p.c}`]);
     modal(
       l ? 'Editar campanha de onboarding' : 'Nova campanha de onboarding',
-      `<div class="st12">${l ? '' : alertBox('Os campos vêm do exemplo Onboarding 2026.2. Edite o nome e o período.', 'in', 'info')}${field('nl-n', 'Nome', `<input id="nl-n" type="text" value="${esc(m.n)}">`)}<div class="g2">${field('nl-i', 'Início', `<input id="nl-i" type="date" value="${iso(m.ini)}">`)}${field('nl-f', 'Fim', `<input id="nl-f" type="date" value="${iso(m.fim)}">`)}</div>${field('nl-r', 'Admin de onboarding geral (responsável)', sel('nl-r', 'Responsável', resps, l ? l.resp : CAMP.resp), 'Quem for escolhido ganha o acesso de edição desta campanha na hora.')}<div class="fd"><label for="nl-q">Trainees</label><input id="nl-q" type="search" placeholder="Buscar pessoa"><div class="lvpl" role="group" aria-label="Trainees">${lista}</div><span class="sm t2">Cada pessoa fica em uma campanha só.</span></div></div>`,
+      `<div class="st12">${field('nl-n', 'Nome', `<input id="nl-n" type="text" value="${esc(m.n)}">`)}<div class="g2">${field('nl-i', 'Início', `<input id="nl-i" type="date" value="${iso(m.ini)}">`)}${field('nl-f', 'Fim', `<input id="nl-f" type="date" value="${iso(m.fim)}">`)}</div>${field('nl-r', 'Admin de onboarding geral (responsável)', sel('nl-r', 'Responsável', resps, l ? l.resp : CAMP.resp), 'Quem for escolhido ganha o acesso de edição desta campanha na hora.')}<div class="fd"><label for="nl-q">Trainees</label><input id="nl-q" type="search" placeholder="Buscar pessoa"><div class="lvpl" role="group" aria-label="Trainees">${lista}</div><span class="sm t2">Cada pessoa fica em uma campanha só.</span></div></div>`,
       `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">${l ? 'Salvar campanha' : 'Criar campanha'}</button>`,
       {
         ok: () => {
@@ -1115,7 +1115,7 @@ const campAcoes = (re) => ({
       at = by(CAMPS, CAMP.id);
     ask(
       `Iniciar ${esc(c.n)}?`,
-      `${esc(at.n)} será encerrada: as ${pl(CAMP.ps.length, 'pessoa', 'pessoas')} dela perdem o acesso, e pontos e posição ficam só com os admins. ${esc(c.n)} começa com ${pl(campPs(c).length, 'pessoa', 'pessoas')}, as mesmas tarefas de onboarding e pontos, e o cronograma vazio. As entregas começam do zero, porque dependem dos encontros novos.`,
+      `${esc(at.n)} será encerrada: as ${pl(CAMP.ps.length, 'pessoa', 'pessoas')} dela perdem o acesso. ${esc(c.n)} começa com ${pl(campPs(c).length, 'pessoa', 'pessoas')}, as mesmas tarefas de onboarding e pontos, e o cronograma vazio. As entregas começam do zero, porque dependem dos encontros novos.`,
       'Iniciar campanha',
       () => {
         Object.assign(at, {
