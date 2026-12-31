@@ -435,10 +435,10 @@ const lvCron = () => {
     ed = campEdita();
   const hoje = L.filter((e) => e.d === HOJE);
   return `${ed ? `<div class="flt"><span class="end">${bt('Novo encontro', 'lv-ev-ed:novo', '', 'plus')}</span></div>` : ''}
-  ${hoje.map((e) => `<section class="card lvhj" aria-label="Encontro de hoje">${ic('calendar')}<div class="gr"><p class="lvhj-k">HOJE, ${dsem(e.d).toUpperCase()} ÀS ${e.h}</p><h2>${esc(e.t)}</h2><p>${e.m === 'R' ? 'Remoto, pelo Google Meet' : esc(e.loc)}</p></div>${bt('Ver detalhes', 'lv-ev:' + e.id, 'p', 'arrow-right')}</section>`).join('')}
+  ${hoje.length ? `<section class="card lvhj" aria-label="Encontro de hoje"><header><h2>Hoje</h2>${bg(pl(hoje.length, 'encontro', 'encontros'), 'wa', 'calendar')}</header>${hoje.map(evRow).join('')}</section>` : ''}
   <section class="card flush lvcal">${grade(mes)}<p class="lvlg"><span><i class="pas"></i>Já aconteceu</span><span><i class="hoje"></i>Hoje</span><span><i class="fut"></i>Ainda vai acontecer</span></p></section>
   <div class="g2"><section class="card"><header><h2>Ainda vão acontecer</h2></header>${
-    L.filter((e) => e.d >= HOJE)
+    L.filter((e) => e.d > HOJE)
       .map(evRow)
       .join('') || '<p class="t2">Nenhum encontro marcado.</p>'
   }</section>
@@ -461,7 +461,7 @@ const lvEvento = (id) => {
   const ed = campEdita();
   modal(
     esc(e.t),
-    `<div class="st12"><p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p>${lvEvFix(e.id)}</div>`,
+    `<div class="st12">${e.d === HOJE ? alertBox(`<b>Este encontro é hoje, às ${e.h}.</b>`, 'wa', 'calendar') : ''}<p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p>${lvEvFix(e.id)}</div>`,
     `${ed ? `${bt('Remover', 'lv-ev-rm:' + id, 'o d', 'trash-2')}${bt('Editar', 'lv-ev-ed:' + id, 'o', 'pencil')}` : ''}${bt('Fechar', 'close')}`,
     { foc: 'footer .bt:last-child' },
   );

@@ -417,27 +417,14 @@ input[type='time'] {
   padding: 16px 24px;
 }
 
-/* Encontro de hoje em destaque, no topo do cronograma */
-.lvhj {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background: #fddd0f;
-  color: #101820;
+/* Seção Hoje, no topo do cronograma */
+.card.lvhj:has(> header):not(.flush) {
+  background: var(--wa-bg);
   border: 2px solid #101820;
+  padding: 20px 24px;
 }
-.lvhj .ic {
-  width: 32px;
-  height: 32px;
-  flex: none;
-}
-.lvhj h2 {
-  font-size: 24px;
-}
-.lvhj-k {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+.card.lvhj .li:last-child {
+  border-bottom: 0;
 }
 .lve.hoje {
   outline: 2px solid #101820;
