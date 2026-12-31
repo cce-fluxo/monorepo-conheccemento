@@ -724,7 +724,7 @@ const MAPA = [
       ['Quem sabe o quê', 'especialistas', 2],
       ['Reconhecimento', 'ranking', 2],
       ['Trilhas de cursos', 'onboarding', 2],
-      ['Onboarding: cronograma e gamificação', 'campanha-onboarding', 1],
+      ['Onboarding: cronograma, entregas e tarefas', 'campanha-onboarding', 1],
       ['Mapa do conhecimento', 'grafo', 3],
       ['Assistente', 'assistente', 3],
       ['Modo apresentação', 'apresentar-escopo-aberto', 3],
