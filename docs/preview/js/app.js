@@ -875,6 +875,7 @@
     tab: ([k, v]) => {
       S.page[k] = v;
       re();
+      if (k === 'lv' && v === 'fix') campAterrissa();
       $(`[role=tab][aria-selected=true]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     },
     bclear: () => {
