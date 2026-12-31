@@ -2,6 +2,7 @@
 /* Amarelo do que é de hoje: encontro, aviso, calendário e entregas pendentes */
 :root {
   --hoje: #fddd0f;
+  --hoje-bg: #fff8d6;
 }
 input[type='time'] {
   width: 100%;
@@ -311,7 +312,7 @@ input[type='time'] {
   box-shadow: inset 4px 0 0 #d93a2f;
 }
 .lve.hoje {
-  background: var(--wa-bg);
+  background: var(--hoje-bg);
   color: #101820;
   box-shadow: inset 6px 0 0 var(--hoje);
 }
@@ -392,7 +393,7 @@ input[type='time'] {
   box-shadow: inset 4px 0 0 #d93a2f;
 }
 .lvf.pe {
-  background: var(--wa-bg);
+  background: var(--hoje-bg);
   box-shadow: inset 4px 0 0 var(--hoje);
 }
 .lvf.en {
@@ -424,7 +425,7 @@ input[type='time'] {
 
 /* Seção Hoje, no topo do cronograma */
 .card.lvhj:has(> header):not(.flush) {
-  background: var(--wa-bg);
+  background: var(--hoje-bg);
   color: #101820;
   box-shadow: inset 8px 0 0 var(--hoje);
   padding: 20px 24px 20px 32px;
@@ -455,7 +456,7 @@ input[type='time'] {
 
 /* Aviso de hoje no pop-up do encontro */
 .al.hoje {
-  background: var(--wa-bg);
+  background: var(--hoje-bg);
   color: #101820;
   box-shadow: inset 8px 0 0 var(--hoje);
 }
@@ -475,7 +476,7 @@ input[type='time'] {
 }
 .card.lvsum.pe {
   border-left-color: var(--hoje);
-  background: var(--wa-bg);
+  background: var(--hoje-bg);
 }
 .card.lvsum.en {
   border-left-color: #1a9e5c;
