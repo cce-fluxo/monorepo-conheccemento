@@ -435,7 +435,7 @@ const lvCron = () => {
     ed = campEdita();
   const hoje = L.filter((e) => e.d === HOJE);
   return `${ed ? `<div class="flt"><span class="end">${bt('Novo encontro', 'lv-ev-ed:novo', '', 'plus')}</span></div>` : ''}
-  ${hoje.length ? `<section class="card lvhj" aria-label="Encontro de hoje"><header><h2>Hoje</h2>${bg(pl(hoje.length, 'encontro', 'encontros'), 'wa', 'calendar')}</header>${hoje.map(evRow).join('')}</section>` : ''}
+  ${hoje.length ? `<section class="card lvhj" aria-label="Encontro de hoje"><header><h2>Hoje</h2>${bg(pl(hoje.length, 'encontro', 'encontros'), 'wa', 'calendar')}</header>${hoje.map((e) => `<div class="lvhj-e">${ic('calendar')}<div class="gr"><p class="lvhj-k">${dsem(e.d).toUpperCase()} ÀS ${e.h}</p><h3>${esc(e.t)}</h3><p>${e.m === 'R' ? 'Remoto, pelo Google Meet' : esc(e.loc)}</p></div>${e.d === HOJE && e.rec ? bg('Gravação', 'ok', 'video') : ''}${bt('Ver detalhes', 'lv-ev:' + e.id, 'p', 'arrow-right')}</div>`).join('')}</section>` : ''}
   <section class="card flush lvcal">${grade(mes)}<p class="lvlg"><span><i class="pas"></i>Já aconteceu</span><span><i class="hoje"></i>Hoje</span><span><i class="fut"></i>Ainda vai acontecer</span></p></section>
   <div class="g2"><section class="card"><header><h2>Ainda vão acontecer</h2></header>${
     L.filter((e) => e.d > HOJE)

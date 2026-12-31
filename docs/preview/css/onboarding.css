@@ -419,12 +419,37 @@ input[type='time'] {
 
 /* Seção Hoje, no topo do cronograma */
 .card.lvhj:has(> header):not(.flush) {
-  background: var(--wa-bg);
+  background: #fddd0f;
+  color: #101820;
   border: 2px solid #101820;
   padding: 20px 24px;
 }
-.card.lvhj .li:last-child {
-  border-bottom: 0;
+.card.lvhj > header {
+  border-bottom-color: #101820;
+}
+.card.lvhj > header .bg {
+  background: #101820;
+  color: #fddd0f;
+}
+.lvhj-e {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+}
+.lvhj-e > .ic {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.lvhj-e h3 {
+  font: 800 24px/1.1 var(--disp);
+  text-transform: uppercase;
+}
+.lvhj-k {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
 }
 .lve.hoje {
   outline: 2px solid #101820;
