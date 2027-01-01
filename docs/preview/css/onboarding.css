@@ -5,6 +5,16 @@
   --hoje-bg: #fff8d6;
   --lar: #fc4e03;
   --lar-bg: #ffeadd;
+  /* verde de QAB e vermelho de MNP */
+  --ob-ok: #0f766e;
+  --ob-ok-lt: #ccfbf1;
+  --ob-er: #e00000;
+  --ob-er-lt: #ffe5e2;
+  --ob-on: #f9fbff;
+}
+.dark {
+  --ob-ok-lt: #2dd4bf;
+  --ob-er-lt: #ff8f8a;
 }
 input[type='time'] {
   width: 100%;
@@ -309,9 +319,9 @@ input[type='time'] {
 
 /* Encontros no tempo: já aconteceu (vermelho), hoje (amarelo) e ainda vai acontecer (verde) */
 .lve.pas {
-  background: var(--er-bg);
-  color: var(--er);
-  box-shadow: inset 4px 0 0 #d93a2f;
+  background: var(--ob-er);
+  color: var(--ob-on);
+  box-shadow: inset 4px 0 0 var(--ob-er-lt);
 }
 .lve.hoje {
   background: var(--hoje);
@@ -319,16 +329,16 @@ input[type='time'] {
   box-shadow: inset 6px 0 0 var(--hoje-bg);
 }
 .lve.fut {
-  background: var(--ok-bg);
-  color: var(--ok);
-  box-shadow: inset 4px 0 0 #1a9e5c;
+  background: var(--ob-ok);
+  color: var(--ob-on);
+  box-shadow: inset 4px 0 0 var(--ob-ok-lt);
 }
 .lvdt.pas {
-  background: var(--er-bg);
-  color: var(--er);
+  background: var(--ob-er);
+  color: var(--ob-on);
 }
 .lvdt.pas small {
-  color: var(--er);
+  color: var(--ob-on);
 }
 .lvdt.hoje {
   background: var(--hoje);
@@ -338,11 +348,11 @@ input[type='time'] {
   color: #101820;
 }
 .lvdt.fut {
-  background: var(--ok-bg);
-  color: var(--ok);
+  background: var(--ob-ok);
+  color: var(--ob-on);
 }
 .lvdt.fut small {
-  color: var(--ok);
+  color: var(--ob-on);
 }
 .lvlg {
   display: flex;
@@ -365,13 +375,13 @@ input[type='time'] {
   border-radius: 4px;
 }
 .lvlg .pas {
-  background: #d93a2f;
+  background: var(--ob-er);
 }
 .lvlg .hoje {
   background: var(--hoje);
 }
 .lvlg .fut {
-  background: #1a9e5c;
+  background: var(--ob-ok);
 }
 .lvm {
   display: flex;
@@ -391,33 +401,58 @@ input[type='time'] {
 
 /* Entregas por situação: atrasada (vermelho), pendente (amarelo), entregue (verde) e em breve (cinza) */
 .lvf.at {
-  background: var(--er-bg);
-  box-shadow: inset 4px 0 0 #d93a2f;
+  background: var(--ob-er);
+  box-shadow: inset 4px 0 0 var(--ob-er-lt);
 }
 .lvf.pe {
   background: var(--hoje);
-  color: #101820;
   box-shadow: inset 4px 0 0 var(--hoje-bg);
 }
-.lvf.pe .t2 {
-  color: #101820;
-}
 .lvf.en {
-  background: var(--ok-bg);
-  box-shadow: inset 4px 0 0 #1a9e5c;
+  background: var(--ob-ok);
+  box-shadow: inset 4px 0 0 var(--ob-ok-lt);
+}
+/* Detalhes (texto, ícones e links): branco no vermelho e no verde, preto no amarelo. Botões seguem o padrão. */
+.lvf.at,
+.lvf.at .t2,
+.lvf.at .lvq,
+.lvf.at .lvm,
+.lvf.at .lvb,
+.lvf.at .lk,
+.lvf.at .sm,
+.lvf.at .ib,
+.lvf.en,
+.lvf.en .t2,
+.lvf.en .lvq,
+.lvf.en .lvm,
+.lvf.en .lvb,
+.lvf.en .lk,
+.lvf.en .sm,
+.lvf.en .ib {
+  color: var(--ob-on);
+}
+.lvf.pe,
+.lvf.pe .t2,
+.lvf.pe .lvq,
+.lvf.pe .lvm,
+.lvf.pe .lvb,
+.lvf.pe .lk,
+.lvf.pe .sm,
+.lvf.pe .ib {
+  color: #101820;
 }
 .lvf.fu {
   background: var(--subtle);
   box-shadow: inset 4px 0 0 var(--line2);
 }
 .lvlg .at {
-  background: #d93a2f;
+  background: var(--ob-er);
 }
 .lvlg .pe {
   background: var(--hoje);
 }
 .lvlg .en {
-  background: #1a9e5c;
+  background: var(--ob-ok);
 }
 .lvlg .fu {
   background: var(--line2);
@@ -483,8 +518,9 @@ input[type='time'] {
   color: #101820;
 }
 .card.lvsum.en {
-  border-left-color: #1a9e5c;
-  background: var(--ok-bg);
+  border-left-color: var(--ob-ok-lt);
+  background: var(--ob-ok);
+  color: var(--ob-on);
 }
 .card.lvsum .b {
   font-size: 20px;
@@ -505,13 +541,13 @@ input[type='time'] {
   background: var(--line2);
 }
 .lvgh .at {
-  background: #d93a2f;
+  background: var(--ob-er);
 }
 .lvgh .pe {
   background: var(--hoje);
 }
 .lvgh .en {
-  background: #1a9e5c;
+  background: var(--ob-ok);
 }
 .lvfx .lvf.mini {
   padding: 10px 24px;
@@ -521,4 +557,10 @@ input[type='time'] {
 }
 .lvfp {
   padding: 0 24px 12px;
+}
+
+/* Selo de gravação: verde de QAB, sem borda */
+.bg.ok.gv {
+  background: var(--ob-ok);
+  color: var(--ob-on);
 }
