@@ -57,7 +57,7 @@ favoritos, comentários, restauração de versões e verificação pública do c
   próxima (então o trainee perde o acesso). O ranking mostra nome e pontuação da própria leva, com
   aviso de privacidade. O trainee marca as tarefas sem validação prévia, e só no fim o Admin de
   onboarding geral confere e fecha o pódio (3 primeiros), com log de auditoria. A gamificação existe
-  só no onboarding geral. Cada encontro pode ter entregas (o trainee envia um link, sem pontos) e uma
+  só no onboarding geral. Cada encontro pode ter entregas, individuais ou em grupo (o trainee envia um link, sem pontos) e uma
   lista de presença: na 3ª falta não justificada o trainee perde pontos uma vez, com aviso, e a
   pontuação nunca fica abaixo de zero. O sino (sem e-mail) avisa o trainee do encontro, das entregas
   pendentes e, só na 3ª falta, do desconto, e o Admin de onboarding geral dos envios; não há aviso de gamificação.
@@ -100,5 +100,5 @@ retenção do onboarding, inclusive presença e faltas, com o Encarregado).
 Pendentes para depois: **D5** (o que migra do acervo antes do piloto), **D12** (duração e conteúdo
 da trilha de cursos de onboarding), **D13** (conferência do doc gerado por IA, recomendação: segue a
 regra de aprovação) e **D18** (estrutura e permissões do onboarding técnico). D1, D3, D4, D6, D7, D8,
-D9, D14, D16, D17, D21 e D22 já estão decididas no PRD. A D19 (entregas de capacitação) está decidida no
+D9, D14, D16, D17, D21, D22 e D23 já estão decididas no PRD. A D19 (entregas de capacitação) está decidida no
 protótipo e falta confirmar com o responsável.
