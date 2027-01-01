@@ -501,6 +501,16 @@ input[type='time'] {
   color: #101820;
 }
 
+/* Aviso laranja da marca, com corpo forte e borda clara */
+.al.lar {
+  background: var(--lar);
+  color: #101820 !important;
+  box-shadow: inset 8px 0 0 var(--lar-bg);
+}
+.al.lar .ic {
+  color: #101820;
+}
+
 /* Chamada: o nome e as faltas à esquerda, a escolha com largura fixa à direita */
 .lvch .li select {
   flex: none;

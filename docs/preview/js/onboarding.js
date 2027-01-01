@@ -858,7 +858,7 @@ const lvPres = () => {
       lvDesc(k)
         ? bg(
             `Aplicado, ${lvPerdeu(k)} ${lvPerdeu(k) === 1 ? 'ponto' : 'pontos'}`,
-            'er',
+            'lar',
             'circle-alert',
           )
         : '—',
@@ -960,7 +960,7 @@ const lvConfTab = () => {
     emp = lvEmpate(),
     tudo = CAMP.ps.every((k) => CAMP.conf.has(k)),
     P0 = CAMP.podio;
-  return `${P0 ? lvPodio(P0.ord, P0) : ''}<section class="card"><header><h2>Conferência das marcações</h2>${P0 ? '' : bg(`${CAMP.conf.size} de ${CAMP.ps.length} conferidas`, tudo ? 'ok' : 'wa')}</header>${table(
+  return `${P0 ? lvPodio(P0.ord, P0) : ''}<section class="card"><header><h2>Conferência das marcações</h2>${P0 ? '' : bg(`${CAMP.conf.size} de ${CAMP.ps.length} conferidas`, tudo ? 'ok' : 'lar')}</header>${table(
     'Conferência por pessoa',
     [
       ['Pessoa'],
@@ -977,13 +977,13 @@ const lvConfTab = () => {
       lvFaltas(r.k),
       r.p,
       pos(r.pos),
-      CAMP.conf.has(r.k) ? bg('Conferida', 'ok', 'check') : bg('A conferir', 'wa', 'clock'),
+      CAMP.conf.has(r.k) ? bg('Conferida', 'ok', 'check') : bg('A conferir', 'lar', 'clock'),
       P0 ? '' : bt('Conferir', 'lv-conf:' + esc(r.k), 'o p'),
     ]),
   )}</section>
   ${
     !P0 && emp
-      ? `<section class="card"><header><h2>Empate no pódio</h2></header>${alertBox(`${emp.g.map((r) => per(r.k).n).join(' e ')} empataram em ${pos(emp.g[0].pos)} lugar, e só ${pl(emp.vagas, 'vaga resta', 'vagas restam')} no pódio. A conferência decide.`, 'wa', 'info')}<div class="lvv">${Array.from(
+      ? `<section class="card"><header><h2>Empate no pódio</h2></header>${alertBox(`${emp.g.map((r) => per(r.k).n).join(' e ')} empataram em ${pos(emp.g[0].pos)} lugar, e só ${pl(emp.vagas, 'vaga resta', 'vagas restam')} no pódio. A conferência decide.`, 'lar', 'info')}<div class="lvv">${Array.from(
           { length: emp.vagas },
           (_, i) =>
             field(
