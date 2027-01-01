@@ -893,7 +893,7 @@ const lvChamada = (id, re) => {
   if (!P0.length) return toast('Vincule as pessoas ao onboarding antes da chamada.', null, 1);
   modal(
     `Chamada: ${esc(e.t)}`,
-    `<div class="st12"><p class="t2">${dsem(e.d)}, ${dm(e.d)}, às ${e.h}. Só a falta não justificada conta para o desconto de pontos.</p>${P0.map(
+    `<div class="st12 lvch"><p class="t2">${dsem(e.d)}, ${dm(e.d)}, às ${e.h}. Só a falta não justificada conta para o desconto de pontos.</p>${P0.map(
       (k) =>
         `<div class="li">${av(k, 'u u-' + per(k).c)}<span class="gr"><b>${esc(per(k).n)}</b><span class="sm t2" style="display:block">${pl(lvFaltas(k), 'falta', 'faltas')} até agora</span></span>${sel(
           idCh(k),
@@ -1058,7 +1058,7 @@ V['campanha-onboarding'] = () => {
       ['fix', 'Entregas'],
       ['pres', 'Presença'],
       ['gam', 'Gamificação'],
-      ...(ed ? [['conf', 'Conferência e pódio']] : []),
+      ...(ed ? [['conf', 'Conferência']] : []),
       ...(S.role === 'admin' ? [['camp', 'Campanhas']] : []),
     ],
     t = abas.some((a) => a[0] === tab) ? tab : 'cron';
@@ -1091,7 +1091,7 @@ const lvAvisoDesc = () => {
   setTimeout(() =>
     modal(
       'Sua pontuação foi descontada',
-      `<div class="st12">${alertBox(`<b>${lvPerdeu(ME) ? `Você perdeu ${pl(lvPerdeu(ME), 'ponto', 'pontos')} por faltas nos encontros.` : 'O desconto por faltas foi aplicado, mas você ainda não tinha pontos para perder.'}</b>`, 'wa', 'circle-alert')}<p>Você chegou à 3ª falta não justificada. Presença nos encontros é uma obrigação, e novas faltas podem levar a medidas mais sérias.</p></div>`,
+      `<div class="st12">${alertBox(`<b>${lvPerdeu(ME) ? `Você perdeu ${pl(lvPerdeu(ME), 'ponto', 'pontos')} por faltas nos encontros.` : 'O desconto por faltas foi aplicado, mas você ainda não tinha pontos para perder.'}</b>`, 'pun', 'circle-alert')}<p>Você chegou à 3ª falta não justificada. Presença nos encontros é uma obrigação, e novas faltas podem levar a medidas mais sérias.</p></div>`,
       '<button class="bt" value="ok">Ciente</button>',
       {
         ok: () => {
