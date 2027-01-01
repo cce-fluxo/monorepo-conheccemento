@@ -841,21 +841,14 @@ const lvEntsAdmin = (id) => {
 
 // Presença: o Admin de onboarding geral faz a chamada de cada encontro, a partir do dia dele.
 // P presente, F falta, J falta justificada; só a F conta para o desconto de pontos.
-const PRS = {
-    P: ['Presente', 'ok', 'check'],
-    F: ['Falta', 'er', 'user-x'],
-    J: ['Falta justificada', 'in', 'user-check'],
-  },
-  presBg = (s) =>
-    s ? bg(PRS[s][0], PRS[s][1], PRS[s][2]) : bg('Chamada ainda não feita', '', 'clock'),
-  feitos = () => evs().filter((e) => e.d <= HOJE),
+const feitos = () => evs().filter((e) => e.d <= HOJE),
   idCh = (k) => 'ch-' + k.replace(/\W/g, '_');
 const lvPresLinha = (e, dir) =>
   `<div class="li"><span class="lvdt"><b>${e.d.slice(8)}</b><small>${MES[+e.d.slice(5, 7) - 1].slice(0, 3)}</small></span><span class="gr"><button type="button" class="lvb tt" data-a="lv-ev:${e.id}">${esc(e.t)}</button><span class="sm t2" style="display:block">${dsem(e.d)}, ${e.h}</span></span>${dir}</div>`;
 const lvPres = () => {
   const L = feitos().reverse();
   const P0 = [...CAMP.ps].sort((a, b) => per(a).n.localeCompare(per(b).n));
-  return `<div class="st16"><section class="card"><header><h2>Desconto por faltas</h2></header><div class="lvv">${field('lv-dv', 'Pontos descontados na 3ª falta não justificada', `<input id="lv-dv" type="number" min="0" max="100" value="${CAMP.desc}">`)}${bt('Salvar valor', 'lv-desc', '')}</div><p class="sm t2" style="margin-top:12px">O desconto vale uma vez, na 3ª falta não justificada, e a pontuação nunca fica abaixo de zero. Se o valor mudar, os pontos são recalculados e a mudança fica registrada.</p></section><section class="card"><header><h2>Encontros</h2></header>${L.map((e) => lvPresLinha(e, `${CAMP.pres[e.id] ? bg(`${pl(CAMP.ps.filter((k) => CAMP.pres[e.id][k] === 'F').length, 'falta', 'faltas')}`, 'in') : bg('Chamada pendente', 'wa', 'clock')}${bt(CAMP.pres[e.id] ? 'Corrigir a chamada' : 'Fazer a chamada', 'lv-ch:' + e.id, 'o p', 'user-check')}`)).join('') || '<p class="t2">Nenhum encontro aconteceu ainda.</p>'}</section><section class="card flush"><header><h2>Faltas da turma</h2></header>${table(
+  return `<div class="st16"><section class="card"><header><h2>Desconto por faltas</h2></header><div class="lvv">${field('lv-dv', 'Pontos descontados na 3ª falta não justificada', `<input id="lv-dv" type="number" min="0" max="100" value="${CAMP.desc}">`)}${bt('Salvar valor', 'lv-desc', '')}</div><p class="sm t2" style="margin-top:12px">O desconto vale uma vez, na 3ª falta não justificada, e a pontuação nunca fica abaixo de zero. Se o valor mudar, os pontos são recalculados e a mudança fica registrada.</p></section><section class="card"><header><h2>Encontros</h2></header>${L.map((e) => lvPresLinha(e, `${CAMP.pres[e.id] ? bg(`${pl(CAMP.ps.filter((k) => CAMP.pres[e.id][k] === 'F').length, 'falta', 'faltas')}`, 'in') : bg('Chamada pendente', 'lar', 'clock')}${bt(CAMP.pres[e.id] ? 'Corrigir a chamada' : 'Fazer a chamada', 'lv-ch:' + e.id, 'o p', 'user-check')}`)).join('') || '<p class="t2">Nenhum encontro aconteceu ainda.</p>'}</section><section class="card flush"><header><h2>Faltas da turma</h2></header>${table(
     'Faltas da turma',
     [['Pessoa'], ['Faltas', 'num'], ['Justificadas', 'num'], ['Desconto']],
     P0.map((k) => [
