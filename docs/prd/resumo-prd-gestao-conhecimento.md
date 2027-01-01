@@ -59,8 +59,8 @@ favoritos, comentários, restauração de versões e verificação pública do c
   onboarding geral confere e fecha o pódio (3 primeiros), com log de auditoria. A gamificação existe
   só no onboarding geral. Cada encontro pode ter entregas (o trainee envia um link, sem pontos) e uma
   lista de presença: na 3ª falta não justificada o trainee perde pontos uma vez, com aviso, e a
-  pontuação nunca fica abaixo de zero. O sino avisa o trainee do próximo encontro e das entregas
-  pendentes; não há aviso de gamificação.
+  pontuação nunca fica abaixo de zero. O sino (sem e-mail) avisa o trainee do encontro, das entregas
+  pendentes, da falta e do desconto, e o Admin de onboarding geral dos envios; não há aviso de gamificação.
 - Toda doc nova só é publicada após aprovação do líder da Coordenação responsável ou do Admin.
 - Conteúdo tem uma Coordenação responsável e pode ter outras relacionadas.
 - Conteúdo restrito não aparece na busca, em listas nem por URL direta sem vínculo.
@@ -95,11 +95,10 @@ Bloqueiam o desenvolvimento da Fase 1:
 - **D11:** quem desenvolve, com qual tecnologia e prazo (comparar construir do zero com adaptar ferramenta pronta).
 
 Pendentes: **D15** (prazo da primeira entrega, com o responsável), **D20** (base legal e prazos de
-retenção do onboarding, inclusive presença e faltas, com o Encarregado) e **D22** (quais eventos geram
-aviso no onboarding e se há e-mail).
+retenção do onboarding, inclusive presença e faltas, com o Encarregado).
 
 Pendentes para depois: **D5** (o que migra do acervo antes do piloto), **D12** (duração e conteúdo
 da trilha de cursos de onboarding), **D13** (conferência do doc gerado por IA, recomendação: segue a
 regra de aprovação) e **D18** (estrutura e permissões do onboarding técnico). D1, D3, D4, D6, D7, D8,
-D9, D14, D16, D17 e D21 já estão decididas no PRD. A D19 (entregas de capacitação) está decidida no
+D9, D14, D16, D17, D21 e D22 já estão decididas no PRD. A D19 (entregas de capacitação) está decidida no
 protótipo e falta confirmar com o responsável.
