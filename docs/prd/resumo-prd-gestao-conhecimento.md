@@ -59,8 +59,8 @@ favoritos, comentários, restauração de versões e verificação pública do c
   onboarding geral confere e fecha o pódio (3 primeiros), com log de auditoria. A gamificação existe
   só no onboarding geral. Cada encontro pode ter entregas (o trainee envia um link, sem pontos) e uma
   lista de presença: na 3ª falta não justificada o trainee perde pontos uma vez, com aviso, e a
-  pontuação nunca fica abaixo de zero. O sino avisa o trainee do próximo encontro e das tarefas que
-  faltam, e o Admin de onboarding geral das marcações da turma.
+  pontuação nunca fica abaixo de zero. O sino avisa o trainee do próximo encontro e das entregas
+  pendentes; não há aviso de gamificação.
 - Toda doc nova só é publicada após aprovação do líder da Coordenação responsável ou do Admin.
 - Conteúdo tem uma Coordenação responsável e pode ter outras relacionadas.
 - Conteúdo restrito não aparece na busca, em listas nem por URL direta sem vínculo.
