@@ -60,7 +60,7 @@ favoritos, comentários, restauração de versões e verificação pública do c
   só no onboarding geral. Cada encontro pode ter entregas (o trainee envia um link, sem pontos) e uma
   lista de presença: na 3ª falta não justificada o trainee perde pontos uma vez, com aviso, e a
   pontuação nunca fica abaixo de zero. O sino (sem e-mail) avisa o trainee do encontro, das entregas
-  pendentes, da falta e do desconto, e o Admin de onboarding geral dos envios; não há aviso de gamificação.
+  pendentes e, só na 3ª falta, do desconto, e o Admin de onboarding geral dos envios; não há aviso de gamificação.
 - Toda doc nova só é publicada após aprovação do líder da Coordenação responsável ou do Admin.
 - Conteúdo tem uma Coordenação responsável e pode ter outras relacionadas.
 - Conteúdo restrito não aparece na busca, em listas nem por URL direta sem vínculo.
