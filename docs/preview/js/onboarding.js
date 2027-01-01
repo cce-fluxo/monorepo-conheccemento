@@ -984,10 +984,19 @@ const lvConfTab = () => {
     P0 = CAMP.podio;
   return `${P0 ? lvPodio(P0.ord, P0) : ''}<section class="card"><header><h2>Conferência das marcações</h2>${P0 ? '' : bg(`${CAMP.conf.size} de ${CAMP.ps.length} conferidas`, tudo ? 'ok' : 'wa')}</header>${table(
     'Conferência por pessoa',
-    [['Pessoa'], ['Tarefas', 'num'], ['Pontos', 'num'], ['Posição'], ['Situação'], ['']],
+    [
+      ['Pessoa'],
+      ['Tarefas', 'num'],
+      ['Faltas', 'num'],
+      ['Pontos', 'num'],
+      ['Posição'],
+      ['Situação'],
+      [''],
+    ],
     R.map((r) => [
       `<div class="row">${av(r.k, 'x')}${per(r.k).n}</div>`,
       `${tarFeitas(r.k).length} de ${CAMP.tar.length}`,
+      lvFaltas(r.k),
       r.p,
       pos(r.pos),
       CAMP.conf.has(r.k) ? bg('Conferida', 'ok', 'check') : bg('A conferir', 'wa', 'clock'),
@@ -1258,7 +1267,7 @@ const campAcoes = (re) => ({
   'lv-conf': ([k]) =>
     modal(
       `Conferir ${esc(per(k).n)}`,
-      `<p class="t2" style="margin-bottom:12px">${tarFeitas(k).length} de ${CAMP.tar.length} tarefas marcadas, ${lvPts(k)} pontos.</p>${
+      `<p class="t2" style="margin-bottom:12px">${tarFeitas(k).length} de ${CAMP.tar.length} tarefas marcadas, ${lvPts(k)} pontos${lvPerdeu(k) ? ` (${lvGanhos(k)} das tarefas, menos ${lvPerdeu(k)} pelas ${lvFaltas(k)} faltas)` : ''}.</p>${
         tarFeitas(k)
           .map(
             (t) =>
