@@ -591,7 +591,7 @@ const lvTar = () => {
     ? `<div class="flt"><span class="end">${bt('Nova tarefa', 'lv-t-ed:nova', '', 'plus')}</span></div><section class="card"><header><h2>Pontos por nível</h2></header><div class="lvv">${['F', 'M', 'D'].map((n) => field('lv-v' + n, NIV[n], `<input id="lv-v${n}" type="number" min="1" max="100" value="${CAMP.val[n]}">`)).join('')}${bt('Salvar valores', 'lv-val', '')}</div><p class="sm t2" style="margin-top:12px">Se o valor mudar, os pontos já ganhos são recalculados e a mudança fica registrada.</p></section>`
     : '';
   const filtro = `<div class="flt">${ordem}</div>`;
-  return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${filtro}<section class="card"><header><h2>${ed ? 'Tarefas do onboarding' : 'Suas tarefas'}</h2>${ed ? '' : `<span class="end sm t2">${CAMP.tar.length - pend} de ${CAMP.tar.length} concluídas</span>`}</header>${L.map((t) => lvTarefa(t, ed)).join('') || '<p class="t2">Nada por aqui ainda.</p>'}</section></div>`;
+  return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${filtro}<section class="card"><header><h2>${ed ? 'Tarefas' : 'Suas tarefas'}</h2>${ed ? '' : `<span class="end sm t2">${CAMP.tar.length - pend} de ${CAMP.tar.length} concluídas</span>`}</header>${L.map((t) => lvTarefa(t, ed)).join('') || '<p class="t2">Nada por aqui ainda.</p>'}</section></div>`;
 };
 const lvTarForm = (id, re) => {
   const t = by(CAMP.tar, id) || { t: '', n: 'F', d: '', h: '' };
@@ -975,7 +975,7 @@ const avisa = (k, txt) => {
 const lvAviso = () =>
   `<section class="card lvav">${ic('shield-check')}<div class="st12"><h2>Antes de ver o ranking</h2><p>O ranking mostra o seu <b>nome e a sua pontuação</b> para quem participa do seu onboarding e para quem cuida dele. O e-mail não aparece.</p><ul><li><b>Para quê:</b> acompanhar a integração da turma e a gamificação.</li></ul><div>${bt('Entendi, ver o ranking', 'lv-ciente', '', 'eye')}</div></div></section>`;
 const lvPodio = (ord, f) =>
-  `<section class="card"><header><h2>${f ? 'Pódio do onboarding' : 'Destaques'}</h2>${f ? bg('Fechado', 'ok', 'lock') : ''}<span class="end sm t2">${f ? `Fechado por ${per(f.por).n} em ${f.quando}` : 'Posição de agora, ainda sem conferência'}</span></header><div class="stp">${[1, 0, 2].map((i) => (!ord[i] ? '<div></div>' : `<div>${av(ord[i], 'u u-' + per(ord[i]).c)}<p class="b" style="margin-top:6px">${per(ord[i]).n}</p><p class="sm t2">${lvPts(ord[i])} pontos</p><div style="height:${[190, 130, 96][i]}px;background:${['#fc4e03', '#fcb07b', 'var(--subtle)'][i]};color:${i === 2 ? 'var(--ink)' : '#101820'}">${i + 1}º</div></div>`)).join('')}</div></section>`;
+  `<section class="card"><header><h2>${f ? 'Pódio' : 'Destaques'}</h2>${f ? bg('Fechado', 'ok', 'lock') : ''}<span class="end sm t2">${f ? `Fechado por ${per(f.por).n} em ${f.quando}` : 'Posição de agora, ainda sem conferência'}</span></header><div class="stp">${[1, 0, 2].map((i) => (!ord[i] ? '<div></div>' : `<div>${av(ord[i], 'u u-' + per(ord[i]).c)}<p class="b" style="margin-top:6px">${per(ord[i]).n}</p><p class="sm t2">${lvPts(ord[i])} pontos</p><div style="height:${[190, 130, 96][i]}px;background:${['#fc4e03', '#fcb07b', 'var(--subtle)'][i]};color:${i === 2 ? 'var(--ink)' : '#101820'}">${i + 1}º</div></div>`)).join('')}</div></section>`;
 const lvRankBloco = () => {
   if (!campEdita() && !CAMP.ciente.has(ME))
     return `<div id="lv-rank" tabindex="-1">${lvAviso()}</div>`;
