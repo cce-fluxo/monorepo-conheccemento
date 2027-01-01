@@ -1074,7 +1074,7 @@ const campCard = () => {
   return `<section class="card"><header><h2>${ed ? CAMP.n : 'Seu onboarding'}</h2><a class="lk end" href="#campanha-onboarding">Abrir o onboarding</a></header><div class="row wr" style="gap:24px"><div class="gr">${ed ? `<p class="b">${pl(CAMP.ps.length, 'pessoa', 'pessoas')} no onboarding, ${Math.round(CAMP.ps.reduce((a, k) => a + lvPct(k), 0) / (CAMP.ps.length || 1))}% das tarefas em média.</p>` : `<p class="b">${tarFeitas(ME).length} de ${CAMP.tar.length} tarefas, ${lvPts(ME)} pontos${R && CAMP.ciente.has(ME) ? `, ${pos(R.pos)} lugar` : ''}.</p>${bar(lvPct(ME), 'Progresso no onboarding')}`}</div>${px ? `<p class="sm t2">${px.d === HOJE ? 'Encontro de hoje' : 'Próximo encontro'}: <button type="button" class="lvb" data-a="lv-ev:${px.id}">${esc(px.t)}</button>, ${px.d === HOJE ? 'hoje' : `${dsem(px.d)} ${dm(px.d).slice(0, 5)}`} às ${px.h}</p>` : ''}</div></section>`;
 };
 
-// Aviso do desconto por faltas: aparece até o trainee tocar em "Ciente", ao abrir a Home ou o onboarding
+// Aviso do desconto por faltas: aparece até o trainee tocar em "Ciente", ao abrir a plataforma, em qualquer tela
 const lvAvisoDesc = () => {
   if (!noCamp(ME) || campEdita() || !lvDesc(ME) || CAMP.cientD.has(ME)) return false;
   // Adiado um instante: se havia outra janela aberta, o evento de fechamento dela não pode apagar o "Ciente"
@@ -1095,11 +1095,12 @@ const lvAvisoDesc = () => {
 };
 // Ao chegar no onboarding (aba Cronograma) num dia de encontro, abre o pop-up dele, uma vez por pessoa
 const vistoHoje = new Set();
-const campAterrissa = () => {
+const campAterrissa = (rota) => {
   if (!podeCamp()) return;
+  // O aviso de punição vem antes de qualquer outro, mas só ao abrir a tela, não ao trocar de aba
+  if (rota && lvAvisoDesc()) return;
   const aba = st('lv', 'cron');
-  if (aba === 'gam') lvAvisoDesc();
-  else if (aba === 'cron') {
+  if (aba === 'cron') {
     const e = evs().find((x) => x.d === HOJE),
       k = `${ME}:${e?.id}`;
     if (!e || vistoHoje.has(k)) return;
