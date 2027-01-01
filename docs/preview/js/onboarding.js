@@ -850,19 +850,10 @@ const PRS = {
     s ? bg(PRS[s][0], PRS[s][1], PRS[s][2]) : bg('Chamada ainda não feita', '', 'clock'),
   feitos = () => evs().filter((e) => e.d <= HOJE),
   idCh = (k) => 'ch-' + k.replace(/\W/g, '_');
-// Desconto já aplicado, em texto
-const lvDescTxt = (k) =>
-  lvPerdeu(k)
-    ? `Sua pontuação foi descontada em ${pl(lvPerdeu(k), 'ponto', 'pontos')}.`
-    : 'O desconto por faltas foi aplicado, mas você ainda não tinha pontos para perder.';
 const lvPresLinha = (e, dir) =>
   `<div class="li"><span class="lvdt ${tempo(e)}"><b>${e.d.slice(8)}</b><small>${MES[+e.d.slice(5, 7) - 1].slice(0, 3)}</small></span><span class="gr"><button type="button" class="lvb tt" data-a="lv-ev:${e.id}">${esc(e.t)}</button><span class="sm t2" style="display:block">${dsem(e.d)}, ${e.h}</span></span>${dir}</div>`;
 const lvPres = () => {
   const L = feitos().reverse();
-  if (!campEdita()) {
-    const f = lvFaltas(ME);
-    return `<div class="st16"><section class="card"><header><h2>Suas faltas</h2></header><div class="row wr" style="gap:24px"><p style="font:800 52px/1 var(--disp)">${f}</p><p class="gr">${f === 1 ? 'falta não justificada' : 'faltas não justificadas'}. A falta justificada não conta.</p></div>${lvDesc(ME) ? alertBox(`<b>${lvDescTxt(ME)}</b>`, 'wa', 'circle-alert') : ''}</section><section class="card"><header><h2>Presença nos encontros</h2></header>${L.map((e) => lvPresLinha(e, presBg(CAMP.pres[e.id]?.[ME]))).join('') || '<p class="t2">Nenhum encontro aconteceu ainda.</p>'}</section></div>`;
-  }
   const P0 = [...CAMP.ps].sort((a, b) => per(a).n.localeCompare(per(b).n));
   return `<div class="st16"><section class="card"><header><h2>Desconto por faltas</h2></header><div class="lvv">${field('lv-dv', 'Pontos descontados na 3ª falta não justificada', `<input id="lv-dv" type="number" min="0" max="100" value="${CAMP.desc}">`)}${bt('Salvar valor', 'lv-desc', '')}</div><p class="sm t2" style="margin-top:12px">O desconto vale uma vez, na 3ª falta não justificada, e a pontuação nunca fica abaixo de zero. Se o valor mudar, os pontos são recalculados e a mudança fica registrada.</p></section><section class="card"><header><h2>Encontros</h2></header>${L.map((e) => lvPresLinha(e, `${CAMP.pres[e.id] ? bg(`${pl(CAMP.ps.filter((k) => CAMP.pres[e.id][k] === 'F').length, 'falta', 'faltas')}`, 'in') : bg('Chamada pendente', 'wa', 'clock')}${bt(CAMP.pres[e.id] ? 'Corrigir a chamada' : 'Fazer a chamada', 'lv-ch:' + e.id, 'o p', 'user-check')}`)).join('') || '<p class="t2">Nenhum encontro aconteceu ainda.</p>'}</section><section class="card flush"><header><h2>Faltas da turma</h2></header>${table(
     'Faltas da turma',
@@ -920,11 +911,10 @@ const lvChamada = (id, re) => {
           `${e.t}: ${pl(nF, 'falta', 'faltas')}, ${pl(nJ, 'justificada', 'justificadas')}`,
         );
         P0.forEach((k) => {
-          if (n[k] === 'F' && ja[k] !== 'F') avisa(k, `Falta registrada em ${e.t}`);
           if (antes[k] < 3 && lvFaltas(k) >= 3)
             avisa(
               k,
-              `Sua pontuação foi descontada em ${pl(lvPerdeu(k), 'ponto', 'pontos')} por faltas`,
+              `3ª falta não justificada: ${lvPerdeu(k) ? `sua pontuação foi descontada em ${pl(lvPerdeu(k), 'ponto', 'pontos')}` : 'o desconto por faltas foi aplicado'}`,
             );
         });
         re();
@@ -972,7 +962,7 @@ const lvProg = () => {
     pc = ed
       ? Math.round(CAMP.ps.reduce((a, k) => a + lvPct(k), 0) / (CAMP.ps.length || 1))
       : lvPct(ME);
-  return `<section class="card lvp"><div class="lvp-t"><div><p class="lvp-k">${ed ? 'PROGRESSO DA TURMA' : 'SEU PROGRESSO'}</p><p class="b" style="font-size:18px">${ed ? `${pc}% das tarefas em média` : `${tarFeitas(ME).length} de ${CAMP.tar.length} tarefas · ${pc}%`}</p></div>${ed ? '' : `<p class="lvp-n" aria-label="${lvPts(ME)} pontos">${lvPts(ME)} <small>pts</small></p>`}</div>${bar(pc, ed ? 'Progresso médio da turma' : 'Seu progresso no onboarding')}<div class="acts" style="margin-top:16px">${bt('Ver ranking', 'lv-ir:rank', 'o', 'trophy')}${bt('Ver tarefas', 'lv-ir:tar', 'o', 'list-checks')}</div></section>`;
+  return `<section class="card lvp"><div class="lvp-t"><div><p class="lvp-k">${ed ? 'PROGRESSO DA TURMA' : 'SEU PROGRESSO'}</p><p class="b" style="font-size:18px">${ed ? `${pc}% das tarefas em média` : `${tarFeitas(ME).length} de ${CAMP.tar.length} tarefas · ${pc}%`}</p></div>${ed ? '' : `<p class="lvp-n" aria-label="${lvPts(ME)} pontos">${lvPts(ME)} <small>pts</small></p>`}</div>${bar(pc, ed ? 'Progresso médio da turma' : 'Seu progresso no onboarding')}${ed ? '' : `<p class="sm t2" style="margin-top:12px">Faltas não justificadas: <b>${lvFaltas(ME)}</b>${lvDesc(ME) ? `. Desconto aplicado: ${pl(lvPerdeu(ME), 'ponto', 'pontos')}.` : ''}</p>`}<div class="acts" style="margin-top:16px">${bt('Ver ranking', 'lv-ir:rank', 'o', 'trophy')}${bt('Ver tarefas', 'lv-ir:tar', 'o', 'list-checks')}</div></section>`;
 };
 const lvGam = () => `<div class="st16">${lvProg()}${lvRankBloco()}${lvTar()}</div>`;
 
@@ -1056,7 +1046,7 @@ V['campanha-onboarding'] = () => {
     abas = [
       ['cron', 'Cronograma'],
       ['fix', 'Entregas'],
-      ['pres', 'Presença'],
+      ...(ed ? [['pres', 'Presença']] : []),
       ['gam', 'Gamificação'],
       ...(ed ? [['conf', 'Conferência']] : []),
       ...(S.role === 'admin' ? [['camp', 'Campanhas']] : []),
@@ -1067,7 +1057,7 @@ V['campanha-onboarding'] = () => {
       CAMP.n,
       ed
         ? `Cronograma, entregas, presença, gamificação e pódio. Responsável: ${per(CAMP.resp).n}.`
-        : 'Seu onboarding: os encontros da turma, as entregas de cada encontro, a presença, o ranking e as tarefas de recepção.',
+        : 'Seu onboarding: os encontros da turma, as entregas de cada encontro, o ranking e as tarefas de recepção.',
       { ics: ['flag', 'calendar', 'trophy'], seed: 91 },
     ) +
     tabs('lv', abas, t) +
@@ -1107,9 +1097,9 @@ const lvAvisoDesc = () => {
 const vistoHoje = new Set();
 const campAterrissa = () => {
   if (!podeCamp()) return;
-  if (lvAvisoDesc()) return;
   const aba = st('lv', 'cron');
-  if (aba === 'cron') {
+  if (aba === 'gam') lvAvisoDesc();
+  else if (aba === 'cron') {
     const e = evs().find((x) => x.d === HOJE),
       k = `${ME}:${e?.id}`;
     if (!e || vistoHoje.has(k)) return;

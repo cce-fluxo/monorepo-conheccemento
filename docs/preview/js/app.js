@@ -326,7 +326,6 @@
     if (routed) $('#main h1')?.focus({ preventScroll: true });
     routed = 1;
     if (n[0] === 'campanha-onboarding') campAterrissa();
-    if (n[0] === 'home') lvAvisoDesc();
   }
   let routed = 0,
     tick;
@@ -876,7 +875,7 @@
     tab: ([k, v]) => {
       S.page[k] = v;
       re();
-      if (k === 'lv' && v === 'fix') campAterrissa();
+      if (k === 'lv' && (v === 'fix' || v === 'gam')) campAterrissa();
       $(`[role=tab][aria-selected=true]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     },
     bclear: () => {
