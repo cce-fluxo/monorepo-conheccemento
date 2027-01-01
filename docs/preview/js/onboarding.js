@@ -315,6 +315,10 @@ const CAMP = {
     },
   },
   ciente: new Set(),
+  // Presença: desconto na 3ª falta não justificada, chamada por encontro e quem já deu ciente do aviso
+  desc: 20,
+  pres: {},
+  cientD: new Set(),
   conf: new Set(),
   podio: null,
   log: [
@@ -328,6 +332,21 @@ const CAMP = {
     ['02/12 09:00', 'camila', 'Definiu os pontos por nível', 'Fácil 10, médio 20, difícil 30'],
   ],
 };
+// Chamada de exemplo dos encontros que já aconteceram: P presente, F falta, J falta justificada
+CAMP.pres = Object.fromEntries(
+  CAMP.ev
+    .filter((e) => e.d < HOJE)
+    .map((e) => {
+      const x = {
+        e1: { 'Otávio Reis': 'F' },
+        e2: { julia: 'J' },
+        e3: { julia: 'F', 'Otávio Reis': 'F' },
+        e5: { 'Otávio Reis': 'F' },
+        e6: { julia: 'F' },
+      }[e.id];
+      return [e.id, Object.fromEntries(CAMP.ps.map((k) => [k, x?.[k] || 'P']))];
+    }),
+);
 const CAMPS = [
   {
     id: 'l2',
@@ -358,7 +377,14 @@ const campPs = (c) => (c.id === CAMP.id ? CAMP.ps : c.eq || []),
   campDe = (k) => CAMPS.find((c) => c.st !== 'Encerrada' && campPs(c).includes(k));
 // Pontos e posição: a conta é uma só e vale em todas as telas
 const tarFeitas = (k) => CAMP.tar.filter((t) => CAMP.marc[k]?.[t.id]),
-  lvPts = (k) => tarFeitas(k).reduce((a, t) => a + CAMP.val[t.n], 0),
+  lvGanhos = (k) => tarFeitas(k).reduce((a, t) => a + CAMP.val[t.n], 0),
+  // Só a falta não justificada conta; na 3ª o desconto vale uma vez e a pontuação trava em zero.
+  // O desconto sai sempre da conta das faltas, nunca de um valor gravado: corrigir a chamada o desfaz.
+  lvFaltas = (k) => evs().filter((e) => CAMP.pres[e.id]?.[k] === 'F').length,
+  lvJust = (k) => evs().filter((e) => CAMP.pres[e.id]?.[k] === 'J').length,
+  lvDesc = (k) => (lvFaltas(k) >= 3 ? CAMP.desc : 0),
+  lvPts = (k) => Math.max(0, lvGanhos(k) - lvDesc(k)),
+  lvPerdeu = (k) => lvGanhos(k) - lvPts(k),
   lvPct = (k) => Math.round((tarFeitas(k).length / CAMP.tar.length) * 100),
   lvRank = () => {
     const L = CAMP.ps
@@ -986,6 +1012,7 @@ const campAcoes = (re) => ({
       'Remover',
       () => {
         CAMP.ev = CAMP.ev.filter((x) => x !== e);
+        delete CAMP.pres[id];
         lvLog('Removeu o encontro', e.t);
         re();
         toast('Encontro removido');
@@ -1232,6 +1259,9 @@ const campAcoes = (re) => ({
           ent: {},
           marc: {},
           ciente: new Set(),
+          desc: CAMP.desc,
+          pres: {},
+          cientD: new Set(),
           conf: new Set(),
           podio: null,
           log: [],
