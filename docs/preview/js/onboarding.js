@@ -851,7 +851,7 @@ const PRS = {
   feitos = () => evs().filter((e) => e.d <= HOJE),
   idCh = (k) => 'ch-' + k.replace(/\W/g, '_');
 const lvPresLinha = (e, dir) =>
-  `<div class="li"><span class="lvdt ${tempo(e)}"><b>${e.d.slice(8)}</b><small>${MES[+e.d.slice(5, 7) - 1].slice(0, 3)}</small></span><span class="gr"><button type="button" class="lvb tt" data-a="lv-ev:${e.id}">${esc(e.t)}</button><span class="sm t2" style="display:block">${dsem(e.d)}, ${e.h}</span></span>${dir}</div>`;
+  `<div class="li"><span class="lvdt"><b>${e.d.slice(8)}</b><small>${MES[+e.d.slice(5, 7) - 1].slice(0, 3)}</small></span><span class="gr"><button type="button" class="lvb tt" data-a="lv-ev:${e.id}">${esc(e.t)}</button><span class="sm t2" style="display:block">${dsem(e.d)}, ${e.h}</span></span>${dir}</div>`;
 const lvPres = () => {
   const L = feitos().reverse();
   const P0 = [...CAMP.ps].sort((a, b) => per(a).n.localeCompare(per(b).n));
