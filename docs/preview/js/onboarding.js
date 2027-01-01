@@ -487,7 +487,7 @@ const lvEvento = (id) => {
   const ed = campEdita();
   modal(
     esc(e.t),
-    `<div class="st12">${e.d === HOJE ? alertBox(`<b>Este encontro é hoje, às ${e.h}.</b>`, 'hoje', 'calendar') : ''}<p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p>${lvEvPres(e)}${lvEvFix(e.id)}</div>`,
+    `<div class="st12">${e.d === HOJE ? alertBox(`<b>Este encontro é hoje, às ${e.h}.</b>`, 'hoje', 'calendar') : ''}<p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p>${lvEvFix(e.id)}</div>`,
     `${ed ? `${e.d <= HOJE ? bt('Chamada', 'lv-ch:' + id, 'o', 'user-check') : ''}${bt('Remover', 'lv-ev-rm:' + id, 'o d', 'trash-2')}${bt('Editar', 'lv-ev-ed:' + id, 'o', 'pencil')}` : ''}${bt('Fechar', 'close')}`,
     { foc: 'footer .bt:last-child' },
   );
@@ -872,11 +872,6 @@ const lvPres = () => {
     ]),
   )}</section></div>`;
 };
-// Sua presença no pop-up do encontro (só para quem participa e só depois que ele começa)
-const lvEvPres = (e) =>
-  !campEdita() && noCamp(ME) && e.d <= HOJE
-    ? `<p class="row">${presBg(CAMP.pres[e.id]?.[ME])}<span class="sm t2">a sua presença</span></p>`
-    : '';
 const lvChamada = (id, re) => {
   const e = by(CAMP.ev, id),
     ja = CAMP.pres[id] || {},
@@ -962,7 +957,7 @@ const lvProg = () => {
     pc = ed
       ? Math.round(CAMP.ps.reduce((a, k) => a + lvPct(k), 0) / (CAMP.ps.length || 1))
       : lvPct(ME);
-  return `<section class="card lvp"><div class="lvp-t"><div><p class="lvp-k">${ed ? 'PROGRESSO DA TURMA' : 'SEU PROGRESSO'}</p><p class="b" style="font-size:18px">${ed ? `${pc}% das tarefas em média` : `${tarFeitas(ME).length} de ${CAMP.tar.length} tarefas · ${pc}%`}</p></div>${ed ? '' : `<p class="lvp-n" aria-label="${lvPts(ME)} pontos">${lvPts(ME)} <small>pts</small></p>`}</div>${bar(pc, ed ? 'Progresso médio da turma' : 'Seu progresso no onboarding')}${ed ? '' : `<p class="sm t2" style="margin-top:12px">Faltas não justificadas: <b>${lvFaltas(ME)}</b>${lvDesc(ME) ? `. Desconto aplicado: ${pl(lvPerdeu(ME), 'ponto', 'pontos')}.` : ''}</p>`}<div class="acts" style="margin-top:16px">${bt('Ver ranking', 'lv-ir:rank', 'o', 'trophy')}${bt('Ver tarefas', 'lv-ir:tar', 'o', 'list-checks')}</div></section>`;
+  return `<section class="card lvp"><div class="lvp-t"><div><p class="lvp-k">${ed ? 'PROGRESSO DA TURMA' : 'SEU PROGRESSO'}</p><p class="b" style="font-size:18px">${ed ? `${pc}% das tarefas em média` : `${tarFeitas(ME).length} de ${CAMP.tar.length} tarefas · ${pc}%`}</p></div>${ed ? '' : `<p class="lvp-n" aria-label="${lvPts(ME)} pontos">${lvPts(ME)} <small>pts</small></p>`}</div>${bar(pc, ed ? 'Progresso médio da turma' : 'Seu progresso no onboarding')}<div class="acts" style="margin-top:16px">${bt('Ver ranking', 'lv-ir:rank', 'o', 'trophy')}${bt('Ver tarefas', 'lv-ir:tar', 'o', 'list-checks')}</div></section>`;
 };
 const lvGam = () => `<div class="st16">${lvProg()}${lvRankBloco()}${lvTar()}</div>`;
 
