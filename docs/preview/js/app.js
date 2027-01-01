@@ -326,6 +326,7 @@
     if (routed) $('#main h1')?.focus({ preventScroll: true });
     routed = 1;
     if (n[0] === 'campanha-onboarding') campAterrissa();
+    if (n[0] === 'home') lvAvisoDesc();
   }
   let routed = 0,
     tick;

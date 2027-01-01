@@ -811,6 +811,7 @@ const lvEntForm = (id, re) => {
           q: hora(),
         };
         lvLog('Enviou a entrega', t.t);
+        avisa(CAMP.resp, `${per(ME).n} enviou a entrega “${t.t}”`);
         re();
         toast('Envio feito');
         return true;
@@ -1074,10 +1075,30 @@ const campCard = () => {
   return `<section class="card"><header><h2>${ed ? CAMP.n : 'Seu onboarding'}</h2><a class="lk end" href="#campanha-onboarding">Abrir o onboarding</a></header><div class="row wr" style="gap:24px"><div class="gr">${ed ? `<p class="b">${pl(CAMP.ps.length, 'pessoa', 'pessoas')} no onboarding, ${Math.round(CAMP.ps.reduce((a, k) => a + lvPct(k), 0) / (CAMP.ps.length || 1))}% das tarefas em média.</p>` : `<p class="b">${tarFeitas(ME).length} de ${CAMP.tar.length} tarefas, ${lvPts(ME)} pontos${R && CAMP.ciente.has(ME) ? `, ${pos(R.pos)} lugar` : ''}.</p>${bar(lvPct(ME), 'Progresso no onboarding')}`}</div>${px ? `<p class="sm t2">${px.d === HOJE ? 'Encontro de hoje' : 'Próximo encontro'}: <button type="button" class="lvb" data-a="lv-ev:${px.id}">${esc(px.t)}</button>, ${px.d === HOJE ? 'hoje' : `${dsem(px.d)} ${dm(px.d).slice(0, 5)}`} às ${px.h}</p>` : ''}</div></section>`;
 };
 
+// Aviso do desconto por faltas: aparece até o trainee tocar em "Ciente", ao abrir a Home ou o onboarding
+const lvAvisoDesc = () => {
+  if (!noCamp(ME) || campEdita() || !lvDesc(ME) || CAMP.cientD.has(ME)) return false;
+  // Adiado um instante: se havia outra janela aberta, o evento de fechamento dela não pode apagar o "Ciente"
+  setTimeout(() =>
+    modal(
+      'Sua pontuação foi descontada',
+      `<div class="st12">${alertBox(`<b>${lvPerdeu(ME) ? `Você perdeu ${pl(lvPerdeu(ME), 'ponto', 'pontos')} por faltas nos encontros.` : 'O desconto por faltas foi aplicado, mas você ainda não tinha pontos para perder.'}</b>`, 'wa', 'circle-alert')}<p>Você chegou à 3ª falta não justificada. Presença nos encontros é uma obrigação, e novas faltas podem levar a medidas mais sérias.</p></div>`,
+      '<button class="bt" value="ok">Ciente</button>',
+      {
+        ok: () => {
+          CAMP.cientD.add(ME);
+          return true;
+        },
+      },
+    ),
+  );
+  return true;
+};
 // Ao chegar no onboarding (aba Cronograma) num dia de encontro, abre o pop-up dele, uma vez por pessoa
 const vistoHoje = new Set();
 const campAterrissa = () => {
   if (!podeCamp()) return;
+  if (lvAvisoDesc()) return;
   const aba = st('lv', 'cron');
   if (aba === 'cron') {
     const e = evs().find((x) => x.d === HOJE),
@@ -1427,13 +1448,23 @@ SES.trainee = novaSessao('julia', {
       'campanha-onboarding',
       1,
     ],
-    ['Onboarding', 'Faltam 4 tarefas para você concluir o onboarding', 'campanha-onboarding', 1],
+    [
+      'Onboarding',
+      'Você tem 3 entregas para fazer, e “Case: diagnóstico de um projeto” vence hoje',
+      'campanha-onboarding',
+      1,
+    ],
   ],
 });
 // Membro que não está no onboarding: serve para conferir que a área é exclusiva de quem participa
 SES.fora = novaSessao('igor', { follow: new Set(['QAB']) });
 SES.onb = novaSessao('camila', {
   noti: [
-    ['Onboarding', 'Nina Paes e Caio Mendes marcaram novas tarefas', 'campanha-onboarding', 1],
+    [
+      'Onboarding',
+      'Caio Mendes enviou a entrega “Organize a sua pasta de arquivos da Fluxo”',
+      'campanha-onboarding',
+      1,
+    ],
   ],
 });
