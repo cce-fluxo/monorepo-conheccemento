@@ -288,7 +288,7 @@ const CAMP = {
       'O enunciado traz um e-mail confuso. Reescreva em até 10 linhas, claro e cordial.',
       'https://drive.example.com/enunciados/email-para-reescrever',
     ],
-  ].map(([id, ev, pz, t, d, enun]) => ({ id, ev, pz, t, d, enun })),
+  ].map(([id, ev, pz, t, d, enun]) => ({ id, ev, pz, t, d, enun, g: 0 })),
   // Envios: pessoa, entrega, link e comentário (a plataforma guarda só o link, não o arquivo)
   ent: {
     julia: {
@@ -347,6 +347,10 @@ CAMP.pres = Object.fromEntries(
       return [e.id, Object.fromEntries(CAMP.ps.map((k) => [k, x?.[k] || 'P']))];
     }),
 );
+// Exemplo de entrega em grupo: o mapa das coordenações foi feito pela Larissa e pela Nina (g: 1 é em grupo)
+CAMP.fix.find((t) => t.id === 'f2').g = 1;
+Object.assign(CAMP.ent.larissa.f2, { por: 'larissa', gr: ['larissa', 'Nina Paes'] });
+(CAMP.ent['Nina Paes'] ||= {}).f2 = { ...CAMP.ent.larissa.f2 };
 const CAMPS = [
   {
     id: 'l2',
@@ -634,6 +638,8 @@ const lvTarForm = (id, re) => {
   );
 };
 
+// Nomes de uma lista de pessoas, para o texto
+const nomes = (L) => L.map((k) => per(k).n).join(', ');
 // Link para fora da plataforma (a plataforma guarda só o link, não o arquivo)
 const lvLink = (u, txt) =>
     `<a class="lk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${txt}</a>`,
@@ -669,7 +675,7 @@ const lvFixItem = (t, ed) => {
     nEnt = CAMP.ps.filter((k) => CAMP.ent[k]?.[t.id]).length,
     sit = lvFixSt(t, ed),
     rel = !ed && (sit === 'at' || sit === 'pe') ? `, ${fixRel(t.pz)}` : '';
-  return `<div class="li lvt lvf ${sit}"><span class="lvq">${ic('file-text')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(t.d)}</span><span class="lvm"><span>${ic('calendar', 's')} <button type="button" class="lvb" data-a="lv-ev:${e.id}">${esc(e.t)}</button></span><span>${ic('clock', 's')} Prazo ${dm(t.pz).slice(0, 5)}${rel}</span>${t.enun ? `<span>${ic('link', 's')} ${lvLink(t.enun, 'Enunciado ou case')}</span>` : ''}${fixBg(sit, ed)}</span></span>${ed ? `<span class="sm nw t2">${nEnt} de ${CAMP.ps.length} enviaram</span>${bt('Envios', 'lv-ents:' + t.id, 'o p', 'inbox')}${ib('pencil', 'Editar a tarefa', 'lv-f-ed:' + t.id)}${ib('trash-2', 'Remover a tarefa', 'lv-f-rm:' + t.id)}` : noCamp(ME) ? bt(a ? 'Ver envio' : 'Enviar', 'lv-ent:' + t.id, 'o p', 'upload') : ''}</div>`;
+  return `<div class="li lvt lvf ${sit}"><span class="lvq">${ic('file-text')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(t.d)}</span><span class="lvm"><span>${ic('calendar', 's')} <button type="button" class="lvb" data-a="lv-ev:${e.id}">${esc(e.t)}</button></span><span>${ic('clock', 's')} Prazo ${dm(t.pz).slice(0, 5)}${rel}</span>${t.enun ? `<span>${ic('link', 's')} ${lvLink(t.enun, 'Enunciado ou case')}</span>` : ''}${t.g ? bg('Em grupo', 'in') : ''}${fixBg(sit, ed)}</span></span>${ed ? `<span class="sm nw t2">${nEnt} de ${CAMP.ps.length} enviaram</span>${bt('Envios', 'lv-ents:' + t.id, 'o p', 'inbox')}${ib('pencil', 'Editar a tarefa', 'lv-f-ed:' + t.id)}${ib('trash-2', 'Remover a tarefa', 'lv-f-rm:' + t.id)}` : noCamp(ME) ? bt(a ? 'Ver envio' : 'Enviar', 'lv-ent:' + t.id, 'o p', 'upload') : ''}</div>`;
 };
 // Pop-up das entregas de hoje: avisa que vencem hoje e leva ao envio
 const lvFixInfo = (ids) => {
@@ -688,7 +694,7 @@ const lvFixMini = (t) => {
   const e = by(CAMP.ev, t.ev),
     a = CAMP.ent[ME]?.[t.id],
     sit = lvFixSt(t, 0);
-  return `<div class="li lvt lvf mini ${sit}"><span class="lvq">${ic(sit === 'en' ? 'check' : 'calendar')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(e.t)}, ${sit === 'en' ? `enviada em ${a.q}` : `abre depois do encontro, em ${dm(e.d).slice(0, 5)}`}</span></span>${sit === 'en' ? bt('Ver envio', 'lv-ent:' + t.id, 'o p', 'upload') : fixBg(sit)}</div>`;
+  return `<div class="li lvt lvf mini ${sit}"><span class="lvq">${ic(sit === 'en' ? 'check' : 'calendar')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(e.t)}, ${sit === 'en' ? `enviada em ${a.q}${a.gr ? `, em grupo com ${nomes(a.gr.filter((x) => x !== ME))}` : ''}` : `abre depois do encontro, em ${dm(e.d).slice(0, 5)}`}</span></span>${sit === 'en' ? bt('Ver envio', 'lv-ent:' + t.id, 'o p', 'upload') : fixBg(sit)}</div>`;
 };
 const lvFixGrupo = (k, titulo, L, fn) =>
   L.length
@@ -736,8 +742,10 @@ const lvFix = () => {
   }</div>`;
 };
 const lvFixForm = (id, re) => {
-  const t = by(CAMP.fix, id) || { t: '', d: '', ev: '', pz: '', enun: '' },
-    E = evs();
+  const t = by(CAMP.fix, id) || { t: '', d: '', ev: '', pz: '', enun: '', g: 0 },
+    E = evs(),
+    // O tipo só muda enquanto ninguém enviou, senão os envios ficam sem sentido
+    temEnvio = !!t.id && CAMP.ps.some((k) => CAMP.ent[k]?.[t.id]);
   if (!E.length)
     return toast('Crie um encontro no cronograma antes: toda entrega vem de um encontro.', null, 1);
   modal(
@@ -757,6 +765,22 @@ const lvFixForm = (id, re) => {
       'Link do enunciado ou do case (opcional)',
       `<input id="ff-a" type="text" value="${esc(t.enun)}" placeholder="https://...">`,
       'Cole o link do enunciado ou do case (Drive, Notion, etc.). A plataforma guarda só o link, não o arquivo.',
+    )}${field(
+      'ff-g',
+      'Tipo da entrega',
+      sel(
+        'ff-g',
+        'Tipo da entrega',
+        [
+          ['0', 'Individual'],
+          ['1', 'Em grupo'],
+        ],
+        String(t.g || 0),
+        temEnvio ? 'disabled' : '',
+      ),
+      temEnvio
+        ? 'Já há envios, então o tipo não muda mais.'
+        : 'Em grupo: quem envia escolhe os colegas que fizeram junto.',
     )}</div>`,
     `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">Salvar tarefa</button>`,
     {
@@ -782,6 +806,7 @@ const lvFixForm = (id, re) => {
           pz: $('#ff-z').value,
           d: $('#ff-d').value.trim(),
           enun: $('#ff-a').value.trim(),
+          g: +$('#ff-g').value,
         };
         t.id ? Object.assign(t, n) : CAMP.fix.push({ id: 'f' + Date.now(), ...n });
         lvLog(t.id ? 'Alterou a entrega' : 'Criou a entrega', n.t);
@@ -792,26 +817,46 @@ const lvFixForm = (id, re) => {
     },
   );
 };
-// Envio: a pessoa cola o link da entrega e escreve um comentário; o admin vê todos
+// Envio: a pessoa cola o link da entrega e escreve um comentário; o admin vê todos.
+// Na entrega em grupo, quem envia escolhe os colegas, e o envio vale para todos eles.
 const lvEntForm = (id, re) => {
   const t = by(CAMP.fix, id),
-    a = CAMP.ent[ME]?.[id];
+    a = CAMP.ent[ME]?.[id],
+    atual = a?.gr || [],
+    // Quem já está em outro grupo da mesma entrega não pode ser escolhido
+    ocupado = (k) => !!CAMP.ent[k]?.[id] && !atual.includes(k),
+    cand = CAMP.ps.filter((k) => k !== ME).sort((x, y) => per(x).n.localeCompare(per(y).n));
   modal(
     `Envio: ${esc(t.t)}`,
-    `<div class="st12">${t.enun ? `<p class="row">${ic('link')}<span>${lvLink(t.enun, 'Enunciado ou case')}</span></p>` : ''}${a ? `<p class="sm t2">Envio atual: ${lvLink(a.url, 'abrir link')}, enviado em ${a.q}. Enviar de novo substitui.</p>` : ''}${field('en-a', 'Link da entrega', `<input id="en-a" type="text" value="${esc(a?.url || '')}" placeholder="https://...">`, 'Cole o link do arquivo (Drive, Notion, etc.). Confira se qualquer pessoa com o link consegue abrir.')}${field('en-c', 'Comentário (opcional)', `<textarea id="en-c">${esc(a?.com || '')}</textarea>`)}</div>`,
+    `<div class="st12">${t.enun ? `<p class="row">${ic('link')}<span>${lvLink(t.enun, 'Enunciado ou case')}</span></p>` : ''}${a ? `<p class="sm t2">Envio atual: ${lvLink(a.url, 'abrir link')}, enviado em ${a.q}${a.gr ? `, em grupo com ${esc(nomes(a.gr.filter((x) => x !== ME)))}` : ''}. Enviar de novo substitui.</p>` : ''}${t.g ? `<div class="fd"><label id="en-m-l">Quem fez com você</label><div class="lvpl" id="en-m" role="group" aria-labelledby="en-m-l" tabindex="-1">${cand.map((k) => `<label class="ck"><input type="checkbox" name="en-g" value="${esc(k)}" ${atual.includes(k) ? 'checked' : ''} ${ocupado(k) ? 'disabled' : ''}><span>${esc(per(k).n)} <span class="sm t2">${per(k).c}${ocupado(k) ? ', já está em outro grupo' : ''}</span></span></label>`).join('')}</div><span class="sm t2">Você já entra no grupo. Escolha pelo menos mais uma pessoa.</span><span class="msg" id="en-m-m" hidden></span></div>` : ''}${field('en-a', 'Link da entrega', `<input id="en-a" type="text" value="${esc(a?.url || '')}" placeholder="https://...">`, 'Cole o link do arquivo (Drive, Notion, etc.). Confira se qualquer pessoa com o link consegue abrir.')}${field('en-c', 'Comentário (opcional)', `<textarea id="en-c">${esc(a?.com || '')}</textarea>`)}</div>`,
     `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">Enviar</button>`,
     {
       ok: () => {
         if (!need([['en-a', 'Cole o link da entrega, começando com https://.', httpsOk]]))
           return false;
-        // A pessoa vem sempre da sessão (ME), nunca do pedido
-        (CAMP.ent[ME] ||= {})[id] = {
-          url: $('#en-a').value.trim(),
-          com: $('#en-c').value.trim(),
-          q: hora(),
-        };
-        lvLog('Enviou a entrega', t.t);
-        avisa(CAMP.resp, `${per(ME).n} enviou a entrega “${t.t}”`);
+        // A pessoa vem sempre da sessão (ME), nunca do pedido; o grupo só aceita gente da mesma campanha
+        const gr = t.g
+          ? [ME, ...$$('input[name=en-g]:checked').map((x) => x.value)].filter(
+              (k) => CAMP.ps.includes(k) && (k === ME || !ocupado(k)),
+            )
+          : [];
+        if (t.g && gr.length < 2) {
+          bad('en-m', 'Escolha pelo menos uma pessoa do grupo.');
+          $('#en-m').focus();
+          return false;
+        }
+        const reg = { url: $('#en-a').value.trim(), com: $('#en-c').value.trim(), q: hora() };
+        if (t.g) Object.assign(reg, { por: ME, gr });
+        // Quem saiu do grupo perde o envio; quem está nele ganha o mesmo envio
+        atual.filter((k) => !gr.includes(k)).forEach((k) => delete CAMP.ent[k]?.[id]);
+        (t.g ? gr : [ME]).forEach((k) => ((CAMP.ent[k] ||= {})[id] = { ...reg }));
+        lvLog('Enviou a entrega', t.g ? `${t.t} (grupo: ${nomes(gr)})` : t.t);
+        avisa(
+          CAMP.resp,
+          t.g
+            ? `${nomes(gr)} enviaram a entrega “${t.t}”`
+            : `${per(ME).n} enviou a entrega “${t.t}”`,
+        );
         re();
         toast('Envio feito');
         return true;
@@ -821,13 +866,21 @@ const lvEntForm = (id, re) => {
 };
 const lvEntsAdmin = (id) => {
   const t = by(CAMP.fix, id),
-    L = CAMP.ps.filter((k) => CAMP.ent[k]?.[id]);
+    P0 = CAMP.ps.filter((k) => CAMP.ent[k]?.[id]),
+    vistos = new Set(),
+    // Em grupo, o envio aparece uma vez só, com o grupo junto
+    L = P0.filter((k) => {
+      const g = CAMP.ent[k][id].gr;
+      if (!g) return true;
+      const c = [...g].sort().join('|');
+      return vistos.has(c) ? false : (vistos.add(c), true);
+    });
   modal(
     `Envios: ${esc(t.t)}`,
-    `<p class="t2" style="margin-bottom:12px">${L.length} de ${CAMP.ps.length} enviaram.</p>${
+    `<p class="t2" style="margin-bottom:12px">${P0.length} de ${CAMP.ps.length} enviaram.</p>${
       L.map((k) => {
         const a = CAMP.ent[k][id];
-        return `<div class="li">${av(k, 'u u-' + per(k).c)}<span class="gr"><b>${esc(per(k).n)}</b><span class="sm t2" style="display:block">${ic('link', 's')} ${lvLink(a.url, 'Abrir entrega')}, ${a.q}</span>${a.com ? `<span style="display:block">${esc(a.com)}</span>` : ''}</span></div>`;
+        return `<div class="li">${av(a.gr ? a.por : k, 'u u-' + per(a.gr ? a.por : k).c)}<span class="gr"><b>${esc(a.gr ? nomes(a.gr) : per(k).n)}</b>${a.gr ? ` ${bg('Em grupo', 'in')}` : ''}<span class="sm t2" style="display:block">${ic('link', 's')} ${lvLink(a.url, 'Abrir entrega')}, ${a.q}${a.gr ? `, enviado por ${esc(per(a.por).n)}` : ''}</span>${a.com ? `<span style="display:block">${esc(a.com)}</span>` : ''}</span></div>`;
       }).join('') || '<p class="t2">Ninguém enviou ainda.</p>'
     }<p class="sm t2" style="margin-top:12px">Faltam: ${
       CAMP.ps
@@ -848,7 +901,7 @@ const lvPresLinha = (e, dir) =>
 const lvPres = () => {
   const L = feitos().reverse();
   const P0 = [...CAMP.ps].sort((a, b) => per(a).n.localeCompare(per(b).n));
-  return `<div class="st16"><section class="card"><header><h2>Desconto por faltas</h2></header><div class="lvv">${field('lv-dv', 'Pontos descontados na 3ª falta não justificada', `<input id="lv-dv" type="number" min="0" max="100" value="${CAMP.desc}">`)}${bt('Salvar valor', 'lv-desc', '')}</div><p class="sm t2" style="margin-top:12px">O desconto vale uma vez, na 3ª falta não justificada, e a pontuação nunca fica abaixo de zero. Se o valor mudar, os pontos são recalculados e a mudança fica registrada.</p></section><section class="card"><header><h2>Encontros</h2></header>${L.map((e) => lvPresLinha(e, `${CAMP.pres[e.id] ? bg(`${pl(CAMP.ps.filter((k) => CAMP.pres[e.id][k] === 'F').length, 'falta', 'faltas')}`, 'in') : bg('Chamada pendente', 'lar', 'clock')}${bt(CAMP.pres[e.id] ? 'Corrigir a chamada' : 'Fazer a chamada', 'lv-ch:' + e.id, 'o p', 'user-check')}`)).join('') || '<p class="t2">Nenhum encontro aconteceu ainda.</p>'}</section><section class="card flush"><header><h2>Faltas da turma</h2></header>${table(
+  return `<div class="st16"><section class="card"><header><h2>Desconto por falta</h2></header><div class="lvv">${field('lv-dv', 'Pontos descontados na 3ª falta não justificada', `<input id="lv-dv" type="number" min="0" max="100" value="${CAMP.desc}">`)}${bt('Salvar valor', 'lv-desc', '')}</div><p class="sm t2" style="margin-top:12px">O desconto vale uma vez, na 3ª falta não justificada, e a pontuação nunca fica abaixo de zero. Se o valor mudar, os pontos são recalculados e a mudança fica registrada.</p></section><section class="card"><header><h2>Capacitações</h2></header>${L.map((e) => lvPresLinha(e, `${CAMP.pres[e.id] ? bg(`${pl(CAMP.ps.filter((k) => CAMP.pres[e.id][k] === 'F').length, 'falta', 'faltas')}`, 'in') : bg('Chamada pendente', 'lar', 'clock')}${bt(CAMP.pres[e.id] ? 'Corrigir a chamada' : 'Fazer a chamada', 'lv-ch:' + e.id, 'o p', 'user-check')}`)).join('') || '<p class="t2">Nenhum encontro aconteceu ainda.</p>'}</section><section class="card flush"><header><h2>Faltas da turma</h2></header>${table(
     'Faltas da turma',
     [['Pessoa'], ['Faltas', 'num'], ['Justificadas', 'num'], ['Desconto']],
     P0.map((k) => [
@@ -922,7 +975,7 @@ const avisa = (k, txt) => {
 const lvAviso = () =>
   `<section class="card lvav">${ic('shield-check')}<div class="st12"><h2>Antes de ver o ranking</h2><p>O ranking mostra o seu <b>nome e a sua pontuação</b> para quem participa do seu onboarding e para quem cuida dele. O e-mail não aparece.</p><ul><li><b>Para quê:</b> acompanhar a integração da turma e a gamificação.</li></ul><div>${bt('Entendi, ver o ranking', 'lv-ciente', '', 'eye')}</div></div></section>`;
 const lvPodio = (ord, f) =>
-  `<section class="card"><header><h2>${f ? 'Pódio do onboarding' : 'Destaques do onboarding'}</h2>${f ? bg('Fechado', 'ok', 'lock') : ''}<span class="end sm t2">${f ? `Fechado por ${per(f.por).n} em ${f.quando}` : 'Posição de agora, ainda sem conferência'}</span></header><div class="stp">${[1, 0, 2].map((i) => (!ord[i] ? '<div></div>' : `<div>${av(ord[i], 'u u-' + per(ord[i]).c)}<p class="b" style="margin-top:6px">${per(ord[i]).n}</p><p class="sm t2">${lvPts(ord[i])} pontos</p><div style="height:${[190, 130, 96][i]}px;background:${['#fc4e03', '#fcb07b', 'var(--subtle)'][i]};color:${i === 2 ? 'var(--ink)' : '#101820'}">${i + 1}º</div></div>`)).join('')}</div></section>`;
+  `<section class="card"><header><h2>${f ? 'Pódio do onboarding' : 'Destaques'}</h2>${f ? bg('Fechado', 'ok', 'lock') : ''}<span class="end sm t2">${f ? `Fechado por ${per(f.por).n} em ${f.quando}` : 'Posição de agora, ainda sem conferência'}</span></header><div class="stp">${[1, 0, 2].map((i) => (!ord[i] ? '<div></div>' : `<div>${av(ord[i], 'u u-' + per(ord[i]).c)}<p class="b" style="margin-top:6px">${per(ord[i]).n}</p><p class="sm t2">${lvPts(ord[i])} pontos</p><div style="height:${[190, 130, 96][i]}px;background:${['#fc4e03', '#fcb07b', 'var(--subtle)'][i]};color:${i === 2 ? 'var(--ink)' : '#101820'}">${i + 1}º</div></div>`)).join('')}</div></section>`;
 const lvRankBloco = () => {
   if (!campEdita() && !CAMP.ciente.has(ME))
     return `<div id="lv-rank" tabindex="-1">${lvAviso()}</div>`;
@@ -931,7 +984,7 @@ const lvRankBloco = () => {
     return `<div id="lv-rank" tabindex="-1" class="card">${empty('Ninguém neste onboarding ainda', 'O Admin vincula as pessoas na aba Campanhas.')}</div>`;
   const mx = Math.max(1, R[0].p),
     ord = CAMP.podio ? CAMP.podio.ord : R.slice(0, 3).map((r) => r.k);
-  return `<div id="lv-rank" tabindex="-1" class="st16"><div class="g2">${lvPodio(ord, CAMP.podio)}<section class="card"><header><h2>Como pontua</h2></header>${[
+  return `<div id="lv-rank" tabindex="-1" class="st16"><div class="g2">${lvPodio(ord, CAMP.podio)}<section class="card"><header><h2>Como pontuar</h2></header>${[
     'F',
     'M',
     'D',
