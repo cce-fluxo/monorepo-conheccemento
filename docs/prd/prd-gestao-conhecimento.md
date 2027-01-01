@@ -150,12 +150,13 @@ O onboarding técnico, específico de cada Coordenação, tem perfil próprio (A
 
 **Cronograma**
 
-| ID     | Requisito                             | Critério de aceitação                                                                                                                                 |
-| ------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CRO-01 | Calendário das capacitações           | Cada evento tem título, data e hora e um indicador de presencial ou remota                                                                            |
-| CRO-02 | Detalhes ao clicar no evento          | Abre uma janela com as informações gerais; se é remota, mostra o link do Google Meet e, quando houver, o da gravação; se é presencial, mostra o local |
-| CRO-03 | Gravação por link                     | A plataforma guarda só o link da gravação, sem hospedar o vídeo, e o link só aparece para a leva                                                      |
-| CRO-04 | Edição pelo Admin de onboarding geral | Criar, editar e remover eventos, links e informações; toda alteração registra quem fez e quando                                                       |
+| ID     | Requisito                             | Critério de aceitação                                                                                                                                                                                                                                    |
+| ------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CRO-01 | Calendário das capacitações           | Cada evento tem título, data e hora e um indicador de presencial ou remota; o calendário é mensal e mostra se o evento já aconteceu, é hoje ou ainda vai acontecer, com a lista dos próximos e dos que já passaram                                       |
+| CRO-02 | Detalhes ao clicar no evento          | Abre uma janela com as informações gerais; se é remota, mostra o link do Google Meet e, quando houver, o da gravação; se é presencial, mostra o local                                                                                                    |
+| CRO-03 | Gravação por link                     | A plataforma guarda só o link da gravação, sem hospedar o vídeo, e o link só aparece para a leva                                                                                                                                                         |
+| CRO-04 | Edição pelo Admin de onboarding geral | Criar, editar e remover eventos, links e informações; o evento presencial exige o local, o remoto exige o link do Google Meet (só https) e o link da gravação é opcional (só https); remover pede confirmação; toda alteração registra quem fez e quando |
+| CRO-05 | Encontro de hoje                      | No dia do encontro, o cronograma destaca o encontro numa seção "Hoje", e ao abrir o onboarding a janela dele abre sozinha, uma vez por acesso, com o aviso de que o encontro é hoje                                                                      |
 
 **Gamificação (ranking)**
 
