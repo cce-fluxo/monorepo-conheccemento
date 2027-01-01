@@ -487,8 +487,8 @@ const lvEvento = (id) => {
   const ed = campEdita();
   modal(
     esc(e.t),
-    `<div class="st12">${e.d === HOJE ? alertBox(`<b>Este encontro é hoje, às ${e.h}.</b>`, 'hoje', 'calendar') : ''}<p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p>${lvEvFix(e.id)}</div>`,
-    `${ed ? `${bt('Remover', 'lv-ev-rm:' + id, 'o d', 'trash-2')}${bt('Editar', 'lv-ev-ed:' + id, 'o', 'pencil')}` : ''}${bt('Fechar', 'close')}`,
+    `<div class="st12">${e.d === HOJE ? alertBox(`<b>Este encontro é hoje, às ${e.h}.</b>`, 'hoje', 'calendar') : ''}<p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p>${lvEvPres(e)}${lvEvFix(e.id)}</div>`,
+    `${ed ? `${e.d <= HOJE ? bt('Chamada', 'lv-ch:' + id, 'o', 'user-check') : ''}${bt('Remover', 'lv-ev-rm:' + id, 'o d', 'trash-2')}${bt('Editar', 'lv-ev-ed:' + id, 'o', 'pencil')}` : ''}${bt('Fechar', 'close')}`,
     { foc: 'footer .bt:last-child' },
   );
 };
@@ -838,6 +838,107 @@ const lvEntsAdmin = (id) => {
   );
 };
 
+// Presença: o Admin de onboarding geral faz a chamada de cada encontro, a partir do dia dele.
+// P presente, F falta, J falta justificada; só a F conta para o desconto de pontos.
+const PRS = {
+    P: ['Presente', 'ok', 'check'],
+    F: ['Falta', 'er', 'user-x'],
+    J: ['Falta justificada', 'in', 'user-check'],
+  },
+  presBg = (s) =>
+    s ? bg(PRS[s][0], PRS[s][1], PRS[s][2]) : bg('Chamada ainda não feita', '', 'clock'),
+  feitos = () => evs().filter((e) => e.d <= HOJE),
+  idCh = (k) => 'ch-' + k.replace(/\W/g, '_');
+// Desconto já aplicado, em texto
+const lvDescTxt = (k) =>
+  lvPerdeu(k)
+    ? `Sua pontuação foi descontada em ${pl(lvPerdeu(k), 'ponto', 'pontos')}.`
+    : 'O desconto por faltas foi aplicado, mas você ainda não tinha pontos para perder.';
+const lvPresLinha = (e, dir) =>
+  `<div class="li"><span class="lvdt ${tempo(e)}"><b>${e.d.slice(8)}</b><small>${MES[+e.d.slice(5, 7) - 1].slice(0, 3)}</small></span><span class="gr"><button type="button" class="lvb tt" data-a="lv-ev:${e.id}">${esc(e.t)}</button><span class="sm t2" style="display:block">${dsem(e.d)}, ${e.h}</span></span>${dir}</div>`;
+const lvPres = () => {
+  const L = feitos().reverse();
+  if (!campEdita()) {
+    const f = lvFaltas(ME);
+    return `<div class="st16"><section class="card"><header><h2>Suas faltas</h2></header><div class="row wr" style="gap:24px"><p style="font:800 52px/1 var(--disp)">${f}</p><p class="gr">${f === 1 ? 'falta não justificada' : 'faltas não justificadas'}. A falta justificada não conta.</p></div>${lvDesc(ME) ? alertBox(`<b>${lvDescTxt(ME)}</b>`, 'wa', 'circle-alert') : ''}</section><section class="card"><header><h2>Presença nos encontros</h2></header>${L.map((e) => lvPresLinha(e, presBg(CAMP.pres[e.id]?.[ME]))).join('') || '<p class="t2">Nenhum encontro aconteceu ainda.</p>'}</section></div>`;
+  }
+  const P0 = [...CAMP.ps].sort((a, b) => per(a).n.localeCompare(per(b).n));
+  return `<div class="st16"><section class="card"><header><h2>Desconto por faltas</h2></header><div class="lvv">${field('lv-dv', 'Pontos descontados na 3ª falta não justificada', `<input id="lv-dv" type="number" min="0" max="100" value="${CAMP.desc}">`)}${bt('Salvar valor', 'lv-desc', '')}</div><p class="sm t2" style="margin-top:12px">O desconto vale uma vez, na 3ª falta não justificada, e a pontuação nunca fica abaixo de zero. Se o valor mudar, os pontos são recalculados e a mudança fica registrada.</p></section><section class="card"><header><h2>Encontros</h2></header>${L.map((e) => lvPresLinha(e, `${CAMP.pres[e.id] ? bg(`${pl(CAMP.ps.filter((k) => CAMP.pres[e.id][k] === 'F').length, 'falta', 'faltas')}`, 'in') : bg('Chamada pendente', 'wa', 'clock')}${bt(CAMP.pres[e.id] ? 'Corrigir a chamada' : 'Fazer a chamada', 'lv-ch:' + e.id, 'o p', 'user-check')}`)).join('') || '<p class="t2">Nenhum encontro aconteceu ainda.</p>'}</section><section class="card flush"><header><h2>Faltas da turma</h2></header>${table(
+    'Faltas da turma',
+    [['Pessoa'], ['Faltas', 'num'], ['Justificadas', 'num'], ['Desconto']],
+    P0.map((k) => [
+      `<div class="row">${av(k, 'x')}${esc(per(k).n)}</div>`,
+      lvFaltas(k),
+      lvJust(k),
+      lvDesc(k)
+        ? bg(
+            `Aplicado, ${lvPerdeu(k)} ${lvPerdeu(k) === 1 ? 'ponto' : 'pontos'}`,
+            'er',
+            'circle-alert',
+          )
+        : '—',
+    ]),
+  )}</section></div>`;
+};
+// Sua presença no pop-up do encontro (só para quem participa e só depois que ele começa)
+const lvEvPres = (e) =>
+  !campEdita() && noCamp(ME) && e.d <= HOJE
+    ? `<p class="row">${presBg(CAMP.pres[e.id]?.[ME])}<span class="sm t2">a sua presença</span></p>`
+    : '';
+const lvChamada = (id, re) => {
+  const e = by(CAMP.ev, id),
+    ja = CAMP.pres[id] || {},
+    P0 = [...CAMP.ps].sort((a, b) => per(a).n.localeCompare(per(b).n));
+  if (!P0.length) return toast('Vincule as pessoas ao onboarding antes da chamada.', null, 1);
+  modal(
+    `Chamada: ${esc(e.t)}`,
+    `<div class="st12"><p class="t2">${dsem(e.d)}, ${dm(e.d)}, às ${e.h}. Só a falta não justificada conta para o desconto de pontos.</p>${P0.map(
+      (k) =>
+        `<div class="li">${av(k, 'u u-' + per(k).c)}<span class="gr"><b>${esc(per(k).n)}</b><span class="sm t2" style="display:block">${pl(lvFaltas(k), 'falta', 'faltas')} até agora</span></span>${sel(
+          idCh(k),
+          'Presença de ' + per(k).n,
+          [
+            ['P', 'Presente'],
+            ['F', 'Falta'],
+            ['J', 'Falta justificada'],
+          ],
+          ja[k] || 'P',
+        )}</div>`,
+    ).join('')}</div>`,
+    `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">Salvar a chamada</button>`,
+    {
+      ok: () => {
+        const antes = Object.fromEntries(P0.map((k) => [k, lvFaltas(k)])),
+          n = Object.fromEntries(P0.map((k) => [k, $('#' + idCh(k)).value])),
+          refez = !!CAMP.pres[id];
+        CAMP.pres[id] = n;
+        const nF = P0.filter((k) => n[k] === 'F').length,
+          nJ = P0.filter((k) => n[k] === 'J').length;
+        lvLog(
+          refez ? 'Corrigiu a chamada' : 'Fez a chamada',
+          `${e.t}: ${pl(nF, 'falta', 'faltas')}, ${pl(nJ, 'justificada', 'justificadas')}`,
+        );
+        P0.forEach((k) => {
+          if (n[k] === 'F' && ja[k] !== 'F') avisa(k, `Falta registrada em ${e.t}`);
+          if (antes[k] < 3 && lvFaltas(k) >= 3)
+            avisa(
+              k,
+              `Sua pontuação foi descontada em ${pl(lvPerdeu(k), 'ponto', 'pontos')} por faltas`,
+            );
+        });
+        re();
+        toast('Chamada salva');
+        return true;
+      },
+    },
+  );
+};
+// Aviso no sino da pessoa (a sessão de quem está logado ou a da pessoa, guardada no "Ver como")
+const avisa = (k, txt) => {
+  const a = k === ME ? S.noti : Object.values(SES).find((s) => s.me === k)?.noti;
+  a?.unshift(['Onboarding', txt, 'campanha-onboarding', 1]);
+};
+
 // Ranking: só quem participa, só nome e pontos; o empate fica empatado
 const lvAviso = () =>
   `<section class="card lvav">${ic('shield-check')}<div class="st12"><h2>Antes de ver o ranking</h2><p>O ranking mostra o seu <b>nome e a sua pontuação</b> para quem participa do seu onboarding e para quem cuida dele. O e-mail não aparece.</p><ul><li><b>Para quê:</b> acompanhar a integração da turma e a gamificação.</li></ul><div>${bt('Entendi, ver o ranking', 'lv-ciente', '', 'eye')}</div></div></section>`;
@@ -945,6 +1046,7 @@ V['campanha-onboarding'] = () => {
     abas = [
       ['cron', 'Cronograma'],
       ['fix', 'Entregas'],
+      ['pres', 'Presença'],
       ['gam', 'Gamificação'],
       ...(ed ? [['conf', 'Conferência e pódio']] : []),
       ...(S.role === 'admin' ? [['camp', 'Campanhas']] : []),
@@ -954,12 +1056,12 @@ V['campanha-onboarding'] = () => {
     band(
       CAMP.n,
       ed
-        ? `Cronograma, entregas, gamificação e pódio. Responsável: ${per(CAMP.resp).n}.`
-        : 'Seu onboarding: os encontros da turma, as entregas de cada encontro, o ranking e as tarefas de recepção.',
+        ? `Cronograma, entregas, presença, gamificação e pódio. Responsável: ${per(CAMP.resp).n}.`
+        : 'Seu onboarding: os encontros da turma, as entregas de cada encontro, a presença, o ranking e as tarefas de recepção.',
       { ics: ['flag', 'calendar', 'trophy'], seed: 91 },
     ) +
     tabs('lv', abas, t) +
-    `<div class="wrap">${{ cron: lvCron, fix: lvFix, gam: lvGam, conf: lvConfTab, camp: lvCampTab }[t]()}</div>`
+    `<div class="wrap">${{ cron: lvCron, fix: lvFix, pres: lvPres, gam: lvGam, conf: lvConfTab, camp: lvCampTab }[t]()}</div>`
   );
 };
 
@@ -1053,6 +1155,32 @@ const campAcoes = (re) => ({
     lvEntForm(id, re);
   },
   'lv-ents': ([id]) => (campEdita() ? lvEntsAdmin(id) : null),
+  'lv-ch': ([id]) => {
+    if (!campEdita()) return toast('Só quem cuida do onboarding faz a chamada.', null, 1);
+    if (by(CAMP.ev, id).d > HOJE) return toast('A chamada abre no dia do encontro.', null, 1);
+    lvChamada(id, re);
+  },
+  'lv-desc': () => {
+    if (
+      !need([
+        [
+          'lv-dv',
+          'Digite um valor de 0 a 100.',
+          (x) => x !== '' && Number.isInteger(+x) && +x >= 0 && +x <= 100,
+        ],
+      ])
+    )
+      return;
+    const v = +$('#lv-dv').value;
+    if (v === CAMP.desc) return toast('O valor já é esse.');
+    CAMP.desc = v;
+    lvLog(
+      'Mudou o desconto por faltas',
+      `${pl(v, 'ponto', 'pontos')} na 3ª falta não justificada; pontos recalculados`,
+    );
+    re();
+    toast('Valor salvo e pontos recalculados');
+  },
   'lv-lc': ([id]) => {
     S.page.lc = id;
     re();
