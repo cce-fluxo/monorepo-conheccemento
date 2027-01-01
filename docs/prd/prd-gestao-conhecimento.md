@@ -60,14 +60,18 @@ São sete papéis, e todos exigem login.
 
 O Trainee é o Membro vinculado a uma leva. Para o Trainee e para o Admin de onboarding geral, as permissões abaixo valem só dentro da leva da pessoa. O Admin tem escopo global, em todas as levas. Quem não está na tabela, ou não pertence à leva, não tem acesso: o padrão é negar.
 
-| Ação                                                       | Externo | Membro, Instrutor e Líder ou Curador fora da leva | Trainee          | Admin de onboarding geral | Admin de onboarding técnico | Admin |
-| ---------------------------------------------------------- | ------- | ------------------------------------------------- | ---------------- | ------------------------- | --------------------------- | ----- |
-| Ver o cronograma da leva                                   | Não     | Não                                               | Sim, da sua leva | Sim, da sua leva          | A definir (D18)             | Sim   |
-| Ver o ranking da leva                                      | Não     | Não                                               | Sim, da sua leva | Sim, da sua leva          | Não                         | Sim   |
-| Marcar e desmarcar tarefas de gamificação                  | Não     | Não                                               | Sim, as próprias | Não                       | Não                         | Não   |
-| Criar e editar cronograma, tarefas de gamificação e pontos | Não     | Não                                               | Não              | Sim, da sua leva          | A definir (D18)             | Sim   |
-| Fechar o pódio                                             | Não     | Não                                               | Não              | Sim, da sua leva          | Não                         | Sim   |
-| Criar levas e atribuir responsáveis                        | Não     | Não                                               | Não              | Não                       | Não                         | Sim   |
+| Ação                                                                                      | Externo | Membro, Instrutor e Líder ou Curador fora da leva | Trainee          | Admin de onboarding geral | Admin de onboarding técnico | Admin |
+| ----------------------------------------------------------------------------------------- | ------- | ------------------------------------------------- | ---------------- | ------------------------- | --------------------------- | ----- |
+| Ver o cronograma da leva                                                                  | Não     | Não                                               | Sim, da sua leva | Sim, da sua leva          | A definir (D18)             | Sim   |
+| Ver o ranking da leva                                                                     | Não     | Não                                               | Sim, da sua leva | Sim, da sua leva          | Não                         | Sim   |
+| Marcar e desmarcar tarefas de gamificação                                                 | Não     | Não                                               | Sim, as próprias | Não                       | Não                         | Não   |
+| Criar e editar cronograma, entregas, tarefas de gamificação, pontos e desconto por faltas | Não     | Não                                               | Não              | Sim, da sua leva          | A definir (D18)             | Sim   |
+| Enviar as próprias entregas                                                               | Não     | Não                                               | Sim, as próprias | Não                       | Não                         | Não   |
+| Ver os envios das entregas                                                                | Não     | Não                                               | Sim, os próprios | Sim, da sua leva          | Não                         | Sim   |
+| Fazer a chamada e justificar faltas                                                       | Não     | Não                                               | Não              | Sim, da sua leva          | Não                         | Sim   |
+| Ver a presença e as faltas                                                                | Não     | Não                                               | Sim, as próprias | Sim, da sua leva          | Não                         | Sim   |
+| Fechar o pódio                                                                            | Não     | Não                                               | Não              | Sim, da sua leva          | Não                         | Sim   |
+| Criar levas e atribuir responsáveis                                                       | Não     | Não                                               | Não              | Não                       | Não                         | Sim   |
 
 "A definir (D18)" quer dizer que o perfil existe, mas o que ele vê e edita depende da estrutura do onboarding técnico. A gamificação é só do onboarding geral. Até a D18 ser decidida, o Admin de onboarding técnico não tem nenhuma permissão.
 
