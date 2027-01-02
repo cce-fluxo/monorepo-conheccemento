@@ -57,6 +57,7 @@
       ['membro', 'Membro'],
       ['trainee', 'Trainee'],
       ['onb', 'Admin de onboarding'],
+      ['buddy', 'Buddy'],
       ['fora', 'Membro fora de onboarding'],
       ['visitante', 'Visitante'],
     ],
@@ -65,6 +66,7 @@
       membro: 'home',
       trainee: 'campanha-onboarding',
       onb: 'campanha-onboarding',
+      buddy: 'campanha-onboarding',
       fora: 'campanha-onboarding',
       visitante: 'portal-externo',
     };
@@ -303,7 +305,7 @@
     menu(0);
     clearInterval(tick);
     S.vrun = 0;
-    const rv = location.hash.match(/^#ver-(admin|membro|trainee|onb|fora|visitante)$/);
+    const rv = location.hash.match(/^#ver-(admin|membro|trainee|onb|buddy|fora|visitante)$/);
     if (rv) {
       setRole(rv[1]);
       history.replaceState(null, '', '#' + INICIO[rv[1]]);
@@ -847,6 +849,7 @@
       go('home');
     },
     ...campAcoes(re),
+    ...budAcoes(re),
     nav: ([k], b) => pop(b, MENU[k](), k !== 'me'),
     close: closeDlg,
     pal,
