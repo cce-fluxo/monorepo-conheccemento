@@ -158,7 +158,7 @@ const CAMP = {
       '',
       'https://meet.google.com/ppp-qqqq-rrr',
       '',
-      'Traga as suas dúvidas sobre as entregas e as tarefas do onboarding.',
+      'Traga as suas dúvidas sobre as entregas do onboarding.',
     ],
     [
       'e7',
@@ -503,7 +503,7 @@ const lvLinha = (i, t, v, copia) =>
 const lvEvFix = (id) => {
   const L = CAMP.fix.filter((t) => t.ev === id);
   if (!L.length) return '';
-  return `<section aria-label="Entregas deste encontro"><h3 style="font-size:16px;margin-bottom:8px">${pl(L.length, 'entrega', 'entregas')}</h3>${L.map((t) => `<div class="li"><span class="gr">${esc(t.t)}</span><span class="sm t2 nw">Prazo ${dm(t.pz).slice(0, 5)}</span></div>`).join('')}<div style="margin-top:12px">${bt('Ver na aba Entregas', 'lv-ver-tar:' + id, 'o', 'list-checks')}</div></section>`;
+  return `<section aria-label="Entregas deste encontro"><h3 style="font-size:16px;margin-bottom:8px">${pl(L.length, 'entrega', 'entregas')}</h3>${L.map((t) => `<div class="li"><span class="gr">${esc(t.t)}</span><span class="sm t2 nw">Prazo ${dm(t.pz).slice(0, 5)}</span></div>`).join('')}<div style="margin-top:12px">${bt('Ver na aba Entregas', 'lv-ver-ent:' + id, 'o', 'list-checks')}</div></section>`;
 };
 const lvEvento = (id) => {
   const e = by(CAMP.ev, id);
@@ -710,7 +710,7 @@ const lvFixItem = (t, ed) => {
     nEnt = CAMP.ps.filter((k) => CAMP.ent[k]?.[t.id]).length,
     sit = lvFixSt(t, ed),
     rel = !ed && (sit === 'at' || sit === 'pe') ? `, ${fixRel(t.pz)}` : '';
-  return `<div class="li lvt lvf ${sit}"><span class="lvq">${ic('file-text')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(t.d)}</span><span class="lvm"><span>${ic('calendar', 's')} <button type="button" class="lvb" data-a="lv-ev:${e.id}">${esc(e.t)}</button></span><span>${ic('clock', 's')} Prazo ${dm(t.pz).slice(0, 5)}${rel}</span>${t.enun ? `<span>${ic('link', 's')} ${lvLink(t.enun, 'Enunciado ou case')}</span>` : ''}${t.g ? bg('Em grupo', 'in') : ''}${fixBg(sit, ed)}</span></span>${ed ? `<span class="sm nw t2">${nEnt} de ${CAMP.ps.length} enviaram</span>${bt('Envios', 'lv-ents:' + t.id, 'o p', 'inbox')}${ib('pencil', 'Editar a tarefa', 'lv-f-ed:' + t.id)}${ib('trash-2', 'Remover a tarefa', 'lv-f-rm:' + t.id)}` : noCamp(ME) ? bt(a ? 'Ver envio' : 'Enviar', 'lv-ent:' + t.id, 'o p', 'upload') : ''}</div>`;
+  return `<div class="li lvt lvf ${sit}"><span class="lvq">${ic('file-text')}</span><span class="gr"><span class="tt">${esc(t.t)}</span><span class="sm t2" style="display:block">${esc(t.d)}</span><span class="lvm"><span>${ic('calendar', 's')} <button type="button" class="lvb" data-a="lv-ev:${e.id}">${esc(e.t)}</button></span><span>${ic('clock', 's')} Prazo ${dm(t.pz).slice(0, 5)}${rel}</span>${t.enun ? `<span>${ic('link', 's')} ${lvLink(t.enun, 'Enunciado ou case')}</span>` : ''}${t.g ? bg('Em grupo', 'in') : ''}${fixBg(sit, ed)}</span></span>${ed ? `<span class="sm nw t2">${nEnt} de ${CAMP.ps.length} enviaram</span>${bt('Envios', 'lv-ents:' + t.id, 'o p', 'inbox')}${ib('pencil', 'Editar a entrega', 'lv-f-ed:' + t.id)}${ib('trash-2', 'Remover a entrega', 'lv-f-rm:' + t.id)}` : noCamp(ME) ? bt(a ? 'Ver envio' : 'Enviar', 'lv-ent:' + t.id, 'o p', 'upload') : ''}</div>`;
 };
 // Pop-up das entregas de hoje: avisa que vencem hoje e leva ao envio
 const lvFixInfo = (ids) => {
@@ -746,7 +746,7 @@ const lvFix = () => {
     const B = evsTodos()
       .map((e) => [e, T.filter((t) => t.ev === e.id)])
       .filter(([, L]) => L.length);
-    return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${
+    return `<div id="lv-entregas" tabindex="-1" class="st16">${topo}${
       B.map(([e, L]) => {
         const tot = L.length * CAMP.ps.length,
           fei = L.reduce((a, t) => a + CAMP.ps.filter((k) => CAMP.ent[k]?.[t.id]).length, 0),
@@ -766,7 +766,7 @@ const lvFix = () => {
       at.length + pe.length
         ? `<section class="card lvsum ac"><p class="b">${[at.length ? pl(at.length, 'atrasada', 'atrasadas') : '', pe.length ? pl(pe.length, 'pendente', 'pendentes') : ''].filter(Boolean).join(', ')}.</p><p class="sm">${at.length ? `Mais antiga: ${esc(at[0].t)}, ${fixRel(at[0].pz)}.` : `Próximo prazo: ${esc(prox.t)}, ${dm(prox.pz).slice(0, 5)} (${fixRel(prox.pz)}).`}</p></section>`
         : `<section class="card lvsum en"><p class="b">Tudo em dia.</p><p class="sm">Nenhuma entrega atrasada ou pendente.</p></section>`;
-  return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${resumo}${
+  return `<div id="lv-entregas" tabindex="-1" class="st16">${topo}${resumo}${
     at.length + pe.length
       ? `<section class="card flush lvfx"><header><h2>O que fazer</h2></header>${lvFixGrupo('at', 'Atrasadas', at, (t) => lvFixItem(t, 0))}${lvFixGrupo('pe', 'Pendentes', pe, (t) => lvFixItem(t, 0))}</section>`
       : ''
@@ -817,7 +817,7 @@ const lvFixForm = (id, re) => {
         ? 'Já há envios, então o tipo não muda mais.'
         : 'Em grupo: quem envia escolhe os colegas que fizeram junto.',
     )}</div>`,
-    `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">Salvar tarefa</button>`,
+    `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">Salvar entrega</button>`,
     {
       ok: () => {
         const ev = (v) => by(CAMP.ev, v);
@@ -830,7 +830,7 @@ const lvFixForm = (id, re) => {
               'Escolha o prazo, no dia do encontro ou depois.',
               (v) => !!v && (!ev($('#ff-e').value) || v >= ev($('#ff-e').value).d),
             ],
-            ['ff-d', 'Escreva a descrição da tarefa.'],
+            ['ff-d', 'Escreva a descrição da entrega.'],
             ['ff-a', 'O link precisa começar com https://.', (v) => !v.trim() || httpsOk(v)],
           ])
         )
@@ -846,7 +846,7 @@ const lvFixForm = (id, re) => {
         t.id ? Object.assign(t, n) : CAMP.fix.push({ id: 'f' + Date.now(), ...n });
         lvLog(t.id ? 'Alterou a entrega' : 'Criou a entrega', n.t);
         re();
-        toast('Tarefa salva');
+        toast('Entrega salva');
         return true;
       },
     },
@@ -1311,7 +1311,7 @@ const campAcoes = (re) => ({
         CAMP.fix = CAMP.fix.filter((x) => x !== t);
         lvLog('Removeu a entrega', t.t);
         re();
-        toast('Tarefa removida');
+        toast('Entrega removida');
       },
     );
   },
@@ -1357,13 +1357,13 @@ const campAcoes = (re) => ({
     S.page.lc = id;
     re();
   },
-  // Do pop-up do encontro para a seção de tarefas, já filtrada pelo encontro
-  'lv-ver-tar': ([id]) => {
+  // Do pop-up do encontro para a seção de entregas, já filtrada pelo encontro
+  'lv-ver-ent': ([id]) => {
     closeDlg();
     Object.assign(S.page, { lv: 'fix', lc: id, lf: 'Pendentes' });
     re();
-    $('#lv-tar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    $('#lv-tar')?.focus({ preventScroll: true });
+    $('#lv-entregas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('#lv-entregas')?.focus({ preventScroll: true });
   },
   'lv-t-rm': ([id]) => {
     const t = by(CAMP.tar, id);
