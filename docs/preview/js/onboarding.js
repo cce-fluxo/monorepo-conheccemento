@@ -1128,6 +1128,8 @@ V['campanha-onboarding'] = () => {
                 ['bud', 'Buddies'],
               ]
             : []),
+          // O Admin também pode ser buddy: aí ganha o Acompanhamento dos trainees dele
+          ...(ed && ehBuddy(ME) ? [['acomp', 'Acompanhamento']] : []),
           ...(S.role === 'admin' ? [['camp', 'Campanhas']] : []),
         ],
     t = abas.some((a) => a[0] === tab) ? tab : 'cron';
