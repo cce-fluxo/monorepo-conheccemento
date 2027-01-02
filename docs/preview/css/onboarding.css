@@ -611,3 +611,17 @@ input[type='time'] {
   background: var(--ob-ok);
   color: var(--ob-on);
 }
+
+/* Presença no celular: a linha do encontro quebra em vez de espremer o título */
+@media (max-width: 560px) {
+  .st16 .li {
+    flex-wrap: wrap;
+  }
+  .st16 .li > .gr {
+    flex: 1 1 calc(100% - 72px);
+    min-width: 0;
+  }
+  .st16 .li > .bt {
+    flex: 1 1 100%;
+  }
+}
