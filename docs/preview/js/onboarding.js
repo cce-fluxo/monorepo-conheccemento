@@ -1565,7 +1565,7 @@ P.camila = {
   n: 'Camila Prado',
   c: 'CCE',
   cg: 'Coordenadora de pessoas',
-  r: 'Admin de onboarding',
+  r: 'Membro',
   ac: 'há 20 min',
   st: 'Ativo',
   pts: 180,
