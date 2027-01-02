@@ -30,7 +30,7 @@ e o [RoPA](ropa.md) já trazem as propostas; nada aqui está decidido.
 ## 5. Retenção
 
 - **Anotações do buddy (BUD-08):** retidas 1 mês depois do encerramento da leva e eliminadas. O prazo é suficiente para o titular exercer o direito de acesso?
-- **Anonimização:** o nome é anonimizado 1 ano depois do encerramento da leva (LEV-06). Confirmar o prazo.
+- **Anonimização:** o nome é anonimizado 1 mês depois do encerramento da leva (LEV-06). Confirmar o prazo.
 - **Pódio e auditoria:** qual o prazo (D20)?
 
 ## 6. Autoridades
