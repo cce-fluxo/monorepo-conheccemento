@@ -625,3 +625,27 @@ input[type='time'] {
     flex: 1 1 100%;
   }
 }
+
+/* Ações raras do encontro ficam recolhidas, para o pop-up não ficar carregado */
+.lvmais {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.lvmais summary {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink2);
+  list-style: none;
+}
+.lvmais summary::-webkit-details-marker {
+  display: none;
+}
+.lvmais[open] summary svg {
+  transform: rotate(180deg);
+}
+.lvmais .acts {
+  margin-top: 12px;
+}
