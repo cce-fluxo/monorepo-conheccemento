@@ -380,7 +380,8 @@ const CAMPS = [
 // Quem pode o quê
 const campEdita = () => S.role === 'admin' || (S.role === 'onb' && ME === CAMP.resp),
   noCamp = (k) => CAMP.ps.includes(k),
-  podeCamp = () => campEdita() || noCamp(ME);
+  // O buddy (de fora da leva) também entra, só para ler e acompanhar os seus trainees
+  podeCamp = () => campEdita() || noCamp(ME) || ehBuddy(ME);
 // Quem está em cada campanha: cada pessoa fica em uma só
 const campPs = (c) => (c.id === CAMP.id ? CAMP.ps : c.eq || []),
   campDe = (k) => CAMPS.find((c) => c.st !== 'Encerrada' && campPs(c).includes(k));
@@ -875,6 +876,7 @@ const lvEntForm = (id, re) => {
             ? `${nomes(gr)} enviaram a entrega “${t.t}”`
             : `${per(ME).n} enviou a entrega “${t.t}”`,
         );
+        avisaEnvio(t.g ? gr : [ME], t.t);
         re();
         toast('Envio feito');
         return true;
@@ -974,6 +976,8 @@ const lvChamada = (id, re) => {
         P0.forEach((k) => {
           if (antes[k] < 3 && lvFaltas(k) >= 3 && !CAMP.av3.has(k)) {
             CAMP.av3.add(k);
+            // O buddy fica sabendo da falta, sem os pontos
+            avisaBuddy(k, `${per(k).n} chegou à 3ª falta não justificada`);
             avisa(
               k,
               `3ª falta não justificada: ${lvPerdeu(k) ? `sua pontuação foi descontada em ${pl(lvPerdeu(k), 'ponto', 'pontos')}` : 'o desconto por faltas foi aplicado'}`,
@@ -1105,32 +1109,47 @@ const lvCampTab = () =>
 
 V['campanha-onboarding'] = () => {
   const ed = campEdita(),
+    bd = !ed && !noCamp(ME) && ehBuddy(ME),
     tab = st('lv', 'cron'),
-    abas = [
-      ['cron', 'Cronograma'],
-      ['fix', 'Entregas'],
-      ...(ed ? [['pres', 'Presença']] : []),
-      ['gam', 'Gamificação'],
-      ...(ed ? [['conf', 'Conferência']] : []),
-      ...(S.role === 'admin' ? [['camp', 'Campanhas']] : []),
-    ],
+    abas = bd
+      ? [
+          ['cron', 'Cronograma'],
+          ['fix', 'Entregas'],
+          ['acomp', 'Acompanhamento'],
+        ]
+      : [
+          ['cron', 'Cronograma'],
+          ['fix', 'Entregas'],
+          ...(ed ? [['pres', 'Presença']] : []),
+          ['gam', 'Gamificação'],
+          ...(ed
+            ? [
+                ['conf', 'Conferência'],
+                ['bud', 'Buddies'],
+              ]
+            : []),
+          ...(S.role === 'admin' ? [['camp', 'Campanhas']] : []),
+        ],
     t = abas.some((a) => a[0] === tab) ? tab : 'cron';
   return (
     band(
       CAMP.n,
       ed
         ? `Cronograma, entregas, presença, gamificação e pódio. Responsável: ${per(CAMP.resp).n}.`
-        : 'Seu onboarding: os encontros da turma, as entregas de cada encontro, o ranking e as tarefas de recepção.',
+        : bd
+          ? `Você acompanha ${pl(seusTrainees(ME).length, 'trainee', 'trainees')}: o cronograma, as entregas e as faltas deles, e os seus check-ins.`
+          : 'Seu onboarding: os encontros da turma, as entregas de cada encontro, o ranking e as tarefas de recepção.',
       { ics: ['flag', 'calendar', 'trophy'], seed: 91 },
     ) +
     tabs('lv', abas, t) +
-    `<div class="wrap">${{ cron: lvCron, fix: lvFix, pres: lvPres, gam: lvGam, conf: lvConfTab, camp: lvCampTab }[t]()}</div>`
+    `<div class="wrap">${{ cron: lvCron, fix: bd ? lvFixBud : lvFix, acomp: lvBudAcomp, pres: lvPres, gam: lvGam, conf: lvConfTab, bud: lvBudTab, camp: lvCampTab }[t]()}</div>`
   );
 };
 
 // Cartão da Home: resumo do onboarding para quem participa dele ou cuida dele
 const campCard = () => {
   if (!podeCamp()) return '';
+  if (!campEdita() && !noCamp(ME)) return budHome();
   const ed = campEdita(),
     px = evs().find((e) => e.d >= HOJE),
     R = lvRank().find((r) => r.k === ME);
@@ -1169,7 +1188,7 @@ const campAterrissa = (rota) => {
     if (!e || vistoHoje.has(k)) return;
     vistoHoje.add(k);
     lvEvento(e.id);
-  } else if (aba === 'fix' && !campEdita()) {
+  } else if (aba === 'fix' && !campEdita() && noCamp(ME)) {
     // Entregas que vencem hoje e ainda não foram enviadas
     const L = CAMP.fix.filter((t) => t.pz === HOJE && !CAMP.ent[ME]?.[t.id]),
       k = `fix:${ME}:${L.map((t) => t.id).join(',')}`;
@@ -1418,13 +1437,17 @@ const campAcoes = (re) => ({
         .map((k) => {
           const o = campDe(k),
             fora = o && o !== l;
-          return `<label class="ck"><input type="checkbox" name="nl-p" value="${esc(k)}" ${eq.includes(k) ? 'checked' : ''} ${fora ? 'disabled' : ''}><span>${esc(per(k).n)} <span class="sm t2">${per(k).c}${fora ? `, já está em ${esc(o.n)}` : ''}</span></span></label>`;
+          // Uma só função por pessoa na leva (LEV-08): quem já é buddy dela não aparece como trainee
+          const eBud = l?.id === CAMP.id && ehBuddy(k);
+          return `<label class="ck"><input type="checkbox" name="nl-p" value="${esc(k)}" data-fx="${fora || eBud ? 1 : 0}" ${eq.includes(k) ? 'checked' : ''} ${fora || eBud ? 'disabled' : ''}><span>${esc(per(k).n)} <span class="sm t2">${per(k).c}${fora ? `, já está em ${esc(o.n)}` : eBud ? ', já é buddy desta campanha' : ''}</span></span></label>`;
         })
         .join(''),
-      resps = ativos.map(([k, p]) => [k, `${p.n}, ${p.cg} da ${p.c}`]);
+      resps = ativos
+        .filter(([k]) => !(l?.id === CAMP.id && ehBuddy(k)))
+        .map(([k, p]) => [k, `${p.n}, ${p.cg} da ${p.c}`]);
     modal(
       l ? 'Editar campanha de onboarding' : 'Nova campanha de onboarding',
-      `<div class="st12">${field('nl-n', 'Nome', `<input id="nl-n" type="text" value="${esc(m.n)}">`)}<div class="g2">${field('nl-i', 'Início', `<input id="nl-i" type="date" value="${iso(m.ini)}">`)}${field('nl-f', 'Fim', `<input id="nl-f" type="date" value="${iso(m.fim)}">`)}</div>${field('nl-r', 'Admin de onboarding geral (responsável)', sel('nl-r', 'Responsável', resps, l ? l.resp : CAMP.resp), 'Quem for escolhido ganha o acesso de edição desta campanha na hora.')}<div class="fd"><label for="nl-q">Trainees</label><input id="nl-q" type="search" placeholder="Buscar pessoa"><div class="lvpl" role="group" aria-label="Trainees">${lista}</div><span class="sm t2">Cada pessoa fica em uma campanha só.</span></div></div>`,
+      `<div class="st12">${field('nl-n', 'Nome', `<input id="nl-n" type="text" value="${esc(m.n)}">`)}<div class="g2">${field('nl-i', 'Início', `<input id="nl-i" type="date" value="${iso(m.ini)}">`)}${field('nl-f', 'Fim', `<input id="nl-f" type="date" value="${iso(m.fim)}">`)}</div>${field('nl-r', 'Admin de onboarding geral (responsável)', sel('nl-r', 'Responsável', resps, l ? l.resp : CAMP.resp), 'Quem for escolhido ganha o acesso de edição desta campanha na hora.')}<div class="fd"><label for="nl-q">Trainees</label><input id="nl-q" type="search" placeholder="Buscar pessoa"><div class="lvpl" role="group" aria-label="Trainees">${lista}</div><span class="sm t2">Cada pessoa fica em uma campanha só e tem uma só função nela: quem é o responsável ou o buddy não é trainee.</span></div></div>`,
       `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">${l ? 'Salvar campanha' : 'Criar campanha'}</button>`,
       {
         ok: () => {
@@ -1446,6 +1469,10 @@ const campAcoes = (re) => ({
             antes = l ? [...campPs(l)] : [],
             respAntes = l?.resp,
             nomes = (L) => L.map((k) => per(k).n).join(', ');
+          if (ps.includes(resp)) {
+            bad('nl-r', 'O responsável não pode ser trainee da mesma campanha.');
+            return false;
+          }
           if (l) {
             Object.assign(l, n, { resp });
             if (l.id === CAMP.id) Object.assign(CAMP, n, { resp, ps });
@@ -1458,6 +1485,12 @@ const campAcoes = (re) => ({
             menos = antes.filter((k) => !ps.includes(k));
           if (mais.length) lvLog('Vinculou ao onboarding', `${nomes(mais)}, em ${n.n}`);
           if (menos.length) lvLog('Removeu do onboarding', `${nomes(menos)}, de ${n.n}`);
+          // Quem sai de uma campanha ativa perde o buddy e a conferência; os dados dele ficam guardados (LEV-06)
+          if (l?.id === CAMP.id)
+            menos.forEach((k) => {
+              delete CAMP.bud[k];
+              CAMP.conf.delete(k);
+            });
           SES.onb.me = CAMP.resp;
           re();
           toast(l ? 'Campanha salva' : 'Campanha criada. A atual só encerra quando esta começar.');
@@ -1465,6 +1498,14 @@ const campAcoes = (re) => ({
         },
       },
     );
+    // O responsável escolhido não pode ser trainee: a caixa dele fica desligada
+    const sinc = () =>
+      $$('input[name=nl-p]').forEach((x) => {
+        if (x.value === $('#nl-r').value) x.checked = false;
+        x.disabled = x.dataset.fx === '1' || x.value === $('#nl-r').value;
+      });
+    $('#nl-r').addEventListener('change', sinc);
+    sinc();
     $('#nl-q').addEventListener('input', (e) => {
       const q = norm(e.target.value);
       $$('.lvpl .ck').forEach((x) => (x.hidden = !norm(x.textContent).includes(q)));
@@ -1501,6 +1542,8 @@ const campAcoes = (re) => ({
           pres: {},
           cientD: new Set(),
           av3: new Set(),
+          bud: {},
+          notas: {},
           conf: new Set(),
           podio: null,
           log: [],
