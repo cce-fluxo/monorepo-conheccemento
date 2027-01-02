@@ -21,6 +21,7 @@ e o [RoPA](ropa.md) já trazem as propostas; nada aqui está decidido.
 - **Anotações confidenciais (BUD-07):** o trainee não vê o conteúdo e pede o acesso ao Encarregado, com justificativa. Essa restrição ao direito de acesso (arts. 9 e 18) é aceitável? Quais exceções o jurídico reconhece?
 - **Faltas (PRE-06 e LEV-05):** o trainee não vê as faltas na plataforma, mas exporta a presença como titular. Isso é coerente? Ou ele deve ver as próprias faltas?
 - **Exportação (LEV-05):** as anotações ficam fora da exportação da plataforma. Isso basta se o acesso vier pelo Encarregado?
+- **Documento de registros (BUD-07):** a plataforma gera um documento com todos os check-ins do trainee e o registro de quem os criou, corrigiu, apagou e pediu o documento, e isso é a única forma de lê-las fora do buddy. Quem pode gerá-lo (o Encarregado ou o Admin a pedido dele)? Em que formato, e com que prazo de resposta ao titular?
 
 ## 4. Transparência
 
