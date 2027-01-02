@@ -30,7 +30,7 @@ Todos exigem login: **Externo**, **Membro**, **Instrutor** (cria cursos como ras
 **Líder ou Curador** (aprova e mantém o conteúdo da sua Coordenação, abre campanhas), **Admin**
 (perfil de desenvolvedor), **Admin de onboarding geral** (cuida de uma leva: cronograma, tarefas,
 pontos e pódio) e **Admin de onboarding técnico** (perfil criado; estrutura e permissões a definir).
-O trainee é um Membro vinculado a uma leva.
+O trainee é um Membro vinculado a uma leva. O buddy é um Membro de fora da leva que acompanha alguns trainees.
 
 Visibilidade do conteúdo: _Interno geral_ (qualquer membro), _Restrito à Coordenação_ (só quem tem
 vínculo) e _Externo_ (só o curso da campanha e materiais públicos). O vínculo com a Coordenação vem
@@ -60,7 +60,7 @@ favoritos, comentários, restauração de versões e verificação pública do c
   só no onboarding geral. Cada encontro pode ter entregas, individuais ou em grupo (o trainee envia um link, sem pontos) e uma
   lista de presença: na 3ª falta não justificada o trainee perde pontos uma vez, com aviso, e a
   pontuação nunca fica abaixo de zero. O sino (sem e-mail) avisa o trainee do encontro, das entregas
-  pendentes e, só na 3ª falta, do desconto, e o Admin de onboarding geral dos envios; não há aviso de gamificação.
+  pendentes e, só na 3ª falta, do desconto, e o Admin de onboarding geral dos envios; não há aviso de gamificação. Cada trainee tem 1 buddy, designado pelo Admin de onboarding geral, que só lê o cronograma, as entregas e as faltas dos seus trainees (sem gamificação) e escreve anotações confidenciais numa seção de acompanhamento: nem o trainee nem o admin as veem, o trainee pede o acesso ao Encarregado com justificativa, e elas ficam 1 mês depois da leva.
 - Toda doc nova só é publicada após aprovação do líder da Coordenação responsável ou do Admin.
 - Conteúdo tem uma Coordenação responsável e pode ter outras relacionadas.
 - Conteúdo restrito não aparece na busca, em listas nem por URL direta sem vínculo.
@@ -95,10 +95,10 @@ Bloqueiam o desenvolvimento da Fase 1:
 - **D11:** quem desenvolve, com qual tecnologia e prazo (comparar construir do zero com adaptar ferramenta pronta).
 
 Pendentes: **D15** (prazo da primeira entrega, com o responsável), **D20** (base legal e prazos de
-retenção do onboarding, inclusive presença e faltas, com o Encarregado).
+retenção do onboarding, inclusive presença, faltas e o acompanhamento do buddy, com o Encarregado).
 
 Pendentes para depois: **D5** (o que migra do acervo antes do piloto), **D12** (duração e conteúdo
 da trilha de cursos de onboarding), **D13** (conferência do doc gerado por IA, recomendação: segue a
 regra de aprovação) e **D18** (estrutura e permissões do onboarding técnico). D1, D3, D4, D6, D7, D8,
-D9, D14, D16, D17, D21, D22 e D23 já estão decididas no PRD. A D19 (entregas de capacitação) está decidida no
+D9, D14, D16, D17, D21, D22, D23 e D24 já estão decididas no PRD. A D19 (entregas de capacitação) está decidida no
 protótipo e falta confirmar com o responsável.
