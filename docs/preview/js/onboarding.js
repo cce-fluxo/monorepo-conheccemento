@@ -319,6 +319,8 @@ const CAMP = {
   desc: 20,
   pres: {},
   cientD: new Set(),
+  // Quem já recebeu o aviso da 3ª falta: o aviso sai uma vez, mesmo que a chamada seja corrigida e a 3ª falta volte
+  av3: new Set(),
   conf: new Set(),
   podio: null,
   log: [
@@ -346,6 +348,9 @@ CAMP.pres = Object.fromEntries(
       }[e.id];
       return [e.id, Object.fromEntries(CAMP.ps.map((k) => [k, x?.[k] || 'P']))];
     }),
+);
+CAMP.av3 = new Set(
+  CAMP.ps.filter((k) => Object.values(CAMP.pres).filter((p) => p[k] === 'F').length >= 3),
 );
 // Exemplo de entrega em grupo: o mapa das coordenações foi feito pela Larissa e pela Nina (g: 1 é em grupo)
 CAMP.fix.find((t) => t.id === 'f2').g = 1;
@@ -404,6 +409,18 @@ const lvEmpate = () => {
     fora = R.filter((r) => r.pos < b);
   return g.length > 3 - fora.length ? { g, vagas: 3 - fora.length, fora } : null;
 };
+// Pódio fechado trava marcações, chamada, valores e desconto; o Admin pode reabrir (D25)
+const travado = () => {
+    if (!CAMP.podio) return false;
+    toast(
+      'O pódio está fechado. O Admin de onboarding pode reabri-lo na aba Conferência.',
+      null,
+      1,
+    );
+    return true;
+  },
+  // Mudar os pontos de alguém tira a conferência dela (ou de todos, se o valor vale para todos)
+  lvMudou = (k) => (k ? CAMP.conf.delete(k) : CAMP.conf.clear());
 const hora = () => `22/12 ${new Date().toTimeString().slice(0, 5)}`,
   lvLog = (a, d) => {
     CAMP.log.unshift([hora(), ME, a, d]);
@@ -628,6 +645,7 @@ const lvTarForm = (id, re) => {
           d: $('#tf-d').value.trim(),
           h: $('#tf-h').value.trim(),
         };
+        if (t.id && n.n !== t.n) lvMudou();
         t.id ? Object.assign(t, n) : CAMP.tar.push({ id: 't' + Date.now(), ...n });
         lvLog(t.id ? 'Alterou a tarefa' : 'Criou a tarefa', n.t);
         re();
@@ -901,7 +919,7 @@ const lvPresLinha = (e, dir) =>
 const lvPres = () => {
   const L = feitos().reverse();
   const P0 = [...CAMP.ps].sort((a, b) => per(a).n.localeCompare(per(b).n));
-  return `<div class="st16"><section class="card"><header><h2>Desconto por falta</h2></header><div class="lvv">${field('lv-dv', 'Pontos descontados na 3ª falta não justificada', `<input id="lv-dv" type="number" min="0" max="100" value="${CAMP.desc}">`)}${bt('Salvar valor', 'lv-desc', '')}</div><p class="sm t2" style="margin-top:12px">O desconto vale uma vez, na 3ª falta não justificada, e a pontuação nunca fica abaixo de zero. Se o valor mudar, os pontos são recalculados e a mudança fica registrada.</p></section><section class="card"><header><h2>Capacitações</h2></header>${L.map((e) => lvPresLinha(e, `${CAMP.pres[e.id] ? bg(`${pl(CAMP.ps.filter((k) => CAMP.pres[e.id][k] === 'F').length, 'falta', 'faltas')}`, 'in') : bg('Chamada pendente', 'lar', 'clock')}${bt(CAMP.pres[e.id] ? 'Corrigir a chamada' : 'Fazer a chamada', 'lv-ch:' + e.id, 'o p', 'user-check')}`)).join('') || '<p class="t2">Nenhum encontro aconteceu ainda.</p>'}</section><section class="card flush"><header><h2>Faltas da turma</h2></header>${table(
+  return `<div class="st16"><section class="card"><header><h2>Desconto por falta</h2></header><div class="lvv">${field('lv-dv', 'Pontos descontados na 3ª falta não justificada', `<input id="lv-dv" type="number" min="0" max="100" value="${CAMP.desc}">`)}${bt('Salvar valor', 'lv-desc', '')}</div><p class="sm t2" style="margin-top:12px">O desconto vale uma vez, na 3ª falta não justificada, e a pontuação nunca fica abaixo de zero. Se o valor mudar, os pontos são recalculados e a mudança fica registrada.</p></section><section class="card"><header><h2>Encontros</h2></header>${L.map((e) => lvPresLinha(e, `${CAMP.pres[e.id] ? bg(`${pl(CAMP.ps.filter((k) => CAMP.pres[e.id][k] === 'F').length, 'falta', 'faltas')}`, 'in') : bg('Chamada pendente', 'lar', 'clock')}${bt(CAMP.pres[e.id] ? 'Corrigir a chamada' : 'Fazer a chamada', 'lv-ch:' + e.id, 'o p', 'user-check')}`)).join('') || '<p class="t2">Nenhum encontro aconteceu ainda.</p>'}</section><section class="card flush"><header><h2>Faltas</h2></header>${table(
     'Faltas da turma',
     [['Pessoa'], ['Faltas', 'num'], ['Justificadas', 'num'], ['Desconto']],
     P0.map((k) => [
@@ -943,8 +961,10 @@ const lvChamada = (id, re) => {
       ok: () => {
         const antes = Object.fromEntries(P0.map((k) => [k, lvFaltas(k)])),
           n = Object.fromEntries(P0.map((k) => [k, $('#' + idCh(k)).value])),
-          refez = !!CAMP.pres[id];
+          refez = !!CAMP.pres[id],
+          ant = { ...CAMP.pres[id] };
         CAMP.pres[id] = n;
+        P0.filter((k) => (ant[k] || 'P') !== n[k]).forEach((k) => lvMudou(k));
         const nF = P0.filter((k) => n[k] === 'F').length,
           nJ = P0.filter((k) => n[k] === 'J').length;
         lvLog(
@@ -952,11 +972,13 @@ const lvChamada = (id, re) => {
           `${e.t}: ${pl(nF, 'falta', 'faltas')}, ${pl(nJ, 'justificada', 'justificadas')}`,
         );
         P0.forEach((k) => {
-          if (antes[k] < 3 && lvFaltas(k) >= 3)
+          if (antes[k] < 3 && lvFaltas(k) >= 3 && !CAMP.av3.has(k)) {
+            CAMP.av3.add(k);
             avisa(
               k,
               `3ª falta não justificada: ${lvPerdeu(k) ? `sua pontuação foi descontada em ${pl(lvPerdeu(k), 'ponto', 'pontos')}` : 'o desconto por faltas foi aplicado'}`,
             );
+          }
         });
         re();
         toast('Chamada salva');
@@ -1052,7 +1074,7 @@ const lvConfTab = () => {
         ).join('')}</div></section>`
       : ''
   }
-  ${P0 ? '' : `<div class="acts">${bt('Fechar o pódio', 'lv-fechar', '', 'trophy')}${tudo ? '' : '<span class="sm t2">Confira as marcações de todas as pessoas antes.</span>'}</div>`}
+  ${P0 ? `<div class="acts">${bt('Reabrir o pódio', 'lv-reabrir', 'o', 'rotate-ccw')}<span class="sm t2">Com o pódio fechado, as marcações, a chamada, os valores e o desconto ficam travados.</span></div>` : `<div class="acts">${bt('Fechar o pódio', 'lv-fechar', '', 'trophy')}${tudo ? '' : '<span class="sm t2">Confira as marcações de todas as pessoas antes.</span>'}</div>`}
   <section class="card"><header><h2>Registro do onboarding</h2><span class="end sm t2">Quem editou e quando. Não pode ser alterado.</span></header><div class="lvlog">${CAMP.log
     .slice(0, 30)
     .map(
@@ -1170,13 +1192,16 @@ const campAcoes = (re) => ({
         null,
         1,
       );
+    const tinha = !!CAMP.pres[id];
+    if (tinha && CAMP.podio) return travado();
     ask(
       'Remover o encontro?',
-      `“${esc(e.t)}” sai do cronograma de todas as pessoas do onboarding. Fica registrado quem removeu.`,
+      `“${esc(e.t)}” sai do cronograma de todas as pessoas do onboarding.${tinha ? ' A chamada dele será apagada, e as faltas e o desconto de pontos podem mudar.' : ''} Fica registrado quem removeu.`,
       'Remover',
       () => {
         CAMP.ev = CAMP.ev.filter((x) => x !== e);
         delete CAMP.pres[id];
+        if (tinha) lvMudou();
         lvLog('Removeu o encontro', e.t);
         re();
         toast('Encontro removido');
@@ -1187,9 +1212,11 @@ const campAcoes = (re) => ({
     // A pessoa vem sempre da sessão (ME), nunca do pedido
     if (campEdita() || !noCamp(ME))
       return toast('Só quem participa do onboarding marca as próprias tarefas.', null, 1);
+    if (travado()) return;
     const t = by(CAMP.tar, id),
       m = (CAMP.marc[ME] ||= {});
     m[id] ? delete m[id] : (m[id] = hora());
+    lvMudou(ME);
     lvLog(m[id] ? 'Marcou a tarefa' : 'Desmarcou a tarefa', t.t);
     re();
   },
@@ -1220,9 +1247,11 @@ const campAcoes = (re) => ({
   'lv-ch': ([id]) => {
     if (!campEdita()) return toast('Só quem cuida do onboarding faz a chamada.', null, 1);
     if (by(CAMP.ev, id).d > HOJE) return toast('A chamada abre no dia do encontro.', null, 1);
+    if (travado()) return;
     lvChamada(id, re);
   },
   'lv-desc': () => {
+    if (travado()) return;
     if (
       !need([
         [
@@ -1236,6 +1265,7 @@ const campAcoes = (re) => ({
     const v = +$('#lv-dv').value;
     if (v === CAMP.desc) return toast('O valor já é esse.');
     CAMP.desc = v;
+    lvMudou();
     lvLog(
       'Mudou o desconto por faltas',
       `${pl(v, 'ponto', 'pontos')} na 3ª falta não justificada; pontos recalculados`,
@@ -1263,6 +1293,7 @@ const campAcoes = (re) => ({
       'Remover',
       () => {
         CAMP.tar = CAMP.tar.filter((x) => x !== t);
+        lvMudou();
         lvLog('Removeu a tarefa', t.t);
         re();
         toast('Tarefa removida');
@@ -1270,6 +1301,7 @@ const campAcoes = (re) => ({
     );
   },
   'lv-val': () => {
+    if (travado()) return;
     const v = Object.fromEntries(['F', 'M', 'D'].map((n) => [n, +$('#lv-v' + n).value]));
     if (
       !need(
@@ -1284,6 +1316,7 @@ const campAcoes = (re) => ({
     if (['F', 'M', 'D'].every((n) => v[n] === CAMP.val[n]))
       return toast('Os valores já são esses.');
     CAMP.val = v;
+    lvMudou();
     lvLog(
       'Mudou os pontos por nível',
       `Fácil ${v.F}, médio ${v.M}, difícil ${v.D}; pontos recalculados`,
@@ -1334,13 +1367,28 @@ const campAcoes = (re) => ({
     }
     ask(
       'Fechar o pódio?',
-      `${ord.map((k, i) => `${pos(i + 1)} ${esc(per(k).n)}`).join(', ')}. Depois de fechado, o pódio não muda. Fica registrado quem fechou e quando.`,
+      `${ord.map((k, i) => `${pos(i + 1)} ${esc(per(k).n)}`).join(', ')}. Depois de fechado, o pódio não muda, e as marcações, a chamada, os valores e o desconto ficam travados até o Admin de onboarding reabrir. Fica registrado quem fechou e quando.`,
       'Fechar o pódio',
       () => {
         CAMP.podio = { por: ME, quando: hora(), ord };
         lvLog('Fechou o pódio', ord.map((k) => per(k).n).join(', '));
         re();
         toast('Pódio fechado');
+      },
+      0,
+    );
+  },
+  'lv-reabrir': () => {
+    if (!campEdita()) return toast('Só quem cuida do onboarding reabre o pódio.', null, 1);
+    ask(
+      'Reabrir o pódio?',
+      'O pódio deixa de valer, e as marcações, a chamada, os valores e o desconto voltam a poder mudar. Quem tiver os pontos alterados perde a conferência. Fica registrado quem reabriu.',
+      'Reabrir o pódio',
+      () => {
+        lvLog('Reabriu o pódio', CAMP.podio.ord.map((k) => per(k).n).join(', '));
+        CAMP.podio = null;
+        re();
+        toast('Pódio reaberto');
       },
       0,
     );
@@ -1452,6 +1500,7 @@ const campAcoes = (re) => ({
           desc: CAMP.desc,
           pres: {},
           cientD: new Set(),
+          av3: new Set(),
           conf: new Set(),
           podio: null,
           log: [],
