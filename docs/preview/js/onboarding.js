@@ -512,7 +512,7 @@ const lvEvento = (id) => {
   modal(
     esc(e.t),
     `<div class="st12">${e.x ? alertBox('<b>Este encontro foi cancelado.</b> Não tem chamada e não conta falta.', 'wa', 'triangle-alert') : ''}${e.d === HOJE && !e.x ? alertBox(`<b>Este encontro é hoje, às ${e.h}.</b>`, 'hoje', 'calendar') : ''}<p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p>${lvEvFix(e.id)}</div>`,
-    `${ed ? `${e.d <= HOJE && !e.x ? bt('Chamada', 'lv-ch:' + id, 'o', 'user-check') : ''}${e.x ? '' : bt('Cancelar o encontro', 'lv-ev-x:' + id, 'o d', 'x')}${bt('Remover', 'lv-ev-rm:' + id, 'o d', 'trash-2')}${bt('Editar', 'lv-ev-ed:' + id, 'o', 'pencil')}` : ''}${bt('Fechar', 'close')}`,
+    `${ed ? `${e.d <= HOJE && !e.x ? bt('Chamada', 'lv-ch:' + id, 'o', 'user-check') : ''}${e.x ? bt('Reativar o encontro', 'lv-ev-rx:' + id, 'o', 'rotate-ccw') : bt('Cancelar o encontro', 'lv-ev-x:' + id, 'o d', 'x')}${bt('Remover', 'lv-ev-rm:' + id, 'o d', 'trash-2')}${bt('Editar', 'lv-ev-ed:' + id, 'o', 'pencil')}` : ''}${bt('Fechar', 'close')}`,
     { foc: 'footer .bt:last-child' },
   );
 };
@@ -1268,6 +1268,23 @@ const campAcoes = (re) => ({
         re();
         toast('Encontro cancelado');
       },
+    );
+  },
+  'lv-ev-rx': ([id]) => {
+    const e = by(CAMP.ev, id);
+    if (!e || !e.x) return;
+    ask(
+      'Reativar o encontro?',
+      `“${esc(e.t)}” volta ao cronograma, sem a chamada que havia antes. As pessoas do onboarding e os buddies são avisados. Fica registrado quem reativou.`,
+      'Reativar o encontro',
+      () => {
+        e.x = false;
+        lvLog('Reativou o encontro', e.t);
+        lvAvisaTodos(`O encontro “${e.t}” foi reativado para ${dm(e.d).slice(0, 5)}, às ${e.h}`);
+        re();
+        toast('Encontro reativado');
+      },
+      0,
     );
   },
   'lv-tick': ([id]) => {
