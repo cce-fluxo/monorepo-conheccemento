@@ -100,5 +100,4 @@ retenção do onboarding, inclusive presença, faltas e o acompanhamento do budd
 Pendentes para depois: **D5** (o que migra do acervo antes do piloto), **D12** (duração e conteúdo
 da trilha de cursos de onboarding), **D13** (conferência do doc gerado por IA, recomendação: segue a
 regra de aprovação) e **D18** (estrutura e permissões do onboarding técnico). D1, D3, D4, D6, D7, D8,
-D9, D14, D16, D17, D21, D22, D23 e D24 já estão decididas no PRD. A D19 (entregas de capacitação) está decidida no
-protótipo e falta confirmar com o responsável.
+D9, D14, D16, D17, D19, D21, D22, D23 e D24 já estão decididas no PRD.
