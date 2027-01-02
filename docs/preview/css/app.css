@@ -2895,6 +2895,12 @@ span.ckb i {
   gap: 6px;
   align-items: center;
 }
+#cmp .sep {
+  align-self: stretch;
+  width: 1px;
+  margin: 8px 6px;
+  background: #334c66;
+}
 #cmp button:hover {
   background: #334c66;
 }

@@ -54,12 +54,11 @@
     VISIT = ['portal-externo', 'certificados', 'aula', 'convite', 'entrar', 'mapa'];
   const VERS = [
       ['admin', 'Admin'],
-      ['membro', 'Membro'],
-      ['trainee', 'Trainee'],
-      ['onb', 'Admin de onboarding'],
-      ['buddy', 'Buddy'],
-      ['fora', 'Membro fora de onboarding'],
+      ['fora', 'Membro'],
       ['visitante', 'Visitante'],
+      ['trainee', 'Trainee', 1],
+      ['onb', 'Admin de onboarding', 1],
+      ['buddy', 'Buddy', 1],
     ],
     INICIO = {
       admin: 'home',
@@ -67,7 +66,7 @@
       trainee: 'campanha-onboarding',
       onb: 'campanha-onboarding',
       buddy: 'campanha-onboarding',
-      fora: 'campanha-onboarding',
+      fora: 'home',
       visitante: 'portal-externo',
     };
   // Troca a pessoa que está usando o protótipo: guarda o que é dela e carrega o da outra
@@ -134,7 +133,7 @@
             negado(
               'Esta tela é só para quem é da Fluxo',
               'Com o seu convite, você vê o curso liberado e os seus certificados.',
-              `<div class="acts" style="margin-top:8px">${bt('Ir para o meu curso', '#portal-externo')}${b('membro')}</div>`,
+              `<div class="acts" style="margin-top:8px">${bt('Ir para o meu curso', '#portal-externo')}${b('fora')}</div>`,
             )
           : negado(
               'Esta tela é do visitante',
@@ -180,8 +179,15 @@
   }
   function barra() {
     $('#mlg').innerHTML ||= skull();
+    const bts = (g) =>
+      VERS.filter((x) => (x[2] || 0) === g)
+        .map(
+          ([r, t]) =>
+            `<button type="button" data-a="papel:${r}" aria-pressed="${S.role === r && !/entrar|convite/.test(cur[0])}">${t}</button>`,
+        )
+        .join('');
     $('#cmp').innerHTML =
-      `<span>Ver como</span>${VERS.map(([r, t]) => `<button type="button" data-a="papel:${r}" aria-pressed="${S.role === r && !/entrar|convite/.test(cur[0])}">${t}</button>`).join('')}<button type="button" data-a="papel:entrar" aria-pressed="${/entrar|convite/.test(cur[0])}">Login</button>`;
+      `<span>Ver como</span>${bts(0)}<i class="sep" aria-hidden="true"></i><span>Onboarding</span>${bts(1)}<i class="sep" aria-hidden="true"></i><button type="button" data-a="papel:entrar" aria-pressed="${/entrar|convite/.test(cur[0])}">Login</button>`;
   }
   const MENU = {
     co: () =>
