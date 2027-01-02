@@ -29,7 +29,7 @@ partida, e devem ser revistas após o primeiro mês.
 Cinco papéis no sistema, todos com login: **Externo**, **Membro**, **Instrutor** (cria cursos como
 rascunho), **Líder ou Curador** (aprova e mantém o conteúdo da sua Coordenação, abre campanhas) e
 **Admin** (perfil de desenvolvedor). Dentro de uma leva, um Membro também pode ter uma só função:
-**Trainee**, **Buddy** (de fora da leva, acompanha alguns trainees), **Admin de onboarding geral**
+**Trainee**, **Buddy** (de fora da leva, acompanha alguns trainees; o Admin também pode ser), **Admin de onboarding geral**
 (cuida de uma leva: cronograma, tarefas, pontos e pódio) ou **Admin de onboarding técnico**
 (estrutura e permissões a definir). A função vale só dentro da leva, e no sistema a pessoa continua
 sendo Membro.
