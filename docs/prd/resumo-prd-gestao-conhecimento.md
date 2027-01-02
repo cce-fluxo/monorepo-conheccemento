@@ -26,11 +26,13 @@ partida, e devem ser revistas após o primeiro mês.
 
 ## Papéis
 
-Todos exigem login: **Externo**, **Membro**, **Instrutor** (cria cursos como rascunho),
-**Líder ou Curador** (aprova e mantém o conteúdo da sua Coordenação, abre campanhas), **Admin**
-(perfil de desenvolvedor), **Admin de onboarding geral** (cuida de uma leva: cronograma, tarefas,
-pontos e pódio) e **Admin de onboarding técnico** (perfil criado; estrutura e permissões a definir).
-O trainee é um Membro vinculado a uma leva. O buddy é um Membro de fora da leva que acompanha alguns trainees.
+Cinco papéis no sistema, todos com login: **Externo**, **Membro**, **Instrutor** (cria cursos como
+rascunho), **Líder ou Curador** (aprova e mantém o conteúdo da sua Coordenação, abre campanhas) e
+**Admin** (perfil de desenvolvedor). Dentro de uma leva, um Membro também pode ter uma só função:
+**Trainee**, **Buddy** (de fora da leva, acompanha alguns trainees), **Admin de onboarding geral**
+(cuida de uma leva: cronograma, tarefas, pontos e pódio) ou **Admin de onboarding técnico**
+(estrutura e permissões a definir). A função vale só dentro da leva, e no sistema a pessoa continua
+sendo Membro.
 
 Visibilidade do conteúdo: _Interno geral_ (qualquer membro), _Restrito à Coordenação_ (só quem tem
 vínculo) e _Externo_ (só o curso da campanha e materiais públicos). O vínculo com a Coordenação vem
