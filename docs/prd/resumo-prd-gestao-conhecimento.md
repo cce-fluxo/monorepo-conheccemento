@@ -31,7 +31,7 @@ rascunho), **Líder ou Curador** (aprova e mantém o conteúdo da sua Coordenaç
 **Admin** (perfil de desenvolvedor). Dentro de uma leva, um Membro também pode ter uma só função:
 **Trainee**, **Buddy** (de fora da leva, acompanha alguns trainees; o Admin também pode ser), **Admin de onboarding geral**
 (cuida de uma leva: cronograma, tarefas, pontos e pódio) ou **Admin de onboarding técnico**
-(estrutura e permissões a definir). A função vale só dentro da leva, e no sistema a pessoa continua
+(estrutura e permissões a definir). O Admin pode ser Buddy ou Admin de onboarding geral, nunca Trainee. A função vale só dentro da leva, e no sistema a pessoa continua
 sendo Membro.
 
 Visibilidade do conteúdo: _Interno geral_ (qualquer membro), _Restrito à Coordenação_ (só quem tem
