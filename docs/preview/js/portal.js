@@ -17,6 +17,7 @@ V.home = () => {
     <form class="ask" data-f="busca" role="search">${ic('search')}<label class="vh" for="hq">Buscar na base</label><input id="hq" type="search" placeholder="O que você quer aprender ou resolver?"><button class="bt k">Buscar</button></form>
     <div class="acts"><a class="bt w" href="#editor">${ic('plus')}Nova documentação</a><a class="bt g" href="#assistente">Perguntar ao Gnomo</a></div></div><div class="art">${mosaic(5, ['graduation-cap', 'file-text', 'lightbulb', 'users'], 6, 4)}</div></div></header>
   <div class="wrap">
+    ${campCard()}
     ${m ? `<div class="g4 k2">${kpi('Sugestões para responder', sg.length, 'Nas docs que você escreveu', { c: 'dk', h: '#contribuicoes' })}${kpi('Em aprovação', minhas.length, 'Enviadas por você', { c: 'pk', h: '#contribuicoes' })}${kpi('Cursos concluídos', feitos.length, 'Com certificado', { h: '#perfil' })}${kpi('Pontos no ciclo', P[ME].pts, 'Ver reconhecimento', { h: '#ranking' })}</div>` : `<div class="g4 k2">${kpi('Esperando aprovação', pend(), pend() ? 'O mais antigo espera há 5 dias' : 'Nada na fila', { c: 'dk', h: '#aprovacoes' })}${kpi('Docs para revisar', vencidas().length, 'Vencidas ou sinalizadas', { c: 'pk', h: '#curadoria' })}${kpi('Vagas em campanha', c2.vag - c2.f[0], `Restam em ${c2.t}`, { h: '#campanha-processos' })}${kpi('Buscas sem resultado', 71, '“Reembolso” foi a mais procurada', { h: '#analytics' })}</div>`}
     ${m && tr ? `<section class="card u-${tr.c}" style="--pc:var(--c);--pon:var(--on)"><header><h2>Sua trilha: ${esc(tr.t)}</h2><a class="lk end" href="#onboarding">Ver trilha</a></header>${trilhaOl(tr, 1)}</section>` : ''}
     <div class="sec"><h2>${m ? 'Continue aprendendo' : 'Continue de onde parou'}</h2><a class="lk end" href="#aprender">Ver catálogo</a></div>${segue((m ? [...new Set([...cont, ...(tr?.cs || []).map((i) => by(COURSES, i)), ...COURSES.filter((c) => c.st === 'Publicado')])].filter((c) => prog(c) < 100) : cont).slice(0, 3))}
@@ -554,7 +555,7 @@ V.onboarding = () => {
     L = m ? S.onb.filter((o) => o.ps.some((p) => p[0] === ME)) : S.onb;
   return (
     band(
-      m ? 'Sua trilha de entrada' : 'Trilhas de entrada',
+      m ? 'Sua trilha de cursos' : 'Trilhas de cursos',
       m
         ? 'Os cursos para começar bem na sua coordenação, na ordem sugerida.'
         : 'O caminho de cursos de quem está chegando. Cada trilha tem o próprio prazo.',
@@ -569,7 +570,7 @@ V.onboarding = () => {
         const cs = o.cs.map((i) => by(COURSES, i));
         return `<section class="card u-${o.c}" style="--pc:var(--c);--pon:var(--on)"><header>${tile(o.c)}<div><h2>${esc(o.t)}</h2><p class="sm t2">${o.cg}, prazo de ${esc(o.pz)}, ${pl(cs.length, 'curso', 'cursos')}</p></div><span class="end">${m ? '' : bt('Editar trilha', 'trilha:' + o.id, 'o p', 'pencil')}</span></header>${trilhaOl(o, m)}${m ? '' : o.ps.length ? `<h3 class="b" style="margin:20px 0 8px">Quem está nesta trilha</h3>${o.ps.map(([n, d, late]) => `<div class="li">${av(n, 'u')}<span class="b" style="flex:0 1 180px">${per(n).n}</span><span class="gr">${bar(Math.round((d / cs.length) * 100))}</span><span class="sm nw">${d} de ${cs.length}</span>${late ? bg('Atrasado', 'er', 'clock') : bg('No prazo', 'ok', 'check')}</div>`).join('')}` : '<p class="t2">Ninguém nesta trilha ainda. Ela aparece para novas pessoas no primeiro acesso.</p>'}</section>${m ? `<div class="sec"><h2>Cursos da trilha</h2></div><div class="g3">${cs.map(courseCard).join('')}</div>` : ''}`;
       }).join('') ||
-      `<section class="card">${empty('Você não tem trilha de entrada', 'Ela aparece no primeiro acesso, conforme o cargo e a coordenação.', bt('Ver cursos', '#aprender'))}</section>`
+      `<section class="card">${empty('Você não tem trilha de cursos', 'Ela aparece no primeiro acesso, conforme o cargo e a coordenação.', bt('Ver cursos', '#aprender'))}</section>`
     }</div>`
   );
 };
@@ -715,11 +716,14 @@ V.entrar = () => {
     : `<div><p style="margin-bottom:12px">Escolha a conta para entrar neste protótipo.</p>${S.page.lge ? `<div style="margin-bottom:12px" role="alert">${alertBox('<b>Este acesso foi desativado.</b> Quem sai da Fluxo perde a entrada aqui também. Fale com a liderança da sua coordenação se for um engano.', 'er', 'user-x')}</div>` : ''}${[
         ['marina', 'admin'],
         ['larissa', 'membro'],
+        ['julia', 'trainee'],
+        ['camila', 'onb'],
+        ['igor', 'fora'],
         ['pedro', ''],
       ]
         .map(
           ([k, r]) =>
-            `<button type="button" class="conta" data-a="lg-conta:${r}">${av(k, 'u u-' + P[k].c)}<span class="gr"><span class="tt">${P[k].n}</span><span class="sm t2">${P[k].cg} da ${P[k].c}</span></span><span class="sm">${r === 'admin' ? 'Admin' : r ? 'Membro' : 'Desativada'}</span></button>`,
+            `<button type="button" class="conta" data-a="lg-conta:${r}">${av(k, 'u u-' + P[k].c)}<span class="gr"><span class="tt">${P[k].n}</span><span class="sm t2">${P[k].cg} da ${P[k].c}</span></span><span class="sm">${{ admin: 'Admin', trainee: 'Trainee', onb: 'Admin de onboarding' }[r] || (r ? 'Membro' : 'Desativada')}</span></button>`,
         )
         .join('')}</div><div>${bt('Voltar', 'lg-volta', 'o p', 'arrow-left')}</div>`;
   const ext = `<form class="st12" data-f="codigo" novalidate>${field('cod', 'Código do convite', '<input id="cod" type="text" placeholder="Ex.: FLUXOWEB" autocomplete="off" autocapitalize="characters">')}<button class="bt">Abrir o meu convite</button></form><form class="st12" data-f="visita" novalidate style="border-top:1px solid var(--line);padding-top:24px">${field('vem', 'Já tem cadastro? Entre com o seu e-mail', '<input id="vem" type="email" placeholder="voce@example.com" autocomplete="email">')}<button class="bt o">Continuar o curso</button></form>`;

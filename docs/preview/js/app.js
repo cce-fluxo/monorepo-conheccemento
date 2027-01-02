@@ -5,6 +5,7 @@
       '',
       [
         ['Home', 'home', 'house'],
+        ['Onboarding', 'campanha-onboarding', 'flag', 'l'],
         ['Aprender', 'aprender', 'graduation-cap'],
         ['Coordenações', 'coordenacoes', 'network', 'c'],
         ['Documentações', 'docs', 'file-text'],
@@ -30,7 +31,7 @@
     [
       'Descobrir',
       [
-        ['Trilhas de entrada', 'onboarding', 'route'],
+        ['Trilhas de cursos', 'onboarding', 'route'],
         ['Glossário', 'glossario', 'book-marked'],
         ['Mapa', 'grafo', 'compass'],
         ['Quem sabe o quê', 'especialistas', 'users'],
@@ -53,10 +54,21 @@
     VISIT = ['portal-externo', 'certificados', 'aula', 'convite', 'entrar', 'mapa'];
   const VERS = [
       ['admin', 'Admin'],
-      ['membro', 'Membro'],
+      ['fora', 'Membro'],
       ['visitante', 'Visitante'],
+      ['trainee', 'Trainee', 1],
+      ['onb', 'Admin de onboarding', 1],
+      ['buddy', 'Buddy', 1],
     ],
-    INICIO = { admin: 'home', membro: 'home', visitante: 'portal-externo' };
+    INICIO = {
+      admin: 'home',
+      membro: 'home',
+      trainee: 'campanha-onboarding',
+      onb: 'campanha-onboarding',
+      buddy: 'campanha-onboarding',
+      fora: 'home',
+      visitante: 'portal-externo',
+    };
   // Troca a pessoa que está usando o protótipo: guarda o que é dela e carrega o da outra
   const SEUS = [
     'done',
@@ -99,31 +111,37 @@
         ? ''
         : 'v';
     if (GEST.includes(v) && !adm()) return 'g';
+    if (v === 'campanha-onboarding' && !podeCamp()) return 'l';
     return v === 'portal-externo' || v === 'certificados' || x ? 'x' : '';
   };
   const recado = (m) => {
     const b = (r) => bt(`Ver como ${VERS.find((x) => x[0] === r)[1]}`, `papel:${r}:1`, 'o');
-    return m === 'g'
+    return m === 'l'
       ? negado(
-          'Só quem administra abre esta tela',
-          'O seu papel é Membro. Se você precisa deste acesso, fale com a liderança da sua coordenação.',
-          `<div class="acts" style="margin-top:8px">${bt('Voltar ao início', '#home')}${b('admin')}</div>`,
+          'Você não participa deste onboarding',
+          'O cronograma, a gamificação e o ranking são só de quem participa do onboarding. Se você deveria estar, fale com quem cuida dele.',
+          `<div class="acts" style="margin-top:8px">${bt('Voltar ao início', '#home')}${b('trainee')}</div>`,
         )
-      : m === 'v'
-        ? topoV() +
-          negado(
-            'Esta tela é só para quem é da Fluxo',
-            'Com o seu convite, você vê o curso liberado e os seus certificados.',
-            `<div class="acts" style="margin-top:8px">${bt('Ir para o meu curso', '#portal-externo')}${b('membro')}</div>`,
+      : m === 'g'
+        ? negado(
+            'Só quem administra abre esta tela',
+            `O seu papel é ${P[ME].r}. Se você precisa deste acesso, fale com a liderança da sua coordenação.`,
+            `<div class="acts" style="margin-top:8px">${bt('Voltar ao início', '#home')}${b('admin')}</div>`,
           )
-        : negado(
-            'Esta tela é do visitante',
-            'Ela mostra o curso liberado por uma campanha.',
-            b('visitante'),
-          );
+        : m === 'v'
+          ? topoV() +
+            negado(
+              'Esta tela é só para quem é da Fluxo',
+              'Com o seu convite, você vê o curso liberado e os seus certificados.',
+              `<div class="acts" style="margin-top:8px">${bt('Ir para o meu curso', '#portal-externo')}${b('fora')}</div>`,
+            )
+          : negado(
+              'Esta tela é do visitante',
+              'Ela mostra o curso liberado por uma campanha.',
+              b('visitante'),
+            );
   };
-  const SOLO = ['entrar', 'convite', 'portal-externo', 'certificados', 'apresentar', 'aula'],
-    TIT = Object.fromEntries(MAPA.flatMap((g) => g[1].map(([t, h]) => [h.split('-')[0], t])));
+  const SOLO = ['entrar', 'convite', 'portal-externo', 'certificados', 'apresentar', 'aula'];
   let open = false,
     dark = false,
     cur = ['home', ''];
@@ -136,9 +154,9 @@
     return m ? [m[1], m[2]] : ['nada', ''];
   };
 
-  const comNav = (l) => l.filter((x) => x[3] !== 'm' || !adm());
+  const comNav = (l) => l.filter((x) => (x[3] !== 'm' || !adm()) && (x[3] !== 'l' || podeCamp()));
   const GRP = {
-    de: ['Descobrir', [NAV[0][1][4], NAV[0][1][5], ...NAV[2][1]]],
+    de: ['Descobrir', [NAV[0][1][5], NAV[0][1][6], ...NAV[2][1]]],
     ge: ['Gestão', [...NAV[1][1], ['Configurações', 'configuracoes', 'settings']]],
   };
   const nLink = ([t, h, i, x], cls, on, ico = 1) =>
@@ -153,13 +171,20 @@
     const dd = (k, t, act, n) =>
       `<button type="button" class="mi" data-a="nav:${k}" aria-haspopup="menu" aria-expanded="false" ${act ? 'aria-current="page"' : ''}>${t}${n ? `<span class="n">${n}<span class="vh"> pendentes</span></span>` : ''}${ic('chevron-down')}</button>`;
     $('#top').innerHTML =
-      `<div class="tn"><a class="lg" href="#home" aria-label="Skullbrain, ir para a Home">${skull()}${NOME}</a><nav aria-label="Principal">${nLink(NAV[0][1][0], 'mi', on, 0)}${nLink(NAV[0][1][1], 'mi', on, 0)}${dd('co', 'Coordenações', on === 'coordenacoes')}${nLink(NAV[0][1][3], 'mi', on, 0)}${dd('de', 'Descobrir', inG('de'))}${adm() ? dd('ge', 'Gestão', inG('ge'), pend()) : nLink(['Contribuições', 'contribuicoes', 'pencil'], 'mi', on, 0)}</nav><div class="tr"><button type="button" class="find" data-a="pal" aria-label="Buscar">${ic('search')}<span>Buscar...</span><kbd>Ctrl K</kbd></button><button type="button" class="ib" data-a="bell" aria-haspopup="menu" aria-label="Notificações, ${nw} novas">${ic('bell')}${nw ? `<span class="dot">${nw}</span>` : ''}</button><button type="button" class="avb" data-a="nav:me" aria-haspopup="menu" aria-expanded="false" aria-label="Sua conta: ${P[ME].n}, ${P[ME].r}">${av(ME)}${ic('chevron-down', 's')}</button></div></div>${adm() && inG('ge') ? `<nav class="tg" aria-label="Gestão"><div>${GRP.ge[1].map((x) => nLink(x, 'tgl', on, 0)).join('')}</div></nav>` : ''}`;
+      `<div class="tn"><a class="lg" href="#home" aria-label="Skullbrain, ir para a Home">${skull()}${NOME}</a><nav aria-label="Principal">${nLink(NAV[0][1][0], 'mi', on, 0)}${podeCamp() ? nLink(NAV[0][1][1], 'mi', on, 0) : ''}${nLink(NAV[0][1][2], 'mi', on, 0)}${dd('co', 'Coordenações', on === 'coordenacoes')}${nLink(NAV[0][1][4], 'mi', on, 0)}${dd('de', 'Descobrir', inG('de'))}${adm() ? dd('ge', 'Gestão', inG('ge'), pend()) : nLink(['Contribuições', 'contribuicoes', 'pencil'], 'mi', on, 0)}</nav><div class="tr"><button type="button" class="find" data-a="pal" aria-label="Buscar">${ic('search')}<span>Buscar...</span><kbd>Ctrl K</kbd></button><button type="button" class="ib" data-a="bell" aria-haspopup="menu" aria-label="Notificações, ${nw} novas">${ic('bell')}${nw ? `<span class="dot">${nw}</span>` : ''}</button><button type="button" class="avb" data-a="nav:me" aria-haspopup="menu" aria-expanded="false" aria-label="Sua conta: ${P[ME].n}, ${P[ME].r}">${av(ME)}${ic('chevron-down', 's')}</button></div></div>${adm() && inG('ge') ? `<nav class="tg" aria-label="Gestão"><div>${GRP.ge[1].map((x) => nLink(x, 'tgl', on, 0)).join('')}</div></nav>` : ''}`;
     $('.tgl[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
   function barra() {
     $('#mlg').innerHTML ||= skull();
+    const bts = (g) =>
+      VERS.filter((x) => (x[2] || 0) === g)
+        .map(
+          ([r, t]) =>
+            `<button type="button" data-a="papel:${r}" aria-pressed="${S.role === r && !/entrar|convite/.test(cur[0])}">${t}</button>`,
+        )
+        .join('');
     $('#cmp').innerHTML =
-      `<span>Ver como</span>${VERS.map(([r, t]) => `<button type="button" data-a="papel:${r}" aria-pressed="${S.role === r && !/entrar|convite/.test(cur[0])}">${t}</button>`).join('')}<button type="button" data-a="papel:entrar" aria-pressed="${/entrar|convite/.test(cur[0])}">Login</button>`;
+      `<span>Ver como</span>${bts(0)}<i class="sep" aria-hidden="true"></i><span>Onboarding</span>${bts(1)}<i class="sep" aria-hidden="true"></i><button type="button" data-a="papel:entrar" aria-pressed="${/entrar|convite/.test(cur[0])}">Login</button>`;
   }
   const MENU = {
     co: () =>
@@ -270,7 +295,6 @@
     if (keep && !f && fa) $(`#main [data-a="${CSS.escape(fa)}"]`)?.focus({ preventScroll: true });
     if ($('.player')) aulaPronta(keep, pm, cl);
     FX.tela(keep, v);
-    document.title = `${TIT[v] || 'Plataforma'} | Skullbrain`;
   }
   const go = (h) => {
     if (location.hash === '#' + h) route();
@@ -283,7 +307,7 @@
     menu(0);
     clearInterval(tick);
     S.vrun = 0;
-    const rv = location.hash.match(/^#ver-(admin|membro|visitante)$/);
+    const rv = location.hash.match(/^#ver-(admin|membro|trainee|onb|buddy|fora|visitante)$/);
     if (rv) {
       setRole(rv[1]);
       history.replaceState(null, '', '#' + INICIO[rv[1]]);
@@ -305,6 +329,8 @@
     render();
     if (routed) $('#main h1')?.focus({ preventScroll: true });
     routed = 1;
+    if (n[0] === 'campanha-onboarding') campAterrissa(1);
+    else lvAvisoDesc();
   }
   let routed = 0,
     tick;
@@ -715,7 +741,7 @@
       },
     ],
     trilha: [
-      'Criar trilha de entrada',
+      'Criar trilha de cursos',
       'Criar trilha',
       () =>
         field('n1', 'Nome', '<input id="n1" type="text" placeholder="Ex.: Entrada na MNP">') +
@@ -824,6 +850,8 @@
       setRole(r);
       go('home');
     },
+    ...campAcoes(re),
+    ...budAcoes(re),
     nav: ([k], b) => pop(b, MENU[k](), k !== 'me'),
     close: closeDlg,
     pal,
@@ -853,6 +881,7 @@
     tab: ([k, v]) => {
       S.page[k] = v;
       re();
+      if (k === 'lv' && v === 'fix') campAterrissa();
       $(`[role=tab][aria-selected=true]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     },
     bclear: () => {

@@ -1,0 +1,651 @@
+/* Campanha de onboarding: calendário, tarefas e avisos */
+/* Amarelo do que é de hoje: encontro, aviso, calendário e entregas pendentes */
+:root {
+  --hoje: #fddd0f;
+  --hoje-bg: #fff8d6;
+  --lar: #fc4e03;
+  --lar-bg: #ffeadd;
+  /* verde de QAB e vermelho de MNP */
+  --ob-ok: #0f766e;
+  --ob-ok-lt: #ccfbf1;
+  --ob-er: #e00000;
+  --ob-er-lt: #ffe5e2;
+  --ob-on: #f9fbff;
+}
+.dark {
+  --ob-ok-lt: #2dd4bf;
+  --ob-er-lt: #ff8f8a;
+}
+input[type='time'] {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line2);
+  border-radius: 4px;
+  background: var(--surface);
+  padding: 9px 12px;
+}
+.lvb {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.lvb:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lvcal {
+  padding: 8px 0 0;
+}
+.lvh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px 8px;
+}
+.lvh h2 {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  text-transform: none;
+}
+.lvh .row {
+  gap: 4px;
+}
+.lvg {
+  table-layout: fixed;
+  min-width: 760px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.lvg th {
+  padding: 14px 8px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--ink2);
+  border-bottom: 1px solid var(--line);
+}
+.lvg td {
+  vertical-align: top;
+  padding: 10px 10px 12px;
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+.lvg td:first-child {
+  border-left: 0;
+}
+.lvg tbody tr:first-child td {
+  border-top: 0;
+}
+.lvg td.hj {
+  background: var(--brand-soft);
+}
+.lvc {
+  display: flex;
+  flex-direction: column;
+  height: 116px;
+}
+.lvs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lvg .d {
+  display: block;
+  text-align: right;
+  font-size: 15px;
+  line-height: 22px;
+  margin-bottom: 6px;
+}
+.lvg .fo .d {
+  color: var(--ink2);
+  opacity: 0.6;
+}
+.lvg .hj .d {
+  font-weight: 700;
+}
+.lve {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 8px;
+  flex: 1 1 0;
+  min-height: 26px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  background: var(--in-bg);
+  color: var(--ink);
+}
+.lve span {
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow-wrap: anywhere;
+}
+.lvs[data-n='1'] .lve span {
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+.lvs[data-n='2'] .lve span {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.lve .ic {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.lve.p {
+  background: var(--subtle);
+}
+/* Encontro cancelado: riscado e apagado, mas visível no cronograma */
+.lve.x.pas,
+.lve.x.hoje,
+.lve.x.fut {
+  background: var(--subtle);
+  color: var(--ink2);
+  box-shadow: inset 4px 0 0 var(--line);
+}
+.lvb.x {
+  color: var(--ink2);
+}
+.lve.x span,
+.lvb.x {
+  text-decoration: line-through;
+}
+.lve:hover {
+  filter: brightness(0.95);
+}
+.lvdt {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  flex: none;
+  padding: 6px 0;
+  border-radius: 8px;
+  background: var(--subtle);
+  line-height: 1;
+}
+.lvdt b {
+  font: 900 26px/1 var(--disp);
+}
+.lvdt small {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.lvl {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lvu {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.lvx {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line2);
+  border-radius: 8px;
+  background: var(--surface);
+  color: transparent;
+}
+.lvx[aria-checked='true'] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+.lvx .ic {
+  width: 16px;
+  height: 16px;
+}
+.lvq {
+  width: 28px;
+  flex: none;
+  color: var(--ink2);
+}
+.lvt.ok .tt {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  opacity: 0.75;
+}
+.lvv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.lvav {
+  display: flex;
+  gap: 20px;
+  max-width: 720px;
+}
+.lvav > .ic {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  color: var(--brand-ic);
+}
+.lvav h2 {
+  font-size: 24px;
+  line-height: 32px;
+}
+.lvav ul {
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+.lvlog {
+  max-height: 360px;
+  overflow-y: auto;
+}
+@media (max-width: 720px) {
+  .lvcal {
+    display: none;
+  }
+}
+#lv-rank,
+#lv-tar {
+  scroll-margin-top: 140px;
+  outline: 0;
+}
+
+.lvn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--brand);
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.lvn .dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.lvn i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  opacity: 0.25;
+}
+.lvn i.on {
+  opacity: 1;
+}
+.lvp-t {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.lvp-k {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink2);
+}
+.lvp-n {
+  font: 900 64px/0.9 var(--disp);
+  color: var(--brand-ic);
+  text-transform: uppercase;
+}
+.lvp-n small {
+  font-size: 32px;
+}
+.lvpl {
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+}
+.lvpl .ck[hidden] {
+  display: none;
+}
+.lvpl .ck:has(input:disabled) {
+  opacity: 0.55;
+}
+
+/* Encontros no tempo: já aconteceu (vermelho), hoje (amarelo) e ainda vai acontecer (verde) */
+.lve.pas {
+  background: var(--ob-er);
+  color: var(--ob-on);
+  box-shadow: inset 4px 0 0 var(--ob-er-lt);
+}
+.lve.hoje {
+  background: var(--hoje);
+  color: #101820;
+  box-shadow: inset 6px 0 0 var(--hoje-bg);
+}
+.lve.fut {
+  background: var(--ob-ok);
+  color: var(--ob-on);
+  box-shadow: inset 4px 0 0 var(--ob-ok-lt);
+}
+.lvdt.pas {
+  background: var(--ob-er);
+  color: var(--ob-on);
+}
+.lvdt.pas small {
+  color: var(--ob-on);
+}
+.lvdt.hoje {
+  background: var(--hoje);
+  color: #101820;
+}
+.lvdt.hoje small {
+  color: #101820;
+}
+.lvdt.fut {
+  background: var(--ob-ok);
+  color: var(--ob-on);
+}
+.lvdt.fut small {
+  color: var(--ob-on);
+}
+.lvlg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 12px 24px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink2);
+}
+.lvlg span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lvlg i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+.lvlg .pas {
+  background: var(--ob-er);
+}
+.lvlg .hoje {
+  background: var(--hoje);
+}
+.lvlg .fut {
+  background: var(--ob-ok);
+}
+.lvm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink2);
+}
+.lvm > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Entregas por situação: atrasada (vermelho), pendente (amarelo), entregue (verde) e em breve (cinza) */
+.lvf.at {
+  background: var(--ob-er);
+  box-shadow: inset 4px 0 0 var(--ob-er-lt);
+}
+.lvf.pe {
+  background: var(--hoje);
+  box-shadow: inset 4px 0 0 var(--hoje-bg);
+}
+.lvf.en {
+  background: var(--ob-ok);
+  box-shadow: inset 4px 0 0 var(--ob-ok-lt);
+}
+/* Detalhes (texto, ícones e links): branco no vermelho e no verde, preto no amarelo. Botões seguem o padrão. */
+.lvf.at,
+.lvf.at .t2,
+.lvf.at .lvq,
+.lvf.at .lvm,
+.lvf.at .lvb,
+.lvf.at .lk,
+.lvf.at .sm,
+.lvf.at .ib,
+.lvf.en,
+.lvf.en .t2,
+.lvf.en .lvq,
+.lvf.en .lvm,
+.lvf.en .lvb,
+.lvf.en .lk,
+.lvf.en .sm,
+.lvf.en .ib {
+  color: var(--ob-on);
+}
+.lvf.pe,
+.lvf.pe .t2,
+.lvf.pe .lvq,
+.lvf.pe .lvm,
+.lvf.pe .lvb,
+.lvf.pe .lk,
+.lvf.pe .sm,
+.lvf.pe .ib {
+  color: #101820;
+}
+.lvf.fu {
+  background: var(--subtle);
+  box-shadow: inset 4px 0 0 var(--line2);
+}
+.lvlg .at {
+  background: var(--ob-er);
+}
+.lvlg .pe {
+  background: var(--hoje);
+}
+.lvlg .en {
+  background: var(--ob-ok);
+}
+.lvlg .fu {
+  background: var(--line2);
+}
+.lvfx > header {
+  padding: 20px 24px 12px;
+}
+.lvfx .lvf {
+  padding: 16px 24px;
+}
+
+/* Seção Hoje, no topo do cronograma */
+.card.lvhj:has(> header):not(.flush) {
+  background: var(--hoje);
+  color: #101820;
+  box-shadow: inset 8px 0 0 var(--hoje-bg);
+  padding: 20px 24px 20px 32px;
+}
+.lvhj-e {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+}
+.lvhj-e > .ic {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.lvhj-e h3 {
+  font: 800 24px/1.1 var(--disp);
+  text-transform: uppercase;
+}
+.lvhj-k {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.lve.hoje {
+  font-weight: 800;
+}
+
+/* Selo laranja da marca, para o que está pendente de ação do admin */
+.bg.lar {
+  background: var(--lar);
+  color: #101820;
+}
+
+/* Aviso laranja da marca, com corpo forte e borda clara */
+.al.lar {
+  background: var(--lar);
+  color: #101820 !important;
+  box-shadow: inset 8px 0 0 var(--lar-bg);
+}
+.al.lar .ic {
+  color: #101820;
+}
+
+/* Chamada: o nome e as faltas à esquerda, a escolha com largura fixa à direita */
+.lvch .li select {
+  flex: none;
+  width: 200px;
+}
+
+/* Aviso de punição: vermelho de MNP, com corpo forte e borda clara */
+.al.pun {
+  background: var(--ob-er);
+  color: var(--ob-on) !important;
+  box-shadow: inset 8px 0 0 var(--ob-er-lt);
+}
+.al.pun .ic {
+  color: var(--ob-on);
+}
+
+/* Aviso de hoje no pop-up do encontro */
+.al.hoje {
+  background: var(--hoje);
+  color: #101820;
+  box-shadow: inset 8px 0 0 var(--hoje-bg);
+}
+.al.hoje .ic {
+  color: #101820;
+}
+
+/* Entregas: faixa-resumo, grupos por situação e linhas compactas */
+.card.lvsum:has(p) {
+  padding: 16px 24px;
+  border-left: 6px solid var(--line2);
+  background: var(--subtle);
+}
+/* Atrasadas e pendentes juntas, no topo: laranja da marca */
+.card.lvsum.ac {
+  border-left-color: var(--lar-bg);
+  background: var(--lar);
+  color: #101820;
+}
+.card.lvsum.en {
+  border-left-color: var(--ob-ok-lt);
+  background: var(--ob-ok);
+  color: var(--ob-on);
+}
+.card.lvsum .b {
+  font-size: 20px;
+}
+.lvgh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px 8px;
+  font: 800 14px/1 var(--disp);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lvgh i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--line2);
+}
+.lvgh .at {
+  background: var(--ob-er);
+}
+.lvgh .pe {
+  background: var(--hoje);
+}
+.lvgh .en {
+  background: var(--ob-ok);
+}
+.lvfx .lvf.mini {
+  padding: 10px 24px;
+}
+.lvfx .lvf.mini .tt {
+  font-size: 15px;
+}
+.lvfp {
+  padding: 0 24px 12px;
+}
+
+/* Selo de gravação: verde de QAB, sem borda */
+.bg.ok.gv {
+  background: var(--ob-ok);
+  color: var(--ob-on);
+}
+
+/* Presença no celular: a linha do encontro quebra em vez de espremer o título */
+@media (max-width: 560px) {
+  .st16 .li {
+    flex-wrap: wrap;
+  }
+  .st16 .li > .gr {
+    flex: 1 1 calc(100% - 72px);
+    min-width: 0;
+  }
+  .st16 .li > .bt {
+    flex: 1 1 100%;
+  }
+}
+
+/* Ações raras do encontro ficam recolhidas, para o pop-up não ficar carregado */
+.lvmais {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.lvmais summary {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink2);
+  list-style: none;
+}
+.lvmais summary::-webkit-details-marker {
+  display: none;
+}
+.lvmais[open] summary svg {
+  transform: rotate(180deg);
+}
+.lvmais .acts {
+  margin-top: 12px;
+}

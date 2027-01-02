@@ -613,6 +613,7 @@ button.sw::before {
 }
 .tabs button,
 .tabs a {
+  flex: none;
   border: 0;
   background: none;
   padding: 14px 12px 11px;
@@ -2894,6 +2895,12 @@ span.ckb i {
   gap: 6px;
   align-items: center;
 }
+#cmp .sep {
+  align-self: stretch;
+  width: 1px;
+  margin: 8px 6px;
+  background: #334c66;
+}
 #cmp button:hover {
   background: #334c66;
 }
@@ -4049,4 +4056,10 @@ svg.sk {
 .df svg.fx {
   width: 30px;
   height: 28px;
+}
+/* Cabeçalho: o nome da marca vai em uma linha só, ao lado da caveira */
+.lg .nm {
+  font-size: 22px;
+  line-height: 1;
+  white-space: nowrap;
 }
