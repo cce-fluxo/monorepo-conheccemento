@@ -84,7 +84,7 @@ const ehBuddy = (k) => Object.values(CAMP.bud).includes(k),
       avisa(b, `${nomes(L)} ${L.length > 1 ? 'enviaram' : 'enviou'} a entrega “${titulo}”`),
     );
   },
-  avisaBuddy = (k, txt) => CAMP.bud[k] && avisa(CAMP.bud[k], txt),
+  avisaBuddy = (k, txt) => avisa(CAMP.bud[k] || CAMP.resp, txt),
   // Entregas atrasadas dos trainees de um buddy, para os avisos de exemplo
   budAtrasos = (b) =>
     seusTrainees(b).flatMap((k) =>
@@ -180,7 +180,7 @@ const lvBudTab = () => {
       esc(nomes(seusTrainees(b))),
       seusTrainees(b).length,
     ]),
-  )}</section><p class="sm t2">O buddy não é requisito para criar nem iniciar a leva: designe depois. Cada pessoa tem uma só função na leva, e o buddy é sempre alguém de fora dela. Os check-ins são só do buddy: você não os vê, e quem assume um trainee não vê os do buddy anterior.</p></div>`;
+  )}</section><p class="sm t2">O buddy não é requisito para criar nem iniciar a leva: designe depois. Cada pessoa tem uma só função na leva, e o buddy é sempre alguém de fora dela. Enquanto um trainee não tem buddy, os avisos de atraso e de 3ª falta dele vêm para você. Os check-ins são só do buddy: você não os vê, e quem assume um trainee não vê os do buddy anterior.</p></div>`;
 };
 
 const budSet = (k, re) => {

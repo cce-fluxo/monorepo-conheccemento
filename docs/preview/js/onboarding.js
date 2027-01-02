@@ -1140,7 +1140,7 @@ V['campanha-onboarding'] = () => {
         ? `Cronograma, entregas, presença, gamificação e pódio. Responsável: ${per(CAMP.resp).n}.`
         : bd
           ? `Você acompanha ${pl(seusTrainees(ME).length, 'trainee', 'trainees')}: o cronograma, as entregas e as faltas deles, e os seus check-ins.`
-          : 'Seu onboarding: os encontros da turma, as entregas de cada encontro, o ranking e as tarefas de recepção.',
+          : `Seu onboarding: os encontros da turma, as entregas de cada encontro, o ranking e as tarefas de recepção. ${CAMP.bud[ME] ? `Seu buddy: ${per(CAMP.bud[ME]).n}.` : 'Você ainda não tem um buddy.'}`,
       { ics: ['flag', 'calendar', 'trophy'], seed: 91 },
     ) +
     tabs('lv', abas, t) +
@@ -1440,8 +1440,9 @@ const campAcoes = (re) => ({
           const o = campDe(k),
             fora = o && o !== l;
           // Uma só função por pessoa na leva (LEV-08): quem já é buddy dela não aparece como trainee
-          const eBud = l?.id === CAMP.id && ehBuddy(k);
-          return `<label class="ck"><input type="checkbox" name="nl-p" value="${esc(k)}" data-fx="${fora || eBud ? 1 : 0}" ${eq.includes(k) ? 'checked' : ''} ${fora || eBud ? 'disabled' : ''}><span>${esc(per(k).n)} <span class="sm t2">${per(k).c}${fora ? `, já está em ${esc(o.n)}` : eBud ? ', já é buddy desta campanha' : ''}</span></span></label>`;
+          const eBud = l?.id === CAMP.id && ehBuddy(k),
+            eAdm = per(k).r === 'Admin';
+          return `<label class="ck"><input type="checkbox" name="nl-p" value="${esc(k)}" data-fx="${fora || eBud || eAdm ? 1 : 0}" ${eq.includes(k) ? 'checked' : ''} ${fora || eBud || eAdm ? 'disabled' : ''}><span>${esc(per(k).n)} <span class="sm t2">${per(k).c}${fora ? `, já está em ${esc(o.n)}` : eBud ? ', já é buddy desta campanha' : eAdm ? ', o Admin não pode ser trainee' : ''}</span></span></label>`;
         })
         .join(''),
       resps = ativos
@@ -1471,6 +1472,10 @@ const campAcoes = (re) => ({
             antes = l ? [...campPs(l)] : [],
             respAntes = l?.resp,
             nomes = (L) => L.map((k) => per(k).n).join(', ');
+          if (ps.some((k) => per(k).r === 'Admin')) {
+            toast('O Admin não pode ser trainee.');
+            return false;
+          }
           if (ps.includes(resp)) {
             bad('nl-r', 'O responsável não pode ser trainee da mesma campanha.');
             return false;
