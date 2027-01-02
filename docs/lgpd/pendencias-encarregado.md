@@ -40,7 +40,7 @@ e o [RoPA](ropa.md) já trazem as propostas; nada aqui está decidido.
 ## 7. Frequência e consequência (RH e jurídico trabalhista)
 
 - **Desconto de pontos:** descontar pontos da gamificação na 3ª falta não justificada tem algum efeito sobre a relação com o trainee?
-- **Texto do aviso (PRE-05):** "novas faltas podem levar a medidas mais sérias" anuncia consequência disciplinar. Essa frase pode ficar como está? Qual a redação correta?
+- **Texto do aviso (PRE-05):** a redação está em aberto, para o responsável definir. Que consequência de novas faltas pode ser anunciada ao trainee? Qualquer menção a medida disciplinar precisa da validação do RH e do jurídico.
 - **Justificativa da falta:** o sistema guarda só o estado "justificada", sem motivo nem anexo, para não registrar dado de saúde. Isso basta para o RH?
 
 ## 8. Uso posterior
