@@ -4057,11 +4057,9 @@ svg.sk {
   width: 30px;
   height: 28px;
 }
-/* Cabeçalho: o nome da marca vai em duas linhas, ao lado da caveira */
+/* Cabeçalho: o nome da marca vai em uma linha só, ao lado da caveira */
 .lg .nm {
-  font-size: 18px;
-  line-height: 0.95;
-}
-.lg .nm i {
-  display: block;
+  font-size: 22px;
+  line-height: 1;
+  white-space: nowrap;
 }
