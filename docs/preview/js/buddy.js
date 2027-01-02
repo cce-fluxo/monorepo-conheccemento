@@ -102,21 +102,19 @@ const lvFixBud = () => {
   const M = seusTrainees(ME),
     T = [...CAMP.fix].sort((a, b) => a.pz.localeCompare(b.pz));
   if (!M.length) return '<p class="t2">Nenhum trainee foi atribuído a você ainda.</p>';
-  return `<div class="st16"><p class="sm t2">Só leitura. Aqui estão as entregas dos trainees que você acompanha.</p>${T.map(
-    (t) => {
-      const e = by(CAMP.ev, t.ev);
-      return `<section class="card"><header><h2>${esc(t.t)}</h2>${t.g ? bg('Em grupo', 'in') : ''}<span class="end sm t2">${esc(e.t)}, prazo ${dm(t.pz).slice(0, 5)}</span></header>${M.map(
-        (k) => {
-          const a = CAMP.ent[k]?.[t.id];
-          return `<div class="li">${av(k, 'u u-' + per(k).c)}<span class="gr"><b>${esc(per(k).n)}</b>${
-            a
-              ? `<span class="sm t2" style="display:block">${ic('link', 's')} ${lvLink(a.url, 'Abrir entrega')}, ${a.q}${a.gr ? `, em grupo com ${esc(nomes(a.gr.filter((x) => x !== k)))}` : ''}</span>${a.com ? `<span style="display:block">${esc(a.com)}</span>` : ''}`
-              : ''
-          }</span>${fixBg(budSt(k, t), 0)}</div>`;
-        },
-      ).join('')}</section>`;
-    },
-  ).join('')}</div>`;
+  return `<div class="st16">${T.map((t) => {
+    const e = by(CAMP.ev, t.ev);
+    return `<section class="card"><header><h2>${esc(t.t)}</h2>${t.g ? bg('Em grupo', 'in') : ''}<span class="end sm t2">${esc(e.t)}, prazo ${dm(t.pz).slice(0, 5)}</span></header>${M.map(
+      (k) => {
+        const a = CAMP.ent[k]?.[t.id];
+        return `<div class="li">${av(k, 'u u-' + per(k).c)}<span class="gr"><b>${esc(per(k).n)}</b>${
+          a
+            ? `<span class="sm t2" style="display:block">${ic('link', 's')} ${lvLink(a.url, 'Abrir entrega')}, ${a.q}${a.gr ? `, em grupo com ${esc(nomes(a.gr.filter((x) => x !== k)))}` : ''}</span>${a.com ? `<span style="display:block">${esc(a.com)}</span>` : ''}`
+            : ''
+        }</span>${fixBg(budSt(k, t), 0)}</div>`;
+      },
+    ).join('')}</section>`;
+  }).join('')}</div>`;
 };
 
 // Situação de cada encontro que já teve chamada (BUD-04): só faltas e presença, sem pontos nem desconto
@@ -180,7 +178,7 @@ const lvBudTab = () => {
       esc(nomes(seusTrainees(b))),
       seusTrainees(b).length,
     ]),
-  )}</section><p class="sm t2">O buddy não é requisito para criar nem iniciar a leva: designe depois. Cada pessoa tem uma só função na leva, e o buddy é sempre alguém de fora dela. Enquanto um trainee não tem buddy, os avisos de atraso e de 3ª falta dele vêm para você. Os check-ins são só do buddy: você não os vê, e quem assume um trainee não vê os do buddy anterior.</p></div>`;
+  )}</section></div>`;
 };
 
 const budSet = (k, re) => {
@@ -192,7 +190,7 @@ const budSet = (k, re) => {
     ]);
   modal(
     `${atual ? 'Trocar' : 'Designar'} o buddy de ${esc(per(k).n)}`,
-    `<div class="st12">${field('bd-b', 'Buddy', sel('bd-b', 'Buddy', [['', 'Escolha o buddy'], ...L], atual || ''), 'Alguém de fora da leva, de qualquer Coordenação.')}${atual ? '<p class="sm t2">Os check-ins do buddy anterior ficam só com ele: o novo buddy não os vê.</p>' : ''}</div>`,
+    `<div class="st12">${field('bd-b', 'Buddy', sel('bd-b', 'Buddy', [['', 'Escolha o buddy'], ...L], atual || ''))}</div>`,
     `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">${atual ? 'Trocar o buddy' : 'Designar o buddy'}</button>`,
     {
       ok: () => {
@@ -225,7 +223,7 @@ const budCheckin = (k, id, re) => {
     n = L.find((x) => x.id === id) || { d: HOJE, a: BUD_ASSUNTOS[0], t: '' };
   modal(
     `${id === 'novo' ? 'Novo check-in' : 'Editar check-in'}: ${esc(per(k).n)}`,
-    `<div class="st12">${alertBox('<b>Só você vê esta anotação.</b> Não escreva dado de saúde, família, religião, orientação sexual ou outro dado sensível.', 'in', 'shield-check')}${field('ck-d', 'Data', `<input id="ck-d" type="date" value="${n.d}" max="${HOJE}">`)}${field('ck-a', 'Assunto', sel('ck-a', 'Assunto', BUD_ASSUNTOS, n.a))}${field('ck-t', 'Nota', `<textarea id="ck-t" maxlength="1000">${esc(n.t)}</textarea>`, 'Até 1.000 caracteres.')}</div>`,
+    `<div class="st12">${alertBox('<b>Só você vê esta anotação.</b> Não escreva dado de saúde, família, religião, orientação sexual ou outro dado sensível.', 'in', 'shield-check')}${field('ck-d', 'Data', `<input id="ck-d" type="date" value="${n.d}" max="${HOJE}">`)}${field('ck-a', 'Assunto', sel('ck-a', 'Assunto', BUD_ASSUNTOS, n.a))}${field('ck-t', 'Nota', `<textarea id="ck-t" maxlength="1000">${esc(n.t)}</textarea>`)}</div>`,
     `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">Salvar o check-in</button>`,
     {
       ok: () => {

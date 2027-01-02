@@ -511,7 +511,7 @@ const lvEvento = (id) => {
   const ed = campEdita();
   modal(
     esc(e.t),
-    `<div class="st12">${e.x ? alertBox('<b>Este encontro foi cancelado.</b> Não tem chamada e não conta falta.', 'wa', 'triangle-alert') : ''}${e.d === HOJE && !e.x ? alertBox(`<b>Este encontro é hoje, às ${e.h}.</b>`, 'hoje', 'calendar') : ''}<p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p>${lvEvFix(e.id)}</div>`,
+    `<div class="st12">${e.x ? alertBox('<b>Este encontro foi cancelado.</b>', 'wa', 'triangle-alert') : ''}${e.d === HOJE && !e.x ? alertBox(`<b>Este encontro é hoje, às ${e.h}.</b>`, 'hoje', 'calendar') : ''}<p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}${lvEvFix(e.id)}</div>`,
     `${ed ? `${e.d <= HOJE && !e.x ? bt('Chamada', 'lv-ch:' + id, 'o', 'user-check') : ''}${e.x ? bt('Reativar o encontro', 'lv-ev-rx:' + id, 'o', 'rotate-ccw') : bt('Cancelar o encontro', 'lv-ev-x:' + id, 'o d', 'x')}${bt('Remover', 'lv-ev-rm:' + id, 'o d', 'trash-2')}${bt('Editar', 'lv-ev-ed:' + id, 'o', 'pencil')}` : ''}${bt('Fechar', 'close')}`,
     { foc: 'footer .bt:last-child' },
   );
@@ -622,7 +622,7 @@ const lvTar = () => {
     'data-s="lo"',
   )}</span>`;
   const topo = ed
-    ? `<div class="flt"><span class="end">${bt('Nova tarefa', 'lv-t-ed:nova', '', 'plus')}</span></div><section class="card"><header><h2>Pontos por nível</h2></header><div class="lvv">${['F', 'M', 'D'].map((n) => field('lv-v' + n, NIV[n], `<input id="lv-v${n}" type="number" min="1" max="100" value="${CAMP.val[n]}">`)).join('')}${bt('Salvar valores', 'lv-val', '')}</div><p class="sm t2" style="margin-top:12px">Se o valor mudar, os pontos já ganhos são recalculados e a mudança fica registrada.</p></section>`
+    ? `<div class="flt"><span class="end">${bt('Nova tarefa', 'lv-t-ed:nova', '', 'plus')}</span></div><section class="card"><header><h2>Pontos por nível</h2></header><div class="lvv">${['F', 'M', 'D'].map((n) => field('lv-v' + n, NIV[n], `<input id="lv-v${n}" type="number" min="1" max="100" value="${CAMP.val[n]}">`)).join('')}${bt('Salvar valores', 'lv-val', '')}</div></section>`
     : '';
   const filtro = `<div class="flt">${ordem}</div>`;
   return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${filtro}<section class="card"><header><h2>${ed ? 'Tarefas' : 'Suas tarefas'}</h2>${ed ? '' : `<span class="end sm t2">${CAMP.tar.length - pend} de ${CAMP.tar.length} concluídas</span>`}</header>${L.map((t) => lvTarefa(t, ed)).join('') || '<p class="t2">Nada por aqui ainda.</p>'}</section></div>`;
@@ -794,12 +794,10 @@ const lvFixForm = (id, re) => {
         [['', 'Escolha o encontro'], ...E.map((e) => [e.id, `${dm(e.d).slice(0, 5)}, ${e.t}`])],
         t.ev,
       ),
-      'A entrega aparece no pop-up deste encontro.',
     )}${field('ff-z', 'Prazo', `<input id="ff-z" type="date" value="${t.pz}">`)}${field('ff-d', 'Descrição', `<textarea id="ff-d">${esc(t.d)}</textarea>`)}${field(
       'ff-a',
       'Link do enunciado ou do case (opcional)',
       `<input id="ff-a" type="text" value="${esc(t.enun)}" placeholder="https://...">`,
-      'Cole o link do enunciado ou do case (Drive, Notion, etc.). A plataforma guarda só o link, não o arquivo.',
     )}${field(
       'ff-g',
       'Tipo da entrega',
@@ -813,9 +811,6 @@ const lvFixForm = (id, re) => {
         String(t.g || 0),
         temEnvio ? 'disabled' : '',
       ),
-      temEnvio
-        ? 'Já há envios, então o tipo não muda mais.'
-        : 'Em grupo: quem envia escolhe os colegas que fizeram junto.',
     )}</div>`,
     `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">Salvar entrega</button>`,
     {
@@ -863,7 +858,7 @@ const lvEntForm = (id, re) => {
     cand = CAMP.ps.filter((k) => k !== ME).sort((x, y) => per(x).n.localeCompare(per(y).n));
   modal(
     `Envio: ${esc(t.t)}`,
-    `<div class="st12">${t.enun ? `<p class="row">${ic('link')}<span>${lvLink(t.enun, 'Enunciado ou case')}</span></p>` : ''}${a ? `<p class="sm t2">Envio atual: ${lvLink(a.url, 'abrir link')}, enviado em ${a.q}${a.gr ? `, em grupo com ${esc(nomes(a.gr.filter((x) => x !== ME)))}` : ''}. Enviar de novo substitui.</p>` : ''}${t.g ? `<div class="fd"><label id="en-m-l">Quem fez com você</label><div class="lvpl" id="en-m" role="group" aria-labelledby="en-m-l" tabindex="-1">${cand.map((k) => `<label class="ck"><input type="checkbox" name="en-g" value="${esc(k)}" ${atual.includes(k) ? 'checked' : ''} ${ocupado(k) ? 'disabled' : ''}><span>${esc(per(k).n)} <span class="sm t2">${per(k).c}${ocupado(k) ? ', já está em outro grupo' : ''}</span></span></label>`).join('')}</div><span class="sm t2">Você já entra no grupo. Escolha pelo menos mais uma pessoa.</span><span class="msg" id="en-m-m" hidden></span></div>` : ''}${field('en-a', 'Link da entrega', `<input id="en-a" type="text" value="${esc(a?.url || '')}" placeholder="https://...">`, 'Cole o link do arquivo (Drive, Notion, etc.). Confira se qualquer pessoa com o link consegue abrir.')}${field('en-c', 'Comentário (opcional)', `<textarea id="en-c">${esc(a?.com || '')}</textarea>`)}</div>`,
+    `<div class="st12">${t.enun ? `<p class="row">${ic('link')}<span>${lvLink(t.enun, 'Enunciado ou case')}</span></p>` : ''}${a ? `<p class="sm t2">Envio atual: ${lvLink(a.url, 'abrir link')}, enviado em ${a.q}${a.gr ? `, em grupo com ${esc(nomes(a.gr.filter((x) => x !== ME)))}` : ''}.</p>` : ''}${t.g ? `<div class="fd"><label id="en-m-l">Quem fez com você</label><div class="lvpl" id="en-m" role="group" aria-labelledby="en-m-l" tabindex="-1">${cand.map((k) => `<label class="ck"><input type="checkbox" name="en-g" value="${esc(k)}" ${atual.includes(k) ? 'checked' : ''} ${ocupado(k) ? 'disabled' : ''}><span>${esc(per(k).n)} <span class="sm t2">${per(k).c}${ocupado(k) ? ', já está em outro grupo' : ''}</span></span></label>`).join('')}</div><span class="sm t2">Você já entra no grupo. Escolha pelo menos mais uma pessoa.</span><span class="msg" id="en-m-m" hidden></span></div>` : ''}${field('en-a', 'Link da entrega', `<input id="en-a" type="text" value="${esc(a?.url || '')}" placeholder="https://...">`, 'Cole o link do arquivo (Drive, Notion, etc.). Confira se qualquer pessoa com o link consegue abrir.')}${field('en-c', 'Comentário (opcional)', `<textarea id="en-c">${esc(a?.com || '')}</textarea>`)}</div>`,
     `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">Enviar</button>`,
     {
       ok: () => {
@@ -937,7 +932,7 @@ const lvPresLinha = (e, dir) =>
 const lvPres = () => {
   const L = feitos().reverse();
   const P0 = [...CAMP.ps].sort((a, b) => per(a).n.localeCompare(per(b).n));
-  return `<div class="st16"><section class="card"><header><h2>Desconto por falta</h2></header><div class="lvv">${field('lv-dv', 'Pontos descontados na 3ª falta não justificada', `<input id="lv-dv" type="number" min="0" max="100" value="${CAMP.desc}">`)}${bt('Salvar valor', 'lv-desc', '')}</div><p class="sm t2" style="margin-top:12px">O desconto vale uma vez, na 3ª falta não justificada, e a pontuação nunca fica abaixo de zero. Se o valor mudar, os pontos são recalculados e a mudança fica registrada.</p></section><section class="card"><header><h2>Encontros</h2></header>${L.map((e) => lvPresLinha(e, `${CAMP.pres[e.id] ? bg(`${pl(CAMP.ps.filter((k) => CAMP.pres[e.id][k] === 'F').length, 'falta', 'faltas')}`, 'in') : bg('Chamada pendente', 'lar', 'clock')}${bt(CAMP.pres[e.id] ? 'Corrigir a chamada' : 'Fazer a chamada', 'lv-ch:' + e.id, 'o p', 'user-check')}`)).join('') || '<p class="t2">Nenhum encontro aconteceu ainda.</p>'}</section><section class="card flush"><header><h2>Faltas</h2></header>${table(
+  return `<div class="st16"><section class="card"><header><h2>Desconto por falta</h2></header><div class="lvv">${field('lv-dv', 'Pontos descontados na 3ª falta não justificada', `<input id="lv-dv" type="number" min="0" max="100" value="${CAMP.desc}">`)}${bt('Salvar valor', 'lv-desc', '')}</div></section><section class="card"><header><h2>Encontros</h2></header>${L.map((e) => lvPresLinha(e, `${CAMP.pres[e.id] ? bg(`${pl(CAMP.ps.filter((k) => CAMP.pres[e.id][k] === 'F').length, 'falta', 'faltas')}`, 'in') : bg('Chamada pendente', 'lar', 'clock')}${bt(CAMP.pres[e.id] ? 'Corrigir a chamada' : 'Fazer a chamada', 'lv-ch:' + e.id, 'o p', 'user-check')}`)).join('') || '<p class="t2">Nenhum encontro aconteceu ainda.</p>'}</section><section class="card flush"><header><h2>Faltas</h2></header>${table(
     'Faltas da turma',
     [['Pessoa'], ['Faltas', 'num'], ['Justificadas', 'num'], ['Desconto']],
     P0.map((k) => [
@@ -961,7 +956,7 @@ const lvChamada = (id, re) => {
   if (!P0.length) return toast('Vincule as pessoas ao onboarding antes da chamada.', null, 1);
   modal(
     `Chamada: ${esc(e.t)}`,
-    `<div class="st12 lvch"><p class="t2">${dsem(e.d)}, ${dm(e.d)}, às ${e.h}. Só a falta não justificada conta para o desconto de pontos.</p>${P0.map(
+    `<div class="st12 lvch"><p class="t2">${dsem(e.d)}, ${dm(e.d)}, às ${e.h}.</p>${P0.map(
       (k) =>
         `<div class="li">${av(k, 'u u-' + per(k).c)}<span class="gr"><b>${esc(per(k).n)}</b><span class="sm t2" style="display:block">${pl(lvFaltas(k), 'falta', 'faltas')} até agora</span></span>${sel(
           idCh(k),
@@ -1042,7 +1037,7 @@ const lvRankBloco = () => {
     )
     .join(
       '',
-    )}</section></div><section class="card"><header><h2>Ranking completo</h2><span class="end sm t2">${CAMP.n}. Só nome e pontos.</span></header><ol class="st8">${R.map((r) => `<li class="rk u-${per(r.k).c}" style="--brand-soft:var(--cs)"><i style="width:${(r.p / mx) * 100}%"></i><b style="width:32px">${pos(r.pos)}</b>${av(r.k, 'x u')}<span class="${r.k === ME ? 'b' : ''}">${per(r.k).n}${r.k === ME ? ' (você)' : ''}</span>${R.filter((x) => x.pos === r.pos).length > 1 ? bg('Empate', 'in') : ''}<span class="end num">${r.p} pontos</span></li>`).join('')}</ol></section></div>`;
+    )}</section></div><section class="card"><header><h2>Ranking completo</h2><span class="end sm t2">${CAMP.n}</span></header><ol class="st8">${R.map((r) => `<li class="rk u-${per(r.k).c}" style="--brand-soft:var(--cs)"><i style="width:${(r.p / mx) * 100}%"></i><b style="width:32px">${pos(r.pos)}</b>${av(r.k, 'x u')}<span class="${r.k === ME ? 'b' : ''}">${per(r.k).n}${r.k === ME ? ' (você)' : ''}</span>${R.filter((x) => x.pos === r.pos).length > 1 ? bg('Empate', 'in') : ''}<span class="end num">${r.p} pontos</span></li>`).join('')}</ol></section></div>`;
 };
 // Progresso no topo da gamificação, com atalhos para o ranking e as tarefas
 const lvProg = () => {
@@ -1083,7 +1078,7 @@ const lvConfTab = () => {
   )}</section>
   ${
     !P0 && emp
-      ? `<section class="card"><header><h2>Empate no pódio</h2></header>${alertBox(`${emp.g.map((r) => per(r.k).n).join(' e ')} empataram em ${pos(emp.g[0].pos)} lugar, e só ${pl(emp.vagas, 'vaga resta', 'vagas restam')} no pódio. A conferência decide.`, 'lar', 'info')}<div class="lvv">${Array.from(
+      ? `<section class="card"><header><h2>Empate no pódio</h2></header>${alertBox(`${emp.g.map((r) => per(r.k).n).join(' e ')} empataram em ${pos(emp.g[0].pos)} lugar, e só ${pl(emp.vagas, 'vaga resta', 'vagas restam')} no pódio. `, 'lar', 'info')}<div class="lvv">${Array.from(
           { length: emp.vagas },
           (_, i) =>
             field(
@@ -1126,7 +1121,7 @@ const lvCampTab = () =>
       ),
       `<span class="row" style="gap:8px">${l.st === 'Encerrada' ? '' : bt('Editar', 'lv-camp:' + l.id, 'o p', 'pencil')}${l.st === 'Planejada' ? bt('Iniciar', 'lv-iniciar:' + l.id, 'p', 'play') : ''}</span>`,
     ]),
-  )}</section><p class="sm t2">Só há uma campanha ativa por vez. Quando a próxima começa, a anterior é encerrada e as pessoas dela perdem o acesso.</p>`;
+  )}</section>`;
 
 V['campanha-onboarding'] = () => {
   const ed = campEdita(),
@@ -1236,19 +1231,14 @@ const campAcoes = (re) => ({
       );
     const tinha = !!CAMP.pres[id];
     if (tinha && CAMP.podio) return travado();
-    ask(
-      'Remover o encontro?',
-      `“${esc(e.t)}” sai do cronograma de todas as pessoas do onboarding.${tinha ? ' A chamada dele será apagada, e as faltas e o desconto de pontos podem mudar.' : ''} Fica registrado quem removeu.`,
-      'Remover',
-      () => {
-        CAMP.ev = CAMP.ev.filter((x) => x !== e);
-        delete CAMP.pres[id];
-        if (tinha) lvMudou();
-        lvLog('Removeu o encontro', e.t);
-        re();
-        toast('Encontro removido');
-      },
-    );
+    ask('Remover o encontro?', `“${esc(e.t)}” sai do cronograma.`, 'Remover', () => {
+      CAMP.ev = CAMP.ev.filter((x) => x !== e);
+      delete CAMP.pres[id];
+      if (tinha) lvMudou();
+      lvLog('Removeu o encontro', e.t);
+      re();
+      toast('Encontro removido');
+    });
   },
   'lv-ev-x': ([id]) => {
     const e = by(CAMP.ev, id),
@@ -1257,7 +1247,7 @@ const campAcoes = (re) => ({
     if (tinha && CAMP.podio) return travado();
     ask(
       'Cancelar o encontro?',
-      `“${esc(e.t)}” continua no cronograma, riscado e sem chamada, e não conta falta.${tinha ? ' A chamada dele será apagada, e as faltas e o desconto de pontos podem mudar.' : ''} As pessoas do onboarding e os buddies são avisados. Fica registrado quem cancelou.`,
+      `“${esc(e.t)}” continua no cronograma, riscado.`,
       'Cancelar o encontro',
       () => {
         e.x = true;
@@ -1509,7 +1499,7 @@ const campAcoes = (re) => ({
         .map(([k, p]) => [k, `${p.n}, ${p.cg} da ${p.c}`]);
     modal(
       l ? 'Editar campanha de onboarding' : 'Nova campanha de onboarding',
-      `<div class="st12">${field('nl-n', 'Nome', `<input id="nl-n" type="text" value="${esc(m.n)}">`)}<div class="g2">${field('nl-i', 'Início', `<input id="nl-i" type="date" value="${iso(m.ini)}">`)}${field('nl-f', 'Fim', `<input id="nl-f" type="date" value="${iso(m.fim)}">`)}</div>${field('nl-r', 'Admin de onboarding geral (responsável)', sel('nl-r', 'Responsável', resps, l ? l.resp : CAMP.resp), 'Quem for escolhido ganha o acesso de edição desta campanha na hora.')}<div class="fd"><label for="nl-q">Trainees</label><input id="nl-q" type="search" placeholder="Buscar pessoa"><div class="lvpl" role="group" aria-label="Trainees">${lista}</div><span class="sm t2">Cada pessoa fica em uma campanha só e tem uma só função nela: quem é o responsável ou o buddy não é trainee.</span></div></div>`,
+      `<div class="st12">${field('nl-n', 'Nome', `<input id="nl-n" type="text" value="${esc(m.n)}">`)}<div class="g2">${field('nl-i', 'Início', `<input id="nl-i" type="date" value="${iso(m.ini)}">`)}${field('nl-f', 'Fim', `<input id="nl-f" type="date" value="${iso(m.fim)}">`)}</div>${field('nl-r', 'Admin de onboarding geral (responsável)', sel('nl-r', 'Responsável', resps, l ? l.resp : CAMP.resp))}<div class="fd"><label for="nl-q">Trainees</label><input id="nl-q" type="search" placeholder="Buscar pessoa"><div class="lvpl" role="group" aria-label="Trainees">${lista}</div></div></div>`,
       `${bt('Cancelar', 'close', 'o')}<button class="bt" value="ok">${l ? 'Salvar campanha' : 'Criar campanha'}</button>`,
       {
         ok: () => {
@@ -1559,7 +1549,7 @@ const campAcoes = (re) => ({
             });
           SES.onb.me = CAMP.resp;
           re();
-          toast(l ? 'Campanha salva' : 'Campanha criada. A atual só encerra quando esta começar.');
+          toast(l ? 'Campanha salva' : 'Campanha criada.');
           return true;
         },
       },
