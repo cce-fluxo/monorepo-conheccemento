@@ -149,6 +149,21 @@ input[type='time'] {
 .lve.p {
   background: var(--subtle);
 }
+/* Encontro cancelado: riscado e apagado, mas visível no cronograma */
+.lve.x.pas,
+.lve.x.hoje,
+.lve.x.fut {
+  background: var(--subtle);
+  color: var(--ink2);
+  box-shadow: inset 4px 0 0 var(--line);
+}
+.lvb.x {
+  color: var(--ink2);
+}
+.lve.x span,
+.lvb.x {
+  text-decoration: line-through;
+}
 .lve:hover {
   filter: brightness(0.95);
 }

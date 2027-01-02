@@ -446,7 +446,9 @@ const hora = () => `22/12 ${new Date().toTimeString().slice(0, 5)}`,
     'novembro',
     'dezembro',
   ],
-  evs = () => [...CAMP.ev].sort((a, b) => (a.d + a.h).localeCompare(b.d + b.h)),
+  evsTodos = () => [...CAMP.ev].sort((a, b) => (a.d + a.h).localeCompare(b.d + b.h)),
+  // Encontro cancelado fica no cronograma, mas sem chamada, sem falta e fora do próximo encontro (D27)
+  evs = () => evsTodos().filter((e) => !e.x),
   modBg = (e) => (e.m === 'R' ? bg('Remota', 'in', 'video') : bg('Presencial', '', 'building-2')),
   pos = (n) => n + 'º';
 
@@ -461,11 +463,11 @@ const grade = (ym) => {
   const dia = (dt) => {
     const iso = `${dt.getFullYear()}-${f2(dt.getMonth() + 1)}-${f2(dt.getDate())}`,
       fora = dt.getMonth() !== m - 1;
-    return `<td class="${[iso === HOJE ? 'hj' : '', fora ? 'fo' : ''].join(' ')}" ${iso === HOJE ? 'aria-current="date"' : ''}><div class="lvc"><span class="d">${dt.getDate() === 1 ? `1 de ${MES[dt.getMonth()].slice(0, 3)}.` : dt.getDate()}</span><div class="lvs" data-n="${evs().filter((e) => e.d === iso).length}">${evs()
+    return `<td class="${[iso === HOJE ? 'hj' : '', fora ? 'fo' : ''].join(' ')}" ${iso === HOJE ? 'aria-current="date"' : ''}><div class="lvc"><span class="d">${dt.getDate() === 1 ? `1 de ${MES[dt.getMonth()].slice(0, 3)}.` : dt.getDate()}</span><div class="lvs" data-n="${evsTodos().filter((e) => e.d === iso).length}">${evsTodos()
       .filter((e) => e.d === iso)
       .map(
         (e) =>
-          `<button type="button" class="lve ${tempo(e)}" data-a="lv-ev:${e.id}" title="${esc(e.t)}" aria-label="${esc(`${e.t}, ${e.h}, ${e.m === 'R' ? 'remota' : 'presencial'}, ${{ pas: 'já aconteceu', hoje: 'hoje', fut: 'ainda vai acontecer' }[tempo(e)]}`)}">${ic(e.m === 'R' ? 'video' : 'building-2', 's')}<span>${esc(e.t)}</span></button>`,
+          `<button type="button" class="lve ${tempo(e)}${e.x ? ' x' : ''}" data-a="lv-ev:${e.id}" title="${esc(e.t)}" aria-label="${esc(`${e.t}${e.x ? ' (cancelado)' : ''}, ${e.h}, ${e.m === 'R' ? 'remota' : 'presencial'}, ${{ pas: 'já aconteceu', hoje: 'hoje', fut: 'ainda vai acontecer' }[tempo(e)]}`)}">${ic(e.m === 'R' ? 'video' : 'building-2', 's')}<span>${esc(e.t)}</span></button>`,
       )
       .join('')}</div></div></td>`;
   };
@@ -476,12 +478,12 @@ const grade = (ym) => {
   ).join('')}</tbody></table></div>`;
 };
 const evRow = (e) =>
-  `<div class="li"><span class="lvdt ${tempo(e)}"><b>${e.d.slice(8)}</b><small>${MES[+e.d.slice(5, 7) - 1].slice(0, 3)}</small></span><span class="gr"><button type="button" class="lvb tt" data-a="lv-ev:${e.id}">${esc(e.t)}</button><span class="sm t2" style="display:block">${dsem(e.d)}, ${e.h}</span></span>${e.d < HOJE && e.rec ? bg('Gravação', 'ok gv', 'video') : ''}${modBg(e)}</div>`;
+  `<div class="li"><span class="lvdt ${tempo(e)}"><b>${e.d.slice(8)}</b><small>${MES[+e.d.slice(5, 7) - 1].slice(0, 3)}</small></span><span class="gr"><button type="button" class="lvb tt${e.x ? ' x' : ''}" data-a="lv-ev:${e.id}">${esc(e.t)}</button><span class="sm t2" style="display:block">${dsem(e.d)}, ${e.h}</span></span>${e.x ? bg('Cancelado', 'wa', 'x') : ''}${e.d < HOJE && e.rec && !e.x ? bg('Gravação', 'ok gv', 'video') : ''}${modBg(e)}</div>`;
 const lvCron = () => {
   const mes = st('lm', '2026-12'),
-    L = evs(),
+    L = evsTodos(),
     ed = campEdita();
-  const hoje = L.filter((e) => e.d === HOJE);
+  const hoje = L.filter((e) => e.d === HOJE && !e.x);
   return `${ed ? `<div class="flt"><span class="end">${bt('Novo encontro', 'lv-ev-ed:novo', '', 'plus')}</span></div>` : ''}
   ${hoje.length ? `<section class="card lvhj" aria-label="Encontro de hoje"><header><h2>Hoje</h2>${bg(pl(hoje.length, 'encontro', 'encontros'), 'wa', 'calendar')}</header>${hoje.map((e) => `<div class="lvhj-e">${ic('calendar')}<div class="gr"><p class="lvhj-k">${dsem(e.d).toUpperCase()} ÀS ${e.h}</p><h3>${esc(e.t)}</h3><p>${e.m === 'R' ? 'Remoto, pelo Google Meet' : esc(e.loc)}</p></div>${e.d === HOJE && e.rec ? bg('Gravação', 'ok gv', 'video') : ''}${bt('Ver detalhes', 'lv-ev:' + e.id, 'p', 'arrow-right')}</div>`).join('')}</section>` : ''}
   <section class="card flush lvcal">${grade(mes)}<p class="lvlg"><span><i class="pas"></i>Já aconteceu</span><span><i class="hoje"></i>Hoje</span><span><i class="fut"></i>Ainda vai acontecer</span></p></section>
@@ -509,8 +511,8 @@ const lvEvento = (id) => {
   const ed = campEdita();
   modal(
     esc(e.t),
-    `<div class="st12">${e.d === HOJE ? alertBox(`<b>Este encontro é hoje, às ${e.h}.</b>`, 'hoje', 'calendar') : ''}<p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p>${lvEvFix(e.id)}</div>`,
-    `${ed ? `${e.d <= HOJE ? bt('Chamada', 'lv-ch:' + id, 'o', 'user-check') : ''}${bt('Remover', 'lv-ev-rm:' + id, 'o d', 'trash-2')}${bt('Editar', 'lv-ev-ed:' + id, 'o', 'pencil')}` : ''}${bt('Fechar', 'close')}`,
+    `<div class="st12">${e.x ? alertBox('<b>Este encontro foi cancelado.</b> Não tem chamada e não conta falta.', 'wa', 'triangle-alert') : ''}${e.d === HOJE && !e.x ? alertBox(`<b>Este encontro é hoje, às ${e.h}.</b>`, 'hoje', 'calendar') : ''}<p class="row">${ic('calendar')}<b>${dsem(e.d)}, ${dm(e.d)}, às ${e.h}</b>${modBg(e)}</p>${e.i ? `<p>${esc(e.i)}</p>` : ''}${e.m === 'P' ? lvLinha('building-2', 'Local', e.loc) : lvLinha('video', 'Link do Google Meet', e.meet, 1)}${e.rec ? lvLinha('video', 'Gravação (só o link, o vídeo fica fora da plataforma)', e.rec, 1) : e.d < HOJE && e.m === 'R' ? '<p class="sm t2">A gravação deste encontro ainda não foi publicada.</p>' : ''}<p class="sm t2">${ic('lock', 's')} Os links aparecem só para quem participa do onboarding.</p>${lvEvFix(e.id)}</div>`,
+    `${ed ? `${e.d <= HOJE && !e.x ? bt('Chamada', 'lv-ch:' + id, 'o', 'user-check') : ''}${e.x ? '' : bt('Cancelar o encontro', 'lv-ev-x:' + id, 'o d', 'x')}${bt('Remover', 'lv-ev-rm:' + id, 'o d', 'trash-2')}${bt('Editar', 'lv-ev-ed:' + id, 'o', 'pencil')}` : ''}${bt('Fechar', 'close')}`,
     { foc: 'footer .bt:last-child' },
   );
 };
@@ -562,8 +564,22 @@ const lvEvForm = (id, re) => {
           rec: $('#ev-r').value.trim(),
           i: $('#ev-i').value.trim(),
         };
+        const remarca = !!e.id && (e.d !== n.d || e.h !== n.h);
+        if (remarca && CAMP.pres[e.id] && n.d > HOJE) {
+          toast(
+            'Este encontro já tem chamada. Cancele-o e crie o novo encontro na data nova.',
+            null,
+            1,
+          );
+          return false;
+        }
         e.id ? Object.assign(e, n) : CAMP.ev.push(n);
-        lvLog(e.id ? 'Alterou o encontro' : 'Criou o encontro', n.t);
+        lvLog(
+          remarca ? 'Remarcou o encontro' : e.id ? 'Alterou o encontro' : 'Criou o encontro',
+          n.t,
+        );
+        if (remarca && !n.x)
+          lvAvisaTodos(`O encontro “${n.t}” foi remarcado para ${dm(n.d).slice(0, 5)}, às ${n.h}`);
         S.page.lm = n.d.slice(0, 7);
         re();
         toast('Encontro salvo');
@@ -727,7 +743,7 @@ const lvFix = () => {
     topo = `${ed ? `<div class="flt"><span class="end">${bt('Nova entrega', 'lv-f-ed:nova', '', 'plus')}</span></div>` : ''}${ce ? `<div class="al in">${ic('calendar')}<div class="gr">Mostrando só as entregas de <b>${esc(ce.t)}</b>.</div>${bt('Ver todas', 'lv-lc:', 'o p')}</div>` : ''}`;
   if (ed) {
     // Admin: um bloco por encontro, com o andamento da turma
-    const B = evs()
+    const B = evsTodos()
       .map((e) => [e, T.filter((t) => t.ev === e.id)])
       .filter(([, L]) => L.length);
     return `<div id="lv-tar" tabindex="-1" class="st16">${topo}${
@@ -762,7 +778,7 @@ const lvFix = () => {
 };
 const lvFixForm = (id, re) => {
   const t = by(CAMP.fix, id) || { t: '', d: '', ev: '', pz: '', enun: '', g: 0 },
-    E = evs(),
+    E = evsTodos().filter((e) => !e.x || e.id === t.ev),
     // O tipo só muda enquanto ninguém enviou, senão os envios ficam sem sentido
     temEnvio = !!t.id && CAMP.ps.some((k) => CAMP.ent[k]?.[t.id]);
   if (!E.length)
@@ -996,6 +1012,11 @@ const avisa = (k, txt) => {
   const a = k === ME ? S.noti : Object.values(SES).find((s) => s.me === k)?.noti;
   a?.unshift(['Onboarding', txt, 'campanha-onboarding', 1]);
 };
+// Aviso a quem participa do onboarding e aos buddies deles (encontro cancelado ou remarcado)
+const lvAvisaTodos = (txt) =>
+  [...new Set([...CAMP.ps, ...CAMP.ps.map((k) => CAMP.bud?.[k]).filter(Boolean)])].forEach((k) =>
+    avisa(k, txt),
+  );
 
 // Ranking: só quem participa, só nome e pontos; o empate fica empatado
 const lvAviso = () =>
@@ -1229,6 +1250,26 @@ const campAcoes = (re) => ({
       },
     );
   },
+  'lv-ev-x': ([id]) => {
+    const e = by(CAMP.ev, id),
+      tinha = !!CAMP.pres[id];
+    if (!e || e.x) return;
+    if (tinha && CAMP.podio) return travado();
+    ask(
+      'Cancelar o encontro?',
+      `“${esc(e.t)}” continua no cronograma, riscado e sem chamada, e não conta falta.${tinha ? ' A chamada dele será apagada, e as faltas e o desconto de pontos podem mudar.' : ''} As pessoas do onboarding e os buddies são avisados. Fica registrado quem cancelou.`,
+      'Cancelar o encontro',
+      () => {
+        e.x = true;
+        delete CAMP.pres[id];
+        if (tinha) lvMudou();
+        lvLog('Cancelou o encontro', e.t);
+        lvAvisaTodos(`O encontro “${e.t}” de ${dm(e.d).slice(0, 5)} foi cancelado`);
+        re();
+        toast('Encontro cancelado');
+      },
+    );
+  },
   'lv-tick': ([id]) => {
     // A pessoa vem sempre da sessão (ME), nunca do pedido
     if (campEdita() || !noCamp(ME))
@@ -1267,6 +1308,7 @@ const campAcoes = (re) => ({
   'lv-ents': ([id]) => (campEdita() ? lvEntsAdmin(id) : null),
   'lv-ch': ([id]) => {
     if (!campEdita()) return toast('Só quem cuida do onboarding faz a chamada.', null, 1);
+    if (by(CAMP.ev, id).x) return toast('Este encontro foi cancelado e não tem chamada.', null, 1);
     if (by(CAMP.ev, id).d > HOJE) return toast('A chamada abre no dia do encontro.', null, 1);
     if (travado()) return;
     lvChamada(id, re);
